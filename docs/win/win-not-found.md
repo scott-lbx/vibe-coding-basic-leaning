@@ -1,7 +1,7 @@
 ---
 slug: win-not-found
 type: problem
-title: 打指令說找不到：git、python、pip、claude、uv
+title: "找不到指令（git、python、pip、claude、uv）"
 area: win
 rhino: []
 errors:
@@ -24,7 +24,7 @@ priority: P1
 related: [win-terminal, win-exec-policy, git-setup, py-three, py-uv, ai-shell]
 ---
 
-# 打指令說找不到：git、python、pip、claude、uv
+# 找不到指令（git、python、pip、claude、uv）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -159,12 +159,6 @@ related: [win-terminal, win-exec-policy, git-setup, py-three, py-uv, ai-shell]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>PowerShell｜剛裝完沒重開｜框中文錯誤行</div>
-
-<div class="shot-todo"><b>②</b>環境變數 Path｜編輯中｜框新增列</div>
-
-<div class="shot-todo"><b>③</b>應用程式執行別名｜python.exe 開著｜框開關</div>
 
 在終端機會看到其中一種（以 claude 為例；git、python、pip、uv 也是同一句，只是名稱換掉）：
 

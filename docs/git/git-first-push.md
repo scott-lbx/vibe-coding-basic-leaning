@@ -1,7 +1,7 @@
 ---
 slug: git-first-push
 type: problem
-title: 第一次 push：src refspec main、unrelated histories
+title: "第一次 push 失敗（src refspec、unrelated histories）"
 area: git
 rhino: []
 errors:
@@ -16,7 +16,7 @@ priority: P1
 related: [git-setup, git-publish, git-rejected, git-conflict]
 ---
 
-# 第一次 push：src refspec main、unrelated histories
+# 第一次 push 失敗（src refspec、unrelated histories）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -131,8 +131,6 @@ related: [git-setup, git-publish, git-rejected, git-conflict]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>終端機｜push 失敗｜框錯誤與 branch 名稱 master</div>
 
 本機資料夾第一次接上 GitHub 時，會看到其中一種：
 

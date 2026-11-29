@@ -1,7 +1,7 @@
 ---
 slug: git-overwritten
 type: problem
-title: pull 說 local changes would be overwritten
+title: "pull 前沒存的修改（would be overwritten）"
 area: git
 rhino: []
 errors:
@@ -15,7 +15,7 @@ priority: P2
 related: [git-rejected, git-conflict, git-publish]
 ---
 
-# pull 說 local changes would be overwritten
+# pull 前沒存的修改（would be overwritten）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -117,8 +117,6 @@ related: [git-rejected, git-conflict, git-publish]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>終端機｜pull 失敗｜框檔名與建議</div>
 
 ```text
 error: Your local changes to the following files would be overwritten by merge:

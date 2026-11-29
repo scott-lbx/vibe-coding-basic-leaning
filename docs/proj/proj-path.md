@@ -1,9 +1,9 @@
 ---
 slug: proj-path
 type: problem
-title: 專案放雲端、中文或太深的路徑就出怪事
+title: "專案路徑的問題（雲端、中文、過深）"
 area: proj
-rhino: [9]
+rhino: [8]
 errors:
   - "bad object refs/desktop.ini（未驗證）"
   - "Filename too long（未驗證）"
@@ -15,7 +15,7 @@ priority: P1
 related: [proj-layout, gh-init-failed, win-zh-username]
 ---
 
-# 專案放雲端、中文或太深的路徑就出怪事
+# 專案路徑的問題（雲端、中文、過深）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -105,10 +105,6 @@ related: [proj-layout, gh-init-failed, win-zh-username]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>終端機｜git 指令失敗｜框 <code>bad object refs/desktop.ini</code></div>
-
-<div class="shot-todo"><b>②</b>檔案總管 .venv 右鍵 &gt; 內容｜內容視窗開著｜框檔案數量</div>
 
 專案放在 Google 雲端硬碟或 OneDrive 裡，Git 指令突然失敗、同步一直轉不停，或 Rhino Python 起不來。Git 可能出現（整行原文未驗證）：
 

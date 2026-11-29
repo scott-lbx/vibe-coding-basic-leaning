@@ -1,7 +1,7 @@
 ---
 slug: ai-rules
 type: concept
-title: 規則檔：AGENTS.md 寫什麼
+title: "AI 規則檔（AGENTS.md）"
 area: ai
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [ai-rules-ignored, ai-rhino-version, ai-permissions]
 ---
 
-# 規則檔：AGENTS.md 寫什麼
+# AI 規則檔（AGENTS.md）
 
 **規則檔是寫給 AI 的專案說明；專案根目錄放一份 AGENTS.md，多數 AI 工具都會讀。**
 
@@ -146,10 +146,6 @@ related: [ai-rules-ignored, ai-rhino-version, ai-permissions]
 </ol>
 </div>
 </figure>
-
-<div class="shot-todo"><b>①</b>Explorer｜專案根目錄｜框 AGENTS.md</div>
-
-<div class="shot-todo"><b>②</b>/memory 畫面｜列出規則檔位置｜框已載入清單（AGENTS.md 的路徑）</div>
 
 ## 說明
 

@@ -1,7 +1,7 @@
 ---
 slug: vsc-settings
 type: concept
-title: 使用者設定與工作區設定（.vscode/settings.json）
+title: "VS Code 使用者設定與工作區設定"
 area: win
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P2
 related: [vsc-trust, vsc-extensions, win-encoding, gh-autocomplete]
 ---
 
-# 使用者設定與工作區設定（.vscode/settings.json）
+# VS Code 使用者設定與工作區設定
 
 **使用者設定套用到你所有專案；工作區設定跟著專案走，兩邊衝突時工作區優先。**
 
@@ -122,8 +122,6 @@ related: [vsc-trust, vsc-extensions, win-encoding, gh-autocomplete]
 </div>
 </figure>
 
-<div class="shot-todo"><b>①</b>Settings 頁｜User 分頁｜框 User 與 Workspace 切換處</div>
-
 ## 說明
 
 | | 使用者設定（User） | 工作區設定（Workspace） |
@@ -133,7 +131,7 @@ related: [vsc-trust, vsc-extensions, win-encoding, gh-autocomplete]
 | 進 Git 嗎 | 不進 | 大家共用的設定可以進；寫死 `C:\Users\你的名字\...` 的不要進 |
 | 直接開 JSON 檔（按 `Ctrl+Shift+P` 開 Command Palette，即打指令名稱的輸入列） | `Preferences: Open User Settings (JSON)` | `Preferences: Open Workspace Settings (JSON)` |
 
-點 **File > Preferences > Settings**（`Ctrl+,`）開設定頁，頂端切換 User 與 Workspace 分頁。換亮色或深色主題：在設定頁搜尋欄打 `workbench.colorTheme` 選主題；本手冊截圖是亮色，內容和深色相同。
+點 **File > Preferences > Settings**（`Ctrl+,`）開設定頁，頂端切換 User 與 Workspace 分頁。換亮色或深色主題：在設定頁搜尋欄打 `workbench.colorTheme` 選主題；本手冊的介面圖是亮色，內容和深色相同。
 
 ## 常見狀況
 

@@ -1,9 +1,9 @@
 ---
 slug: gh-script
 type: concept
-title: Script 元件：放上畫布、開編輯器、改輸入輸出
+title: "Script 元件基本操作"
 area: gh
-rhino: [8, 9]
+rhino: [8]
 errors: []
 verified: official-doc
 verified_env: ""
@@ -13,7 +13,7 @@ priority: P1
 related: [gh-runtime, gh-script-errors, gh-link, gh-r-pkg]
 ---
 
-# Script 元件：放上畫布、開編輯器、改輸入輸出
+# Script 元件基本操作
 
 **Script 元件是能自己寫內容的電池：從 Maths 分頁拉出來，雙擊開編輯器。**
 
@@ -154,12 +154,6 @@ related: [gh-runtime, gh-script-errors, gh-link, gh-r-pkg]
 </ol>
 </div>
 </figure>
-
-<div class="shot-todo"><b>①</b>GH 的 Maths 分頁 Script 面板｜展開｜框 C# Script 與 Python 3 Script</div>
-
-<div class="shot-todo"><b>②</b>Script 元件的編輯器｜開啟中｜框編輯區</div>
-
-<div class="shot-todo"><b>③</b>Script 元件輸入端右鍵選單｜展開｜框改名與 Item Access／List Access／Tree Access</div>
 
 ## 說明
 

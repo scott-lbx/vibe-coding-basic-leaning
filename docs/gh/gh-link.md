@@ -1,19 +1,19 @@
 ---
 slug: gh-link
 type: concept
-title: VS Code 和 GH 怎麼接（總覽）
+title: "VS Code 與 GH 的連接"
 area: gh
-rhino: [8, 9]
+rhino: [8]
 errors: []
 verified: official-doc
 verified_env: ""
 verified_date: ""
 sources: [L2, RH4, RH6, RH9]
 priority: P1
-related: [gh-path, gh-unchanged, gh-r-pkg, gh-pep723, gh-autocomplete, gh-rhinocode]
+related: [gh-path, gh-unchanged, gh-r-pkg, gh-autocomplete, gh-rhinocode]
 ---
 
-# VS Code 和 GH 怎麼接（總覽）
+# VS Code 與 GH 的連接
 
 **程式碼放 repo 用 VS Code 寫；Script 元件只留載入那幾行，指到同一個檔。**
 
@@ -146,14 +146,12 @@ related: [gh-path, gh-unchanged, gh-r-pkg, gh-pep723, gh-autocomplete, gh-rhinoc
 </div>
 </figure>
 
-<div class="shot-todo"><b>①</b>C# 與 Python 3 Script 元件的編輯器｜只剩載入那幾行｜框起那幾行</div>
-
 ## 說明
 
 | 要接什麼 | C# | Python |
 |---|---|---|
 | 自己的程式碼 | `#load "絕對路徑"`（[路徑寫法](gh-path.md)） | `# env: 資料夾`＋`import`（[路徑寫法](gh-path.md)） |
-| 外部套件 | `#r "nuget: 名稱, 版本"`（NuGet：C# 的套件庫）[RH9] | `#r:`、`#venv:`（[套件](gh-r-pkg.md)）；Rhino 9 另有 [Script Package References](gh-pep723.md) |
+| 外部套件 | `#r "nuget: 名稱, 版本"`（NuGet：C# 的套件庫）[RH9] | `#r:`、`#venv:`（[套件](gh-r-pkg.md)） |
 | VS Code 自動完成 | 見 [自動完成](gh-autocomplete.md) | 見 [自動完成](gh-autocomplete.md) |
 | 從終端機叫 Rhino 跑 | — | [rhinocode](gh-rhinocode.md) |
 

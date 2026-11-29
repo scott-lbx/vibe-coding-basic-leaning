@@ -1,7 +1,7 @@
 ---
 slug: git-what
 type: concept
-title: Git、GitHub、VS Code 差在哪（repo 與 .git）
+title: "Git、GitHub 與 VS Code 的分工"
 area: git
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [git-commit, git-setup, git-publish, vsc-open-folder]
 ---
 
-# Git、GitHub、VS Code 差在哪（repo 與 .git）
+# Git、GitHub 與 VS Code 的分工
 
 **Git 是電腦上的存檔程式，GitHub 是放 repo 的網站，VS Code 是按鈕版 Git；三者管的是同一個 `.git`。**
 
@@ -164,8 +164,6 @@ related: [git-commit, git-setup, git-publish, vsc-open-folder]
 </ol>
 </div>
 </figure>
-
-<div class="shot-todo"><b>①</b>三格並排：終端機 git status、VS Code Source Control、github.com repo 頁｜同一個 repo｜框三處的同一個 repo 名稱</div>
 
 ## 說明
 

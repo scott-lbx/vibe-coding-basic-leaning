@@ -1,7 +1,7 @@
 ---
 slug: ai-usage
 type: problem
-title: 用量到上限
+title: "AI 用量上限"
 area: ai
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P2
 related: [ai-resume, ai-rules-ignored]
 ---
 
-# 用量到上限
+# AI 用量上限
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -136,8 +136,6 @@ related: [ai-resume, ai-rules-ignored]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>/usage 畫面｜輸入 <code>/usage</code> 後｜框用量條</div>
 
 Claude Code 停下來，告訴你已經到用量上限，要等一段時間才能繼續。
 

@@ -1,9 +1,9 @@
 ---
 slug: gh-path
 type: problem
-title: "#load、# env: 找不到檔：路徑寫法"
+title: "#load 與 # env: 的路徑"
 area: gh
-rhino: [8, 9]
+rhino: [8]
 errors: []
 verified: untested
 verified_env: ""
@@ -13,7 +13,7 @@ priority: P1
 related: [gh-link, gh-unchanged, proj-path, gh-script-errors]
 ---
 
-# #load、# env: 找不到檔：路徑寫法
+# #load 與 # env: 的路徑
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -59,7 +59,7 @@ related: [gh-link, gh-unchanged, proj-path, gh-script-errors]
 </g>
 </svg>
 <ol class="anim-steps">
-<li>腳本沒有自己的資料夾，<code>..\</code> 沒有起點，找不到檔（Rhino 9 未驗證）。</li>
+<li>腳本沒有自己的資料夾，<code>..\</code> 沒有起點，找不到檔。</li>
 <li>到檔案總管，複製 repo 裡放程式那個資料夾的完整路徑。</li>
 <li><code>#load</code> 改成完整路徑＋檔名，元件就找得到檔。</li>
 <li>Python 的 <code># env:</code> 也寫完整路徑，<code>\</code> 改成 <code>/</code>，再 <code>import</code>。</li>
@@ -154,15 +154,11 @@ related: [gh-link, gh-unchanged, proj-path, gh-script-errors]
 
 ## 你會看到
 
-<div class="shot-todo"><b>①</b>C# Script 元件｜#load 用相對路徑失敗｜框錯誤氣泡</div>
-
-<div class="shot-todo"><b>②</b>Python 3 Script 元件｜# env: 用絕對路徑、import 成功｜框這兩行</div>
-
 元件變紅，氣泡說找不到檔案；Python 則可能是 `No module named` 加上你的模組名稱（原文待實測補，未驗證）。
 
 ## 原因
 
-GH 元件裡的腳本不是一個檔，沒有「自己所在的資料夾」可以當相對路徑的起點，所以 `#load "..\src\Helpers.cs"` 這種寫法找不到檔（Rhino 8 實測 [L2]，Rhino 9 未驗證）。`# env:` 也一樣，要寫完整路徑。
+GH 元件裡的腳本不是一個檔，沒有「自己所在的資料夾」可以當相對路徑的起點，所以 `#load "..\src\Helpers.cs"` 這種寫法找不到檔（Rhino 8 實測 [L2]）。`# env:` 也一樣，要寫完整路徑。
 
 ## 解法
 

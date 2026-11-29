@@ -1,7 +1,7 @@
 ---
 slug: git-too-large
 type: problem
-title: push 被擋：檔案太大（.3dm、影片放哪）
+title: "push 被擋的大檔案（.3dm、影片）"
 area: git
 rhino: []
 errors:
@@ -14,7 +14,7 @@ priority: P2
 related: [git-still-tracked, git-ignore, pages-what]
 ---
 
-# push 被擋：檔案太大（.3dm、影片放哪）
+# push 被擋的大檔案（.3dm、影片）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -124,8 +124,6 @@ related: [git-still-tracked, git-ignore, pages-what]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>終端機｜push 大檔（假檔）｜框錯誤、檔名與大小</div>
 
 push 失敗，`remote:` 開頭的幾行會寫出檔名、大小與 GitHub 的上限（確切字樣未驗證）：
 

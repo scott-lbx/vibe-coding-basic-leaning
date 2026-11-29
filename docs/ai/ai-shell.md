@@ -1,7 +1,7 @@
 ---
 slug: ai-shell
 type: problem
-title: AI 給 bash 指令，我的終端機是 PowerShell
+title: "bash 指令與 PowerShell"
 area: ai
 rhino: []
 errors:
@@ -14,7 +14,7 @@ priority: P2
 related: [win-terminal, win-not-found, ai-rules]
 ---
 
-# AI 給 bash 指令，我的終端機是 PowerShell
+# bash 指令與 PowerShell
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -139,8 +139,6 @@ related: [win-terminal, win-not-found, ai-rules]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>Claude Code 工具呼叫｜AI 正在跑指令｜框工具名稱 Bash</div>
 
 AI 叫你手動貼的指令，在 PowerShell 裡報錯，例如含 `&&` 的那行 [A8]：
 

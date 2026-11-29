@@ -1,7 +1,7 @@
 ---
 slug: gh-rhinocode
 type: concept
-title: rhinocode：從終端機叫 Rhino 跑腳本
+title: "rhinocode 終端機執行"
 area: gh
 rhino: [8]
 errors: []
@@ -13,7 +13,7 @@ priority: P2
 related: [gh-link, win-not-found, win-terminal]
 ---
 
-# rhinocode：從終端機叫 Rhino 跑腳本
+# rhinocode 終端機執行
 
 **rhinocode 是 Rhino 8 內建的指令，讓終端機叫開著的 Rhino 跑腳本。**
 
@@ -114,10 +114,6 @@ related: [gh-link, win-not-found, win-terminal]
 </div>
 </figure>
 
-<div class="shot-todo"><b>①</b>Rhino 指令列｜執行 StartScriptServer 後的回應｜框回應文字</div>
-
-<div class="shot-todo"><b>②</b>VS Code 終端機｜rhinocode list 的輸出｜框 Rhino ID</div>
-
 ## 說明
 
 | 步驟 | 做什麼 |
@@ -127,7 +123,7 @@ related: [gh-link, win-not-found, win-terminal]
 | ③ 找 Rhino | 終端機打 `rhinocode list`，列出開著的 Rhino 與它的 ID |
 | ④ 跑腳本 | `rhinocode script 路徑.py`；同時開好幾個 Rhino 時，用 `--rhino <ID>` 指定 [RH8] |
 
-在 VS Code 寫完腳本、不想切視窗時用。它跑的是 Rhino 的腳本，不是 GH 的 Script 元件。Rhino 9 的 System 資料夾位置，以及 8、9 並存時的行為，都還沒測過（未驗證）。
+在 VS Code 寫完腳本、不想切視窗時用。它跑的是 Rhino 的腳本，不是 GH 的 Script 元件。
 
 ```powershell
 rhinocode list

@@ -1,7 +1,7 @@
 ---
 slug: git-publish
 type: problem
-title: commit 了 GitHub 看不到：Publish 與 Sync Changes
+title: "GitHub 上看不到 commit（Publish、Sync Changes）"
 area: git
 rhino: []
 errors:
@@ -15,7 +15,7 @@ priority: P1
 related: [git-rejected, git-first-push, git-login, git-commit]
 ---
 
-# commit 了 GitHub 看不到：Publish 與 Sync Changes
+# GitHub 上看不到 commit（Publish、Sync Changes）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -144,12 +144,6 @@ related: [git-rejected, git-first-push, git-login, git-commit]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>VS Code Source Control｜還沒有遠端｜框 Publish to GitHub</div>
-
-<div class="shot-todo"><b>②</b>VS Code Source Control｜新 branch｜框 Publish Branch</div>
-
-<div class="shot-todo"><b>③</b>VS Code Source Control｜有遠端、已 commit｜框 Sync Changes 與狀態列 ↑1</div>
 
 在終端機會看到其中一種：
 

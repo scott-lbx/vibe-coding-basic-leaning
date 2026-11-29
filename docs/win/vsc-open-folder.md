@@ -1,7 +1,7 @@
 ---
 slug: vsc-open-folder
 type: problem
-title: 開錯資料夾：not a git repository、AI 找不到檔
+title: "開錯資料夾（not a git repository）"
 area: win
 rhino: []
 errors:
@@ -14,7 +14,7 @@ priority: P1
 related: [git-what, vsc-trust, proj-layout, proj-path]
 ---
 
-# 開錯資料夾：not a git repository、AI 找不到檔
+# 開錯資料夾（not a git repository）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -152,10 +152,6 @@ related: [git-what, vsc-trust, proj-layout, proj-path]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>File 選單｜開啟中｜框 Open Folder</div>
-
-<div class="shot-todo"><b>②</b>Explorer｜只開檔 vs 開資料夾｜①② 標差別</div>
 
 在終端機打 Git 指令時：
 

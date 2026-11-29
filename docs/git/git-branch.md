@@ -1,7 +1,7 @@
 ---
 slug: git-branch
 type: concept
-title: branch：先在支線上試
+title: "branch 支線"
 area: git
 rhino: []
 errors:
@@ -14,7 +14,7 @@ priority: P2
 related: [git-commit, git-undo, git-publish, git-conflict, git-detached]
 ---
 
-# branch：先在支線上試
+# branch 支線
 
 **branch（平行的實驗線）讓你先在支線上試，main 完全不受影響。**
 
@@ -132,8 +132,6 @@ related: [git-commit, git-undo, git-publish, git-conflict, git-detached]
 </ol>
 </div>
 </figure>
-
-<div class="shot-todo"><b>①</b>VS Code 狀態列｜新 branch｜框 branch 名稱</div>
 
 ## 說明
 

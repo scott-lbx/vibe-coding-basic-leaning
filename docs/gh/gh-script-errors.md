@@ -1,9 +1,9 @@
 ---
 slug: gh-script-errors
 type: concept
-title: 元件變紅：錯誤在哪看、怎麼複製給 AI
+title: "Script 元件的錯誤訊息"
 area: gh
-rhino: [8, 9]
+rhino: [8]
 errors: []
 verified: untested
 verified_env: ""
@@ -13,7 +13,7 @@ priority: P1
 related: [gh-script, ai-rhino-version, ai-verify, gh-r-pkg, gh-path]
 ---
 
-# 元件變紅：錯誤在哪看、怎麼複製給 AI
+# Script 元件的錯誤訊息
 
 **元件變紅時，完整錯誤原文在編輯器輸出區；整段複製，附上 Rhino 版本貼給 AI。**
 
@@ -52,7 +52,7 @@ related: [gh-script, ai-rhino-version, ai-verify, gh-r-pkg, gh-path]
 <text class="sub bad" x="599" y="212" text-anchor="middle">AI 只能猜</text>
 </g>
 <g data-s="3">
-<text class="mono" x="580" y="162">Rhino 9</text>
+<text class="mono" x="580" y="162">Rhino 8</text>
 <text class="mono" x="580" y="180">GH1</text>
 <text class="mono" x="580" y="198">Python 3</text>
 </g>
@@ -126,7 +126,7 @@ related: [gh-script, ai-rhino-version, ai-verify, gh-r-pkg, gh-path]
 <use class="v-icon" xlink:href="#i-chat" x="32" y="242" width="16" height="16"/>
 <rect class="v-code" x="56" y="246" width="80" height="8" rx="2"/>
 <rect class="v-input" x="34" y="272" width="270" height="122" rx="3" data-hl="5"/>
-<text x="44" y="292" style="font-size:11px">環境：Rhino 9、GH1、Python 3 Script 元件</text>
+<text x="44" y="292" style="font-size:11px">環境：Rhino 8、GH1、Python 3 Script 元件</text>
 <text x="44" y="312" style="font-size:11px">我想做：（一句話）</text>
 <text x="44" y="332" style="font-size:11px">錯誤原文：</text>
 <rect x="44" y="342" width="220" height="7" rx="2" style="fill:#e3b5b5"/>
@@ -151,10 +151,6 @@ related: [gh-script, ai-rhino-version, ai-verify, gh-r-pkg, gh-path]
 </div>
 </figure>
 
-<div class="shot-todo"><b>①</b>GH 畫布｜Script 元件變紅、出現氣泡｜框氣泡訊息</div>
-
-<div class="shot-todo"><b>②</b>Script 元件的編輯器｜執行後的錯誤輸出｜框可複製的錯誤原文</div>
-
 ## 說明
 
 | 看哪裡 | 看到什麼 |
@@ -167,7 +163,7 @@ related: [gh-script, ai-rhino-version, ai-verify, gh-r-pkg, gh-path]
 貼給 AI 的範本：
 
 ```text
-環境：Rhino 9、GH1、Python 3 Script 元件
+環境：Rhino 8、GH1、Python 3 Script 元件
 我想做：（一句話）
 錯誤原文：（整段貼上，不要自己改寫）
 ```

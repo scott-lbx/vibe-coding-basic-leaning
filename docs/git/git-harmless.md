@@ -1,7 +1,7 @@
 ---
 slug: git-harmless
 type: problem
-title: 嚇人但不是錯：CRLF 警告、檔名變碼、黑底編輯器
+title: "無害的警告（CRLF、檔名代碼、黑底編輯器）"
 area: git
 rhino: []
 errors:
@@ -15,7 +15,7 @@ priority: P2
 related: [git-setup, git-conflict, win-encoding]
 ---
 
-# 嚇人但不是錯：CRLF 警告、檔名變碼、黑底編輯器
+# 無害的警告（CRLF、檔名代碼、黑底編輯器）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -130,10 +130,6 @@ related: [git-setup, git-conflict, win-encoding]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>終端機｜git add｜框 LF will be replaced</div>
-
-<div class="shot-todo"><b>②</b>merge 後的 Vim｜框第一行與狀態列</div>
 
 下面三種都不是錯誤，檔案沒有壞：
 

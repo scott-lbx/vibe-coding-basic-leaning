@@ -206,11 +206,11 @@ def write_errors(cards):
         "",
         "# 錯誤訊息總表",
         "",
-        "畫面上出現錯誤時，在這頁找錯誤原文裡的一段字，點右欄連到對應的卡。"
-        "電腦按 ++ctrl+f++；手機用瀏覽器選單裡的「在網頁中尋找」。",
+        "錯誤原文的一段字，對應右欄的卡。"
+        "電腦按 ++ctrl+f++；手機用瀏覽器選單的「在網頁中尋找」。",
         "",
-        "「原文」欄：**已實測**＝在本手冊環境實際看過這行字；**未核對**＝"
-        "依來源或推論寫成，確切字樣可能和你畫面上的略有不同，找不到時改搜其中的關鍵字。",
+        "「原文」欄：**已實測**＝本手冊環境實際出現過的字樣；**未核對**＝"
+        "依來源或推論寫成，字樣可能略有不同，找不到時改搜關鍵字。",
         "",
     ]
     for area, name in AREAS:
@@ -263,7 +263,7 @@ def lesson_lines(ch, lessons, prefix=""):
 
 
 def write_indexes(cards):
-    """各章頁：本章介紹、課程（依序）、遇到狀況；次要狀況收進可展開區塊。"""
+    """各章頁：本章介紹、課程（依序）、常見狀況；次要狀況收進可展開區塊。"""
     for ch in CHAPTERS:
         lessons, main, minor = chapter_cards(cards, ch)
         out = [
@@ -277,15 +277,15 @@ def write_indexes(cards):
             "",
             "## 課程",
             "",
-            "照順序讀；每一課是一張觀念卡。",
+            "依序閱讀的觀念卡。",
             "",
         ]
         out += lesson_lines(ch, lessons) + [""]
         if main or minor:
-            out += ["## 遇到狀況", "", "照你看到的畫面或錯誤找。", ""]
+            out += ["## 常見狀況", "", "依畫面或錯誤訊息查找。", ""]
             out += [f"- [{m['title']}]({s}.md)" for s, m in main] + [""]
         if minor:
-            out += [f'??? note "較少碰到的狀況（{len(minor)} 張）"', ""]
+            out += [f'??? note "次要狀況（{len(minor)} 張）"', ""]
             out += [f"    - [{m['title']}]({s}.md)" for s, m in minor] + [""]
         path = DOCS / ch["area"] / "index.md"
         path.write_text("\n".join(out), encoding="utf-8")
@@ -322,7 +322,7 @@ def cover_toc(cards):
             n = len(main) + len(minor)
             if n:
                 out += [
-                    f"[遇到狀況 {n} 張]({a}/index.md#遇到狀況)",
+                    f"[常見狀況 {n} 張]({a}/index.md#常見狀況)",
                     "{: .chapter-more }",
                     "",
                 ]
@@ -351,7 +351,7 @@ def nav_entry(indent, s, m, area):
 
 
 def write_nav(cards):
-    """zensical.toml 的 nav：分部 → 章（章頁、課、遇到狀況）。"""
+    """zensical.toml 的 nav：分部 → 章（章頁、課、常見狀況）。"""
     lines = [
         "nav = [", '  { "首頁" = "index.md" },',
         '  { "錯誤訊息總表" = "errors.md" },',
@@ -367,7 +367,7 @@ def write_nav(cards):
             ]
             lines += [nav_entry("      ", s, m, a) for s, m in lessons]
             if main or minor:
-                lines.append('      { "遇到狀況" = [')
+                lines.append('      { "常見狀況" = [')
                 lines += [
                     nav_entry("        ", s, m, a) for s, m in main + minor
                 ]

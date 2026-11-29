@@ -1,19 +1,19 @@
 ---
 slug: py-three
 type: concept
-title: 三個 Python，與 venv、uv、conda 怎麼選
+title: "三種 Python 與環境工具（venv、uv、conda）"
 area: py
-rhino: [8, 9]
+rhino: [8]
 errors: []
 verified: official-doc
 verified_env: ""
 verified_date: ""
-sources: [RH7, RH1, W6, W8, W15]
+sources: [RH7, W6, W8, W15]
 priority: P1
 related: [py-uv, py-conda, py-no-module, gh-runtime, gh-r-pkg, win-not-found]
 ---
 
-# 三個 Python，與 venv、uv、conda 怎麼選
+# 三種 Python 與環境工具（venv、uv、conda）
 
 **電腦裡通常有三個 Python，各有自己的套件，裝在一邊、另一邊看不到。**
 
@@ -104,8 +104,6 @@ related: [py-uv, py-conda, py-no-module, gh-runtime, gh-r-pkg, win-not-found]
 </div>
 </figure>
 
-<div class="shot-todo"><b>①</b>終端機｜執行 <code>where.exe python</code>｜框各行路徑（遮蔽使用者名稱）</div>
-
 ## 說明
 
 在 .venv（專案專用的套件箱）裝了 numpy，Rhino 裡還是沒有；Rhino 的套件要另外裝 [RH7]。專案的套件用下表其中一種工具管。
@@ -132,8 +130,8 @@ python -m pip install -r requirements.txt
 | 從哪裝 | Microsoft Store，或 `winget install 9NQ7512CXL7T` |
 | 裝之前 | 先移除舊的 Python launcher，兩者都用 `py` 指令 |
 | 系統 | 只支援 Windows 10、Server 2022 以上 |
-| 版本 | 預設裝最新版，不一定和 Rhino 9 的 3.13 相同 [RH1]；要用 uv 或 PEP 723 測給 Rhino 9 用的程式碼，就釘 3.13（未驗證） |
-| 常用指令 | `py list` 看已裝版本，`py install 3.13` 加裝別版 [W6] |
+| 版本 | 預設裝最新版 |
+| 常用指令 | `py list` 看已裝版本，`py install <版本>` 加裝別版 [W6] |
 | 舊安裝程式 | Python 3.16 起不再提供 [W15] |
 
 Python install manager：
@@ -141,7 +139,6 @@ Python install manager：
 ```powershell
 winget install 9NQ7512CXL7T
 py list
-py install 3.13
 ```
 
 ## 常見狀況
@@ -155,7 +152,6 @@ py install 3.13
 ## 來源
 
 - [RH7] Rhino Developer：Language Initialization — <https://developer.rhino3d.com/guides/scripting/advanced-langinit>（官方）
-- [RH1] Rhino Developer：What's new in Rhino 9 — <https://developer.rhino3d.com/guides/general/new-in-v9/>（官方）
 - [W6] Python Docs：Using Python on Windows — <https://docs.python.org/3/using/windows.html>（官方）
 - [W8] Python Packaging User Guide：Install packages in a virtual environment using pip and venv — <https://packaging.python.org/en/latest/guides/installing-using-pip-and-virtual-environments>（官方）
 - [W15] Python.org：Python install manager 26.2 — <https://www.python.org/downloads/release/pymanager-262/>（官方）

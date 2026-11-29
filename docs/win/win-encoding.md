@@ -1,7 +1,7 @@
 ---
 slug: win-encoding
 type: problem
-title: 中文變亂碼或檔案讀不了（cp950、UTF-16、Big5）
+title: "中文亂碼與檔案編碼（cp950、UTF-16、Big5）"
 area: win
 rhino: []
 errors:
@@ -15,7 +15,7 @@ priority: P2
 related: [win-terminal, vsc-settings, git-setup, py-three]
 ---
 
-# 中文變亂碼或檔案讀不了（cp950、UTF-16、Big5）
+# 中文亂碼與檔案編碼（cp950、UTF-16、Big5）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -136,10 +136,6 @@ related: [win-terminal, vsc-settings, git-setup, py-three]
 
 ## 你會看到
 
-<div class="shot-todo"><b>①</b>VS Code 狀態列｜Big5 檔亂碼｜框編碼標籤</div>
-
-<div class="shot-todo"><b>②</b>終端機｜cp950 traceback｜框 codec 名稱</div>
-
 常見三種：VS Code 打開舊檔，中文註解變成怪字；Python 跑到一半報錯，訊息裡有 `cp950`；PowerShell 用 `>` 存出來的檔，Git 說它是二進位檔。
 
 ```text
@@ -164,7 +160,7 @@ python -c "import sys; print(sys.flags.utf8_mode)"
 ```
 
 - 單一來源說 Python 3.15 起預設就用 UTF-8，3.14 以前才會這樣（未驗證）。
-- Rhino 內建的 Python 3.9／3.13 是否受影響（未驗證）。
+- Rhino 內建的 Python 3.9 是否受影響（未驗證）。
 - Git 把中文檔名顯示成 `\345\261` 這類數字，是另一件事，見 [裝好 Git 先設](../git/git-setup.md)。
 
 ## 預防

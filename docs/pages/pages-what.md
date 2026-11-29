@@ -1,7 +1,7 @@
 ---
 slug: pages-what
 type: concept
-title: GitHub Pages：網址、一律公開、發布來源
+title: "GitHub Pages 基本設定（網址、公開、發布來源）"
 area: pages
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [pages-404, pages-actions-failed, pages-stale, pages-images]
 ---
 
-# GitHub Pages：網址、一律公開、發布來源
+# GitHub Pages 基本設定（網址、公開、發布來源）
 
 **GitHub Pages 把 repo 變成網站；免費帳號只能從 public repo 發布，網站任何人都看得到。**
 
@@ -154,10 +154,6 @@ related: [pages-404, pages-actions-failed, pages-stale, pages-images]
 </ol>
 </div>
 </figure>
-
-<div class="shot-todo"><b>①</b>repo 的 Settings &gt; Pages｜Source 下拉選單展開｜框 Deploy from a branch、GitHub Actions 兩個選項</div>
-
-<div class="shot-todo"><b>②</b>瀏覽器｜網站已上線｜框網址列的 <code>&lt;帳號&gt;.github.io/&lt;repo&gt;</code></div>
 
 ## 說明
 

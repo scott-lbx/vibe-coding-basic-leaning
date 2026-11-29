@@ -1,7 +1,7 @@
 ---
 slug: git-divergent
 type: problem
-title: You have divergent branches
+title: "分岔的 branch（divergent branches）"
 area: git
 rhino: []
 errors:
@@ -14,7 +14,7 @@ priority: P2
 related: [git-rejected, git-conflict, git-setup]
 ---
 
-# You have divergent branches
+# 分岔的 branch（divergent branches）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -128,8 +128,6 @@ related: [git-rejected, git-conflict, git-setup]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>終端機｜pull 失敗｜框 hint 那幾行</div>
 
 `git pull` 失敗，印出一段 `hint:`，關鍵字是 divergent branches（實測，節錄）：
 

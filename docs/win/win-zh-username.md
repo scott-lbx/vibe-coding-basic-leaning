@@ -1,9 +1,9 @@
 ---
 slug: win-zh-username
 type: problem
-title: 使用者名稱是中文，Rhino Python 或 conda 起不來
+title: "中文使用者名稱的問題"
 area: win
-rhino: [8, 9]
+rhino: [8]
 errors: []
 verified: untested
 verified_env: ""
@@ -13,7 +13,7 @@ priority: P2
 related: [gh-init-failed, proj-path, py-conda]
 ---
 
-# 使用者名稱是中文，Rhino Python 或 conda 起不來
+# 中文使用者名稱的問題
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -107,8 +107,6 @@ related: [gh-init-failed, proj-path, py-conda]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>中文帳號下的 ScriptEditor｜初始化失敗（重現得到才拍）｜框訊息</div>
 
 Windows 的使用者名稱（`C:\Users\` 底下那個資料夾名稱）是中文，Rhino 的 ScriptEditor（腳本編輯器）一開 Python 3 就初始化失敗，或 conda 裝不起來。實際的錯誤原文收在 [Python 3 failed initialization](../gh/gh-init-failed.md)。
 

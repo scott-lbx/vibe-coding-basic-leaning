@@ -1,7 +1,7 @@
 ---
 slug: git-secret
 type: problem
-title: 密鑰進了 commit 或對話：GH013
+title: "commit 裡的密鑰（GH013）"
 area: git
 rhino: []
 errors:
@@ -15,7 +15,7 @@ priority: P1
 related: [git-ignore, git-still-tracked, git-undo, ai-rules-ignored]
 ---
 
-# 密鑰進了 commit 或對話：GH013
+# commit 裡的密鑰（GH013）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -145,10 +145,6 @@ related: [git-ignore, git-still-tracked, git-undo, ai-rules-ignored]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>終端機｜GH013（拋棄式 repo、假 key）｜框路徑行號，unblock 網址標「不要點」</div>
-
-<div class="shot-todo"><b>②</b>VS Code｜push 失敗｜框 Open Git Log</div>
 
 在 VS Code 按 **Sync Changes** 會跳出失敗對話框，按 **Open Git Log** 才看得到完整訊息。訊息裡有 `GH013`、`Push cannot contain secrets` 字樣（未驗證），接著列出密鑰在哪個 commit、哪個檔第幾行 [G14]：
 

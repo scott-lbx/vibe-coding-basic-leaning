@@ -191,7 +191,7 @@ def chips(m):
 
 
 def sidebar(cards, cur, up):
-    """左側目錄：首頁、錯誤總表、分部 → 章 → 課｜遇到狀況。目前頁標 .on 並展開。"""
+    """左側目錄：首頁、錯誤總表、分部 → 章 → 課｜常見狀況。目前頁標 .on 並展開。"""
 
     def link(href, text, key):
         on = ' class="on" aria-current="page"' if key == cur else ""
@@ -224,7 +224,7 @@ def sidebar(cards, cur, up):
             if probs:
                 po = " open" if cur in {s for s, _ in probs} else ""
                 out.append(
-                    f"<details{po}><summary>遇到狀況（{len(probs)}）</summary><div>"
+                    f"<details{po}><summary>常見狀況（{len(probs)}）</summary><div>"
                 )
                 out += [link(f"{a}/{s}.html", m["title"], s) for s, m in probs]
                 out.append("</div></details>")

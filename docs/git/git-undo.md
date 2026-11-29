@@ -1,7 +1,7 @@
 ---
 slug: git-undo
 type: problem
-title: 改壞了想回到之前（自己改的、AI 改的）
+title: "回到之前的版本"
 area: git
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [git-commit, git-branch, git-publish]
 ---
 
-# 改壞了想回到之前（自己改的、AI 改的）
+# 回到之前的版本
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -154,12 +154,6 @@ related: [git-commit, git-branch, git-publish]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>Discard Changes 確認框｜框「無法復原」</div>
-
-<div class="shot-todo"><b>②</b>Graph 右鍵｜框 Revert</div>
-
-<div class="shot-todo"><b>③</b>Claude Code /rewind 選單｜框還原範圍</div>
 
 程式跑不動了，或 AI 改了一堆檔，你想回到改之前的樣子。先問自己一題：**改壞的東西 commit（存成一個版本）了沒？**
 

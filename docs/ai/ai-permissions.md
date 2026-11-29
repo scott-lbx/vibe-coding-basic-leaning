@@ -1,7 +1,7 @@
 ---
 slug: ai-permissions
 type: concept
-title: 權限模式與 Plan 模式（Shift+Tab）
+title: "AI 權限模式與 Plan 模式"
 area: ai
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [ai-auto-acted, ai-rules-ignored, git-undo]
 ---
 
-# 權限模式與 Plan 模式（Shift+Tab）
+# AI 權限模式與 Plan 模式
 
 **權限模式決定 AI 動手前問不問你；Claude Code 按 Shift+Tab 切換。**
 
@@ -123,10 +123,6 @@ related: [ai-auto-acted, ai-rules-ignored, git-undo]
 </ol>
 </div>
 </figure>
-
-<div class="shot-todo"><b>①</b>Claude Code 底部模式列｜各模式拼成一列｜框模式名稱</div>
-
-<div class="shot-todo"><b>②</b>plan 模式產出的計畫｜等待核准｜框核准選項</div>
 
 ## 說明
 

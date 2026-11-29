@@ -1,7 +1,7 @@
 ---
 slug: pages-images
 type: problem
-title: 本機正常，網站上破圖
+title: "網站上的破圖"
 area: pages
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P2
 related: [pages-what, pages-404, git-too-large]
 ---
 
-# 本機正常，網站上破圖
+# 網站上的破圖
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -137,8 +137,6 @@ related: [pages-what, pages-404, git-too-large]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>瀏覽器開發者工具的 Network 分頁｜圖片請求 404｜框網址裡錯的那段路徑</div>
 
 在 VS Code 預覽裡圖片正常，上了 `https://<帳號>.github.io/<repo>/` 卻變成破圖或空白框。
 

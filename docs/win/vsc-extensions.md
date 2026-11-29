@@ -1,7 +1,7 @@
 ---
 slug: vsc-extensions
 type: concept
-title: 要裝的擴充套件：Python、C# Dev Kit
+title: "VS Code 擴充套件（Python、C# Dev Kit）"
 area: win
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [vsc-settings, py-no-module, gh-autocomplete]
 ---
 
-# 要裝的擴充套件：Python、C# Dev Kit
+# VS Code 擴充套件（Python、C# Dev Kit）
 
 **寫 Python 裝 Python 擴充，寫 C# 裝 C# Dev Kit；認明發行者是 Microsoft。**
 
@@ -140,8 +140,6 @@ related: [vsc-settings, py-no-module, gh-autocomplete]
 </ol>
 </div>
 </figure>
-
-<div class="shot-todo"><b>①</b>Extensions 面板｜搜 Python｜框 ms-python.python 與發行者</div>
 
 ## 說明
 

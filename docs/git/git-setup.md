@@ -1,7 +1,7 @@
 ---
 slug: git-setup
 type: concept
-title: 裝好 Git 先設：版本、編輯器、身分（noreply）
+title: "Git 初次設定（版本、編輯器、noreply 身分）"
 area: git
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [git-who, git-harmless, git-first-push, win-not-found]
 ---
 
-# 裝好 Git 先設：版本、編輯器、身分（noreply）
+# Git 初次設定（版本、編輯器、noreply 身分）
 
 **裝 Git for Windows 2.56.1 以上，編輯器選 VS Code，再設好主線名稱與 noreply 信箱；整台電腦只做一次。**
 
@@ -134,12 +134,6 @@ related: [git-who, git-harmless, git-first-push, win-not-found]
 </ol>
 </div>
 </figure>
-
-<div class="shot-todo"><b>①</b>Git for Windows 安裝程式｜Choosing the default editor 頁｜框下拉選單</div>
-
-<div class="shot-todo"><b>②</b>GitHub Settings &gt; Emails｜已勾 Keep my email addresses private｜框 noreply 地址</div>
-
-<div class="shot-todo"><b>③</b>終端機｜git config --global user.email 執行後｜框印出的 user.email</div>
 
 ## 說明
 

@@ -1,7 +1,7 @@
 ---
 slug: git-conflict-gh
 type: problem
-title: ".gh 衝突：Cannot merge binary files"
+title: ".gh 檔衝突（Cannot merge binary files）"
 area: git
 rhino: []
 errors:
@@ -15,7 +15,7 @@ priority: P1
 related: [git-conflict, git-rejected, git-branch]
 ---
 
-# .gh 衝突：Cannot merge binary files
+# .gh 檔衝突（Cannot merge binary files）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -132,8 +132,6 @@ related: [git-conflict, git-rejected, git-branch]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>VS Code Source Control 的 Merge Changes 區｜.gh 衝突中｜標「沒有 Accept，只能二選一」</div>
 
 在終端機會看到：
 

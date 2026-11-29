@@ -1,7 +1,7 @@
 ---
 slug: ai-auto-acted
 type: problem
-title: 它沒問就動手，或每一步都要我按允許
+title: "AI 的確認時機"
 area: ai
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [ai-permissions, git-undo, ai-rules-ignored]
 ---
 
-# 它沒問就動手，或每一步都要我按允許
+# AI 的確認時機
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -117,10 +117,6 @@ related: [ai-permissions, git-undo, ai-rules-ignored]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>模式列｜顯示 auto｜框 <code>auto mode on</code></div>
-
-<div class="shot-todo"><b>②</b>核准提示｜AI 要刪檔或跑指令｜框「以後都允許」（<b>Yes, and don't ask again</b>）與刪檔路徑</div>
 
 兩種相反的情況：AI 沒問你就改檔、跑指令；或每個動作都跳出 **Do you want to proceed?** 要你按 **Yes** [A7]。
 

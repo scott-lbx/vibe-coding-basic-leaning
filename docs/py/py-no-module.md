@@ -1,7 +1,7 @@
 ---
 slug: py-no-module
 type: problem
-title: 裝了套件還是黃線或 No module named
+title: "找不到套件（No module named）"
 area: py
 rhino: []
 errors:
@@ -15,7 +15,7 @@ priority: P1
 related: [py-three, py-uv, gh-r-pkg, win-not-found, win-exec-policy]
 ---
 
-# 裝了套件還是黃線或 No module named
+# 找不到套件（No module named）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -129,10 +129,6 @@ related: [py-three, py-uv, gh-r-pkg, win-not-found, win-exec-policy]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>VS Code 編輯器｜<code>import numpy</code> 有黃色波浪線｜框滑鼠移上去的提示</div>
-
-<div class="shot-todo"><b>②</b>Python: Select Interpreter 清單｜展開中｜框 .venv 那一項</div>
 
 編輯器的提示，或執行時終端機的錯誤：
 

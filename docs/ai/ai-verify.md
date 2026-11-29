@@ -1,7 +1,7 @@
 ---
 slug: ai-verify
 type: problem
-title: AI 說測過了，GH 跑出來不對
+title: "AI 測試結果的查核"
 area: ai
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P2
 related: [gh-script-errors, gh-unchanged, ai-rhino-version]
 ---
 
-# AI 說測過了，GH 跑出來不對
+# AI 測試結果的查核
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -123,8 +123,6 @@ related: [gh-script-errors, gh-unchanged, ai-rhino-version]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>AI 回覆「已通過」卻沒附輸出｜對話畫面｜標「缺證據」</div>
 
 AI 回你「都測過了」「已通過」，可是在 GH 裡，Script 元件跑出來的結果不對或變紅。
 

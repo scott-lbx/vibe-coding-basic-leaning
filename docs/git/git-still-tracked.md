@@ -1,7 +1,7 @@
 ---
 slug: git-still-tracked
 type: problem
-title: 寫進 .gitignore 了，檔案還在變更清單
+title: ".gitignore 沒生效的檔案"
 area: git
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [git-ignore, git-secret, git-too-large]
 ---
 
-# 寫進 .gitignore 了，檔案還在變更清單
+# .gitignore 沒生效的檔案
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -145,8 +145,6 @@ related: [git-ignore, git-secret, git-too-large]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>Source Control｜.env 已列在 .gitignore｜框仍顯示 M 的檔</div>
 
 `.gitignore` 裡明明寫了 `.env`，VS Code 的 Source Control 面板還是列出它，旁邊標 **M**（modified，已修改）。
 

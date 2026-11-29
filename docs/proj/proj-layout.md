@@ -1,7 +1,7 @@
 ---
 slug: proj-layout
 type: concept
-title: 專案資料夾樣板：README 給人、AGENTS.md 給 AI
+title: "專案資料夾樣板（README、AGENTS.md）"
 area: proj
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [proj-path, ai-rules, git-ignore, git-still-tracked]
 ---
 
-# 專案資料夾樣板：README 給人、AGENTS.md 給 AI
+# 專案資料夾樣板（README、AGENTS.md）
 
 **根目錄放 README.md 給人看、AGENTS.md 給 AI 看，其餘照用途分資料夾。**
 
@@ -177,8 +177,6 @@ related: [proj-path, ai-rules, git-ignore, git-still-tracked]
 </ol>
 </div>
 </figure>
-
-<div class="shot-todo"><b>①</b>VS Code 的 Explorer｜樣板資料夾樹全部展開｜每個資料夾旁註一句用途</div>
 
 ## 說明
 

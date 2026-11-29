@@ -1,7 +1,7 @@
 ---
 slug: ai-rules-ignored
 type: problem
-title: AI 不照規則做（含聊太久、deny）
+title: "AI 沒照規則做"
 area: ai
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [ai-rules, ai-permissions, git-secret]
 ---
 
-# AI 不照規則做（含聊太久、deny）
+# AI 沒照規則做
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -152,10 +152,6 @@ related: [ai-rules, ai-permissions, git-secret]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>/context｜輸入 <code>/context all</code> 後｜框 Memory files 段</div>
-
-<div class="shot-todo"><b>②</b>settings.json｜範例內容｜框 permissions.deny</div>
 
 規則檔明明寫了，AI 還是照自己的做法；或聊了很久之後，前面講好的規矩不見了。
 

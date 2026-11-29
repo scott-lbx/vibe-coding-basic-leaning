@@ -1,7 +1,7 @@
 ---
 slug: git-login
 type: problem
-title: push 要我打密碼、登入視窗沒跳出來
+title: "push 登入問題"
 area: git
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [git-repo-not-found, git-publish, git-setup]
 ---
 
-# push 要我打密碼、登入視窗沒跳出來
+# push 登入問題
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -139,10 +139,6 @@ related: [git-repo-not-found, git-publish, git-setup]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>Git Credential Manager 視窗｜第一次 push｜框瀏覽器登入</div>
-
-<div class="shot-todo"><b>②</b>Windows 認證管理員｜已登入｜框 git:https://github.com</div>
 
 push 或 clone 時，終端機要你輸入帳號與密碼；打了 GitHub 密碼還是失敗，訊息裡有 `Support for password authentication was removed`（未驗證）。也可能登入視窗一直沒跳出來。
 

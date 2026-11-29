@@ -1,7 +1,7 @@
 ---
 slug: vsc-trust
 type: problem
-title: VS Code 或 Claude Code 問「信任這個資料夾嗎」
+title: "資料夾信任提示（Workspace Trust）"
 area: win
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [vsc-open-folder, vsc-settings, ai-permissions]
 ---
 
-# VS Code 或 Claude Code 問「信任這個資料夾嗎」
+# 資料夾信任提示（Workspace Trust）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -140,10 +140,6 @@ related: [vsc-open-folder, vsc-settings, ai-permissions]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>VS Code Workspace Trust 對話框｜第一次開｜框兩個按鈕</div>
-
-<div class="shot-todo"><b>②</b>Claude Code 信任提示｜預設選 No｜框路徑</div>
 
 - VS Code 第一次開某個資料夾時，跳出 Workspace Trust 對話框，按鈕是 **Yes, I trust the authors** 與 **No, I don't trust the authors**。
 - Claude Code 第一次在某個資料夾啟動時，問你信不信任這個資料夾，選項有 **Yes, I trust this folder**，預設停在 **No, exit**（未驗證）。

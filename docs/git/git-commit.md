@@ -1,7 +1,7 @@
 ---
 slug: git-commit
 type: concept
-title: commit 與歷史（Source Control Graph）
+title: "commit 與歷史（Source Control Graph）"
 area: git
 rhino: []
 errors: []
@@ -150,10 +150,6 @@ related: [git-what, git-publish, git-undo, git-who]
 </ol>
 </div>
 </figure>
-
-<div class="shot-todo"><b>①</b>VS Code Source Control Graph｜展開一個 commit｜框代號、訊息、作者、時間</div>
-
-<div class="shot-todo"><b>②</b>VS Code Source Control 的 Changes 清單｜寫好訊息｜框 Commit 鈕</div>
 
 ## 說明
 

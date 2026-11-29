@@ -1,7 +1,7 @@
 ---
 slug: git-ignore
 type: concept
-title: .gitignore：什麼進 Git、什麼不進
+title: ".gitignore 排除清單"
 area: git
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [git-still-tracked, git-secret, git-too-large, proj-layout]
 ---
 
-# .gitignore：什麼進 Git、什麼不進
+# .gitignore 排除清單
 
 **`.gitignore` 是「不要追蹤」的清單：重跑就能產生的、只有你這台電腦用得到的、密鑰，都寫進去。**
 
@@ -169,8 +169,6 @@ related: [git-still-tracked, git-secret, git-too-large, proj-layout]
 </ol>
 </div>
 </figure>
-
-<div class="shot-todo"><b>①</b>VS Code Explorer＋Source Control｜已忽略 .venv｜框 .gitignore 內容與變更清單</div>
 
 ## 說明
 

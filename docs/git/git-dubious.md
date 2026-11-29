@@ -1,7 +1,7 @@
 ---
 slug: git-dubious
 type: problem
-title: detected dubious ownership
+title: "repo 擁有者不符（dubious ownership）"
 area: git
 rhino: []
 errors:
@@ -16,7 +16,7 @@ priority: P2
 related: [proj-path, vsc-open-folder]
 ---
 
-# detected dubious ownership
+# repo 擁有者不符（dubious ownership）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -92,8 +92,6 @@ related: [proj-path, vsc-open-folder]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>終端機｜框錯誤與建議指令</div>
 
 ```text
 fatal: detected dubious ownership in repository at '<repo 路徑>'

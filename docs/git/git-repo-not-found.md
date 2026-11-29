@@ -1,7 +1,7 @@
 ---
 slug: git-repo-not-found
 type: problem
-title: "remote: Repository not found（網址或帳號不對）"
+title: "找不到遠端 repo（Repository not found）"
 area: git
 rhino: []
 errors:
@@ -16,7 +16,7 @@ priority: P1
 related: [git-login, git-publish, github-share]
 ---
 
-# remote: Repository not found（網址或帳號不對）
+# 找不到遠端 repo（Repository not found）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -109,8 +109,6 @@ related: [git-login, git-publish, github-share]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>終端機｜push 或 clone 失敗｜框 remote 那行</div>
 
 push 或 clone 時出現下面其中一種（第一、三行確切字樣未驗證）：
 

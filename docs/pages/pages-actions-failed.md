@@ -1,7 +1,7 @@
 ---
 slug: pages-actions-failed
 type: problem
-title: 部署失敗：Get Pages site failed 等
+title: "部署失敗（Get Pages site failed）"
 area: pages
 rhino: []
 errors:
@@ -16,7 +16,7 @@ priority: P1
 related: [pages-what, pages-404, pages-stale]
 ---
 
-# 部署失敗：Get Pages site failed 等
+# 部署失敗（Get Pages site failed）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -192,10 +192,6 @@ related: [pages-what, pages-404, pages-stale]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>repo 的 Actions 分頁｜最近一次 run 是紅叉｜框失敗的那次 run</div>
-
-<div class="shot-todo"><b>②</b>run 記錄頁｜展開失敗的步驟｜框錯誤那一行</div>
 
 點進紅叉的 run（部署跑一次的紀錄）、展開失敗的步驟，會看到其中一則：
 

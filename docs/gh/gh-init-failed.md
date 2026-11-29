@@ -1,9 +1,9 @@
 ---
 slug: gh-init-failed
 type: problem
-title: Python 3 failed initialization／environment is corrupted
+title: "Python 3 初始化失敗（failed initialization）"
 area: gh
-rhino: [8, 9]
+rhino: [8]
 errors:
   - "is not yet ready or failed initialization（未驗證）"
   - "Environment \"default\" is corrupted"
@@ -17,7 +17,7 @@ priority: P1
 related: [gh-runtime, win-zh-username, proj-path, py-conda]
 ---
 
-# Python 3 failed initialization／environment is corrupted
+# Python 3 初始化失敗（failed initialization）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -133,10 +133,6 @@ related: [gh-runtime, win-zh-username, proj-path, py-conda]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>ScriptEditor｜Python 3 初始化失敗｜框訊息</div>
-
-<div class="shot-todo"><b>②</b>ScriptEditor 的 Tools > Advanced 選單｜展開｜框 Reset Python 3 (CPython) Runtime</div>
 
 開 ScriptEditor 或 Python 3 Script 元件時，出現下面其中一種（第一行前面還有版本號；原文待實測補，未驗證）：
 

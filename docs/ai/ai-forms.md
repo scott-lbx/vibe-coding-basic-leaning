@@ -1,7 +1,7 @@
 ---
 slug: ai-forms
 type: concept
-title: 網頁對話、IDE、CLI：AI 碰得到的不一樣
+title: "三種 AI 工具形式（網頁對話、IDE、CLI）"
 area: ai
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P2
 related: [ai-permissions, vsc-open-folder, ai-shell]
 ---
 
-# 網頁對話、IDE、CLI：AI 碰得到的不一樣
+# 三種 AI 工具形式（網頁對話、IDE、CLI）
 
 **網頁對話只看得到你貼的內容；IDE 與 CLI 裡的 AI 能自己讀檔、改檔、跑指令。**
 

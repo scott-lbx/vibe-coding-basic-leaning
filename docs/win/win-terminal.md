@@ -1,7 +1,7 @@
 ---
 slug: win-terminal
 type: concept
-title: 終端機有三種：PowerShell、cmd、Git Bash
+title: "三種終端機（PowerShell、cmd、Git Bash）"
 area: win
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [win-not-found, win-exec-policy, ai-shell]
 ---
 
-# 終端機有三種：PowerShell、cmd、Git Bash
+# 三種終端機（PowerShell、cmd、Git Bash）
 
 **終端機（打字下指令的視窗）在 Windows 上常見三種，指令寫法不完全通用；看提示字元就知道現在是哪一種。**
 
@@ -107,10 +107,6 @@ related: [win-not-found, win-exec-policy, ai-shell]
 </ol>
 </div>
 </figure>
-
-<div class="shot-todo"><b>①</b>VS Code 終端機｜「+」旁的下拉選單展開｜框 PowerShell、Command Prompt、Git Bash 三項</div>
-
-<div class="shot-todo"><b>②</b>PowerShell 與 cmd 並排｜剛開啟｜框提示字元 <code>PS C:\&gt;</code> 與 <code>C:\&gt;</code></div>
 
 ## 說明
 

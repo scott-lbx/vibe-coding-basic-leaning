@@ -1,7 +1,7 @@
 ---
 slug: git-index-lock
 type: problem
-title: "index.lock: File exists"
+title: "殘留的鎖檔（index.lock）"
 area: git
 rhino: []
 errors:
@@ -14,7 +14,7 @@ priority: P2
 related: [proj-path, git-commit]
 ---
 
-# index.lock: File exists
+# 殘留的鎖檔（index.lock）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -117,8 +117,6 @@ related: [proj-path, git-commit]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>終端機｜操作中斷後｜框錯誤路徑</div>
 
 commit、pull 或切 branch 時失敗，訊息如下（實測）：
 

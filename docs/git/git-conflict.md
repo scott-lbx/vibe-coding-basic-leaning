@@ -1,7 +1,7 @@
 ---
 slug: git-conflict
 type: problem
-title: 檔案裡出現 <<<<<<< 和 =======
+title: "文字檔衝突（<<<<<<< 與 =======）"
 area: git
 rhino: []
 errors:
@@ -15,7 +15,7 @@ priority: P1
 related: [git-conflict-gh, git-rejected, git-branch]
 ---
 
-# 檔案裡出現 <<<<<<< 和 =======
+# 文字檔衝突（<<<<<<< 與 =======）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -138,10 +138,6 @@ related: [git-conflict-gh, git-rejected, git-branch]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>VS Code 衝突檔｜合併後｜框四個選項（Accept Current Change、Accept Incoming Change、Accept Both Changes、Compare Changes）</div>
-
-<div class="shot-todo"><b>②</b>Merge Editor｜三欄｜標 Incoming、Current、Result</div>
 
 在終端機會看到：
 

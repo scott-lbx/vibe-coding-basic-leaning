@@ -29,13 +29,6 @@ body[data-md-color-scheme="slate"][data-md-color-accent] {
 [data-md-color-scheme="slate"] .chip-tested { color: #7fc79c; }
 [data-md-color-scheme="slate"] .chip-untested { color: #e0b44c; }
 
-/* 截圖待補：M1 實機截圖前的佔位框（中性灰，不用紅色以免看起來像錯誤） */
-.shot-todo { border: 1px dashed var(--md-default-fg-color--lighter); border-radius: .2rem; padding: .6rem .9rem;
-             margin: 1rem 0; font-size: .74rem; color: var(--md-default-fg-color--light); }
-.shot-todo::before { content: "截圖待補"; display: inline-block; font-weight: 700;
-                     color: var(--md-default-fg-color--light); margin-right: .6rem; }
-.shot-todo b { margin-right: .3rem; }
-
 /* 表格：主題預設 .64rem 偏小，錯誤原文要能直接對照 */
 .md-typeset table:not([class]) { font-size: .72rem; }
 
@@ -99,9 +92,11 @@ body[data-md-color-scheme="slate"][data-md-color-accent] {
   margin: 1.4rem 0; padding: .8rem .8rem .4rem; border: 1px solid #d5d8dd; border-radius: .2rem;
   background: var(--a-paper);
 }
-/* 手機：圖保持可讀的寬度，左右滑動看（只捲 SVG，步驟與按鈕不捲） */
+/* 圖框太窄（手機、或側欄占去寬度）：圖保持可讀的寬度，左右滑動看（只捲 SVG，步驟與按鈕不捲）。
+   依圖框本身的寬度判斷（container query），不看視窗寬度。 */
+.anim-view { container-type: inline-size; }
 .anim-scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; }
-@media (max-width: 44.9375em) {
+@container (max-width: 560px) {
   .anim-scroll > svg { min-width: 600px; }
   .anim-scroll > svg.vsc { min-width: 720px; }
   .anim-scroll::after { content: "← 左右滑動看完整畫面 →"; display: block; font-size: .64rem;

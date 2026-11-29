@@ -1,19 +1,19 @@
 ---
 slug: ai-rhino-version
 type: problem
-title: AI 不知道我用哪版 Rhino
+title: "AI 不知道的 Rhino 版本"
 area: ai
-rhino: [8, 9]
+rhino: [8]
 errors: []
 verified: untested
 verified_env: ""
 verified_date: ""
-sources: [RH1]
+sources: []
 priority: P1
 related: [ai-rules, gh-runtime, gh-script-errors]
 ---
 
-# AI 不知道我用哪版 Rhino
+# AI 不知道的 Rhino 版本
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -24,11 +24,11 @@ related: [ai-rules, gh-runtime, gh-script-errors]
 <text x="116" y="180" text-anchor="middle">你的 Rhino</text>
 <use class="ai" xlink:href="#i-robot" x="560" y="70" width="80" height="80"/>
 <text x="600" y="180" text-anchor="middle">AI</text>
-<text class="big mute" x="600" y="58" text-anchor="middle" data-s="1-2">8？9？</text>
+<text class="big mute" x="600" y="58" text-anchor="middle" data-s="1-2">哪一版？</text>
 <g data-s="=2">
 <path class="arrow bad flow" d="M556 160 H 222" marker-end="url(#a-arrow-bad)"/>
 <use class="bad" xlink:href="#i-no" x="364" y="144" width="32" height="32"/>
-<text class="sub bad" x="380" y="136" text-anchor="middle">8、9 的做法混在一起</text>
+<text class="sub bad" x="380" y="136" text-anchor="middle">不同版本的做法混在一起</text>
 <text class="sub bad" x="380" y="196" text-anchor="middle">跑不動</text>
 </g>
 <g data-s="3">
@@ -46,7 +46,7 @@ related: [ai-rules, gh-runtime, gh-script-errors]
 </svg>
 <ol class="anim-steps">
 <li>AI 不會自己知道你用哪版 Rhino、GH、Script 語言，只能猜。</li>
-<li>猜錯就把 8、9 的做法混在一起，在你的 Rhino 跑不動。</li>
+<li>猜錯就把不同版本的做法混在一起，在你的 Rhino 跑不動。</li>
 <li>在 <code>AGENTS.md</code> 第一段寫 Rhino 版本、GH1、Script 語言。</li>
 <li>AI 照你的版本回答；出錯時把錯誤原文和版本一起貼給它。</li>
 </ol>
@@ -104,7 +104,7 @@ related: [ai-rules, gh-runtime, gh-script-errors]
 <text class="v-dim" x="330" y="200" text-anchor="end">1</text>
 <text x="342" y="200" style="fill:#1f1f1f">## 環境</text>
 <text class="v-dim" x="330" y="222" text-anchor="end">2</text>
-<text x="342" y="222" style="fill:#1f1f1f;font-size:11px">- Rhino 9（版本號照關於視窗抄）、Grasshopper 1（GH1）</text>
+<text x="342" y="222" style="fill:#1f1f1f;font-size:11px">- Rhino 8（版本號照關於視窗抄）、Grasshopper 1（GH1）</text>
 <text class="v-dim" x="330" y="244" text-anchor="end">3</text>
 <text x="342" y="244" style="fill:#1f1f1f">- Script 元件用 Python 3</text>
 <text class="v-dim" x="330" y="266" text-anchor="end">4</text>
@@ -129,24 +129,22 @@ related: [ai-rules, gh-runtime, gh-script-errors]
 
 ## 你會看到
 
-<div class="shot-todo"><b>①</b>Rhino 關於視窗｜剛開啟｜框版本號</div>
-
-AI 給的寫法在你的 Rhino 跑不動，或把 Rhino 8、Rhino 9、不同 Grasshopper 版本的做法混在一起。
+AI 給的寫法在你的 Rhino 跑不動，或把不同版本 Rhino、Grasshopper 的做法混在一起。
 
 ## 原因
 
-AI 不會自己知道你用哪一版 Rhino、哪一版 Grasshopper、Script 元件用哪種語言，只能猜；Rhino 9 和 8 本來就有不少差異 [RH1]。AI 也可能編出不存在的 API（程式提供的功能名稱）。
+AI 不會自己知道你用哪一版 Rhino、哪一版 Grasshopper、Script 元件用哪種語言，只能猜。AI 也可能編出不存在的 API（程式提供的功能名稱）。
 
 ## 解法
 
-1. 在 Rhino 點 **Help** > **About Rhinoceros**，跳出關於視窗（選單位置未驗證），抄下版本號（截圖 ①）。
+1. 在 Rhino 點 **Help** > **About Rhinoceros**，跳出關於視窗（選單位置未驗證），抄下版本號。
 2. 在規則檔（[AGENTS.md](ai-rules.md)）第一段寫上 Rhino 版本、GH1、Script 元件用的語言（範例如下）。
 3. 照 AI 的寫法跑出錯誤時，把錯誤原文和 Rhino 版本一起貼回給它。
 4. 錯誤原文怎麼複製，見 [元件變紅：錯誤在哪看、怎麼複製給 AI](../gh/gh-script-errors.md)。
 
 ```markdown
 ## 環境
-- Rhino 9（版本號照關於視窗抄）、Grasshopper 1（GH1）
+- Rhino 8（版本號照關於視窗抄）、Grasshopper 1（GH1）
 - Script 元件用 Python 3
 - 回答一律用繁體中文
 ```
@@ -154,7 +152,3 @@ AI 不會自己知道你用哪一版 Rhino、哪一版 Grasshopper、Script 元�
 ## 預防
 
 升級 Rhino 後，順手改規則檔第一段的版本號。
-
-## 來源
-
-- [RH1] Rhino Developer Docs：What's new in Rhino 9 — <https://developer.rhino3d.com/guides/general/new-in-v9/>（官方）

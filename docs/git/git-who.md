@@ -1,7 +1,7 @@
 ---
 slug: git-who
 type: problem
-title: Please tell me who you are／push 會公開 email
+title: "Git 身分未設定（Please tell me who you are）"
 area: git
 rhino: []
 errors:
@@ -16,7 +16,7 @@ priority: P1
 related: [git-setup, git-commit, git-publish]
 ---
 
-# Please tell me who you are／push 會公開 email
+# Git 身分未設定（Please tell me who you are）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -137,8 +137,6 @@ related: [git-setup, git-commit, git-publish]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>VS Code｜按 Commit 後｜框錯誤對話框</div>
 
 在終端機 commit 會看到：
 

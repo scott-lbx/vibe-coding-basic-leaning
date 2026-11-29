@@ -1,7 +1,7 @@
 ---
 slug: py-conda
 type: concept
-title: conda 與 Miniforge：(base)、服務條款錯誤
+title: "conda 與 Miniforge"
 area: py
 rhino: []
 errors:
@@ -14,7 +14,7 @@ priority: P2
 related: [py-three, win-exec-policy, win-zh-username]
 ---
 
-# conda 與 Miniforge：(base)、服務條款錯誤
+# conda 與 Miniforge
 
 **要用 conda 就裝 Miniforge；(base) 和服務條款錯誤各一個指令解決。**
 
@@ -113,10 +113,6 @@ related: [py-three, win-exec-policy, win-zh-username]
 </ol>
 </div>
 </figure>
-
-<div class="shot-todo"><b>①</b>終端機｜剛開啟｜框提示字元前的 (base)</div>
-
-<div class="shot-todo"><b>②</b>終端機｜出現 CondaToSNonInteractiveError｜框錯誤行</div>
 
 ## 說明
 

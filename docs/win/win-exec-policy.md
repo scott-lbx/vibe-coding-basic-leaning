@@ -1,7 +1,7 @@
 ---
 slug: win-exec-policy
 type: problem
-title: running scripts is disabled（venv、conda 啟用失敗）
+title: "腳本執行限制（running scripts is disabled）"
 area: win
 rhino: []
 errors:
@@ -16,7 +16,7 @@ priority: P1
 related: [win-terminal, win-not-found, py-three, py-conda]
 ---
 
-# running scripts is disabled（venv、conda 啟用失敗）
+# 腳本執行限制（running scripts is disabled）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -114,8 +114,6 @@ related: [win-terminal, win-not-found, py-three, py-conda]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>PowerShell｜執行 Activate.ps1｜框紅字錯誤</div>
 
 在 PowerShell 啟用 venv（虛擬環境，專案專用的套件箱）時，會出現一大段紅字：
 

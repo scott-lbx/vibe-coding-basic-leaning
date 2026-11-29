@@ -1,9 +1,9 @@
 ---
 slug: gh-unchanged
 type: problem
-title: 在 VS Code 改了，GH 結果沒變
+title: "VS Code 修改沒反映到 GH"
 area: gh
-rhino: [8, 9]
+rhino: [8]
 errors: []
 verified: untested
 verified_env: ""
@@ -13,7 +13,7 @@ priority: P1
 related: [gh-link, gh-path, vsc-settings]
 ---
 
-# 在 VS Code 改了，GH 結果沒變
+# VS Code 修改沒反映到 GH
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -148,12 +148,6 @@ related: [gh-link, gh-path, vsc-settings]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>VS Code 分頁｜檔案改了還沒存｜框分頁標題上的圓點</div>
-
-<div class="shot-todo"><b>②</b>ScriptEditor 的 Tools 選單｜展開｜框 Reload Python 3 (CPython) Engine</div>
-
-<div class="shot-todo"><b>③</b>C# Script 元件右鍵選單｜展開｜框 Discard Cache</div>
 
 在 VS Code 改了 `.py` 或 `.cs`，回 GH 重算，結果還是舊的，也沒有錯誤。
 

@@ -1,9 +1,9 @@
 ---
 slug: gh-autocomplete
 type: problem
-title: VS Code 裡沒有 Rhino 的自動完成
+title: "VS Code 裡的 Rhino 自動完成"
 area: gh
-rhino: [8, 9]
+rhino: [8]
 errors: []
 verified: untested
 verified_env: ""
@@ -13,7 +13,7 @@ priority: P1
 related: [gh-link, vsc-settings, vsc-extensions, git-ignore, py-no-module]
 ---
 
-# VS Code 裡沒有 Rhino 的自動完成
+# VS Code 裡的 Rhino 自動完成
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -141,10 +141,6 @@ related: [gh-link, vsc-settings, vsc-extensions, git-ignore, py-no-module]
 
 ## 你會看到
 
-<div class="shot-todo"><b>①</b>VS Code 編輯器｜import Rhino 那一行有黃線｜框黃線</div>
-
-<div class="shot-todo"><b>②</b>VS Code 編輯器｜設好之後打 RG. 跳出清單｜框補完清單</div>
-
 在 VS Code 打開 `.py`，`import Rhino` 那一行畫黃線；打開 `.cs` 則一堆紅線，打字時沒有任何提示。腳本在 GH 裡照樣能跑。
 
 ## 原因
@@ -157,7 +153,7 @@ VS Code 不認得 Rhino 的名稱：Python 要有 stubs（只列名稱與型別�
 
 === "Python"
 
-    1. 先在 Rhino 開過一次 ScriptEditor，它會自動在 `%USERPROFILE%\.rhinocode\py39-rh8\site-stubs\rhino3d-<版號>\` 產生 stubs（Rhino 9 的資料夾是 `py313-rh9`，未驗證）[RH20]。
+    1. 先在 Rhino 開過一次 ScriptEditor，它會自動在 `%USERPROFILE%\.rhinocode\py39-rh8\site-stubs\rhino3d-<版號>\` 產生 stubs [RH20]。
     2. 在 VS Code 按 Ctrl+Shift+P，打 **Preferences: Open User Settings (JSON)**，加入下面這段；放使用者設定，不放 `.vscode/settings.json`，路徑才不會進 Git（見 [使用者設定與工作區設定](../win/vsc-settings.md)）。
     3. 存檔後重開 `.py` 檔，看黃線有沒有消失。
     4. Rhino 更新後資料夾名稱裡的版號會變，要改成新的那個 [RH20]。

@@ -1,7 +1,7 @@
 ---
 slug: git-rejected
 type: problem
-title: "push 被拒：rejected（fetch first）"
+title: "push 被拒（rejected、fetch first）"
 area: git
 rhino: []
 errors:
@@ -16,7 +16,7 @@ priority: P1
 related: [git-publish, git-conflict, git-overwritten]
 ---
 
-# push 被拒：rejected（fetch first）
+# push 被拒（rejected、fetch first）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -150,8 +150,6 @@ related: [git-publish, git-conflict, git-overwritten]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>VS Code｜Sync Changes 或 push 失敗｜框對話框訊息與按鈕</div>
 
 在終端機會看到：
 

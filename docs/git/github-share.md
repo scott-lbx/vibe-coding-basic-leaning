@@ -1,7 +1,7 @@
 ---
 slug: github-share
 type: concept
-title: 和別人共用 repo：協作者與 Pull Request
+title: "repo 共用與 Pull Request"
 area: git
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P2
 related: [git-branch, git-rejected, git-conflict, git-repo-not-found]
 ---
 
-# 和別人共用 repo：協作者與 Pull Request
+# repo 共用與 Pull Request
 
 **協作者能直接 push；Pull Request 讓改動先被看過再合進 main。**
 
@@ -160,10 +160,6 @@ related: [git-branch, git-rejected, git-conflict, git-repo-not-found]
 </ol>
 </div>
 </figure>
-
-<div class="shot-todo"><b>①</b>Collaborators 頁｜邀請待接受｜框 Pending</div>
-
-<div class="shot-todo"><b>②</b>PR 頁｜框 Files changed 與 Merge 鈕</div>
 
 ## 說明
 

@@ -1,7 +1,7 @@
 ---
 slug: git-detached
 type: problem
-title: VS Code 左下只剩一串代號
+title: "左下只剩代號的 detached 狀態"
 area: git
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P2
 related: [git-branch, git-commit, git-undo]
 ---
 
-# VS Code 左下只剩一串代號
+# 左下只剩代號的 detached 狀態
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -144,8 +144,6 @@ related: [git-branch, git-commit, git-undo]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>狀態列｜切到舊 commit 後｜框代號</div>
 
 VS Code 左下角原本顯示 `main`，現在變成一串像 `76ee3ed` 的代號；終端機可能出現 detached HEAD（沒有接在任何 branch 上）字樣（確切字樣未驗證）。
 

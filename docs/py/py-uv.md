@@ -1,7 +1,7 @@
 ---
 slug: py-uv
 type: concept
-title: 用 uv 開新專案
+title: "uv 新專案"
 area: py
 rhino: []
 errors: []
@@ -10,10 +10,10 @@ verified_env: ""
 verified_date: ""
 sources: [W10]
 priority: P1
-related: [py-three, py-no-module, git-ignore, win-not-found, gh-pep723]
+related: [py-three, py-no-module, git-ignore, win-not-found]
 ---
 
-# 用 uv 開新專案
+# uv 新專案
 
 **uv 開新專案只要三步：`uv init` 建專案、`uv add` 加套件、`uv run` 執行。**
 
@@ -156,10 +156,6 @@ related: [py-three, py-no-module, git-ignore, win-not-found, gh-pep723]
 </div>
 </figure>
 
-<div class="shot-todo"><b>①</b>VS Code 終端機｜依序執行 <code>uv init</code>、<code>uv add numpy</code>、<code>uv run 檔名.py</code>｜標 ①②③</div>
-
-<div class="shot-todo"><b>②</b>VS Code Explorer｜三步做完｜框 pyproject.toml、uv.lock、.venv</div>
-
 ## 說明
 
 uv 一個工具管 Python 版本、.venv（專案專用的套件箱）與套件清單 [W10]。在 VS Code 終端機（PowerShell）依序輸入下面三行；換電腦時打 `uv sync` 裝回同一套。
@@ -193,7 +189,6 @@ winget install --id=astral-sh.uv -e
 - [打指令說找不到：git、python、pip、claude、uv](../win/win-not-found.md)
 - [裝了套件還是黃線或 No module named](py-no-module.md)
 - [.gitignore：什麼進 Git、什麼不進](../git/git-ignore.md)
-- [Rhino 9 的 Script Package References（PEP 723）](../gh/gh-pep723.md)
 
 ## 來源
 

@@ -1,7 +1,7 @@
 ---
 slug: ai-resume
 type: problem
-title: 想接著昨天的對話
+title: "接續先前的對話"
 area: ai
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P2
 related: [ai-rules-ignored, ai-usage]
 ---
 
-# 想接著昨天的對話
+# 接續先前的對話
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -132,8 +132,6 @@ related: [ai-rules-ignored, ai-usage]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>claude --resume 清單｜剛輸入指令｜框對話</div>
 
 隔天輸入 `claude`，開出來的是空白的新對話，昨天講過的事它都不記得。
 

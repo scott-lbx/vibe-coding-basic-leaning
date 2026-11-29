@@ -1,7 +1,7 @@
 ---
 slug: pages-404
 type: problem
-title: 網站顯示 404
+title: "網站 404"
 area: pages
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P1
 related: [pages-what, pages-actions-failed, pages-stale]
 ---
 
-# 網站顯示 404
+# 網站 404
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -152,10 +152,6 @@ related: [pages-what, pages-actions-failed, pages-stale]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>瀏覽器｜GitHub Pages 的 404 頁｜框網址列</div>
-
-<div class="shot-todo"><b>②</b>github.com 的 repo 檔案清單｜發布資料夾展開｜框入口檔 <code>index.html</code> 的位置</div>
 
 打開 `https://<帳號>.github.io/<repo>/`，看到的是 GitHub 的 404 頁（找不到網頁），不是你的網站。
 

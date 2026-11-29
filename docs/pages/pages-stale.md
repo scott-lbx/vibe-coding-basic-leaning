@@ -1,7 +1,7 @@
 ---
 slug: pages-stale
 type: problem
-title: push 了，網站沒更新
+title: "網站沒更新"
 area: pages
 rhino: []
 errors: []
@@ -13,7 +13,7 @@ priority: P2
 related: [pages-actions-failed, pages-404, git-publish]
 ---
 
-# push 了，網站沒更新
+# 網站沒更新
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -127,8 +127,6 @@ related: [pages-actions-failed, pages-404, git-publish]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>repo 的 Actions 分頁｜部署中｜框 run 前面的黃點、綠勾或紅叉</div>
 
 push 完重新整理網站，內容還是舊的；沒有錯誤訊息。
 

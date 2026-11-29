@@ -1,9 +1,9 @@
 ---
 slug: gh-r-pkg
 type: problem
-title: GH 的 Python 說 No module named 'numpy'
+title: "GH 的 Python 套件（No module named 'numpy'）"
 area: gh
-rhino: [8, 9]
+rhino: [8]
 errors:
   - "ModuleNotFoundError: No module named 'numpy'"
 verified: official-doc
@@ -11,10 +11,10 @@ verified_env: ""
 verified_date: ""
 sources: [RH2, RH3, RH4, RH5]
 priority: P1
-related: [gh-runtime, gh-pep723, py-three, py-build-failed, py-no-module]
+related: [gh-runtime, py-three, py-build-failed, py-no-module]
 ---
 
-# GH 的 Python 說 No module named 'numpy'
+# GH 的 Python 套件（No module named 'numpy'）
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -131,10 +131,6 @@ related: [gh-runtime, gh-pep723, py-three, py-build-failed, py-no-module]
 </figure>
 
 ## 你會看到
-
-<div class="shot-todo"><b>①</b>Python 3 Script 元件｜紅色氣泡 ModuleNotFoundError｜框氣泡訊息</div>
-
-<div class="shot-todo"><b>②</b>Python 3 Script 元件的編輯器｜加上 #r: numpy｜框那一行</div>
 
 ```text
 ModuleNotFoundError: No module named 'numpy'
