@@ -2,15 +2,24 @@
 title: 網站發布
 ---
 
-# 網站發布
+# 第 7 章　網站發布
 
-## 觀念卡
+GitHub Pages 的網址、公開範圍與發布來源。
 
-- [GitHub Pages：網址、一律公開、發布來源](pages-what.md)
+## 課程
 
-## 狀況卡
+依序閱讀的觀念卡。
 
-- [網站顯示 404](pages-404.md)
-- [部署失敗：Get Pages site failed 等](pages-actions-failed.md)
-- [本機正常，網站上破圖](pages-images.md)　（次要）
-- [push 了，網站沒更新](pages-stale.md)　（次要）
+- **7.1**　[GitHub Pages 基本設定（網址、公開、發布來源）](pages-what.md)
+
+## 常見狀況
+
+依畫面或錯誤訊息查找；錯誤原文可以到[錯誤訊息總表](../errors.md)搜尋。
+
+- [網站 404](pages-404.md)
+- [部署失敗（Get Pages site failed）](pages-actions-failed.md)
+
+??? note "次要狀況（2 張）"
+
+    - [網站上的破圖](pages-images.md)
+    - [網站沒更新](pages-stale.md)

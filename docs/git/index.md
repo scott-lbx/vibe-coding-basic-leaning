@@ -1,35 +1,36 @@
 ---
-title: Git 與 GitHub
+title: Git 基礎
 ---
 
-# Git 與 GitHub
+# 第 4 章　Git 基礎
 
-## 觀念卡
+repo、commit、檔案狀態、歷史與復原。
 
-- [commit 與歷史（Source Control Graph）](git-commit.md)
-- [.gitignore：什麼進 Git、什麼不進](git-ignore.md)
-- [裝好 Git 先設：版本、編輯器、身分（noreply）](git-setup.md)
-- [Git、GitHub、VS Code 差在哪（repo 與 .git）](git-what.md)
-- [branch：先在支線上試](git-branch.md)　（次要）
-- [和別人共用 repo：協作者與 Pull Request](github-share.md)　（次要）
+## 課程
 
-## 狀況卡
+依序閱讀的觀念卡。
 
-- [檔案裡出現 <<<<<<< 和 =======](git-conflict.md)
-- [.gh 衝突：Cannot merge binary files](git-conflict-gh.md)
-- [第一次 push：src refspec main、unrelated histories](git-first-push.md)
-- [push 要我打密碼、登入視窗沒跳出來](git-login.md)
-- [commit 了 GitHub 看不到：Publish 與 Sync Changes](git-publish.md)
-- [push 被拒：rejected（fetch first）](git-rejected.md)
-- [remote: Repository not found（網址或帳號不對）](git-repo-not-found.md)
-- [密鑰進了 commit 或對話：GH013](git-secret.md)
-- [寫進 .gitignore 了，檔案還在變更清單](git-still-tracked.md)
-- [改壞了想回到之前（自己改的、AI 改的）](git-undo.md)
-- [Please tell me who you are／push 會公開 email](git-who.md)
-- [VS Code 左下只剩一串代號](git-detached.md)　（次要）
-- [You have divergent branches](git-divergent.md)　（次要）
-- [detected dubious ownership](git-dubious.md)　（次要）
-- [嚇人但不是錯：CRLF 警告、檔名變碼、黑底編輯器](git-harmless.md)　（次要）
-- [index.lock: File exists](git-index-lock.md)　（次要）
-- [pull 說 local changes would be overwritten](git-overwritten.md)　（次要）
-- [push 被擋：檔案太大（.3dm、影片放哪）](git-too-large.md)　（次要）
+- **4.1**　[Git、GitHub 與 VS Code 的分工](git-what.md)
+- **4.2**　[Git 安裝與初次設定（版本、編輯器、身分）](git-setup.md)
+- **4.3**　[建立 repo（init）](git-init.md)
+- **4.4**　[存成一版（add、commit）](git-commit.md)
+- **4.5**　[檔案狀態與差異（status、diff）](git-status.md)
+- **4.6**　[commit 歷史查詢（log、show）](git-log.md)
+- **4.7**　[.gitignore 排除清單](git-ignore.md)
+- **4.8**　[復原的三種方式（restore、reset、revert）](git-restore.md)
+
+指令速查見 [Git 指令總表](../git-commands.md)。
+
+## 常見狀況
+
+依畫面或錯誤訊息查找；錯誤原文可以到[錯誤訊息總表](../errors.md)搜尋。
+
+- [.gitignore 沒生效的檔案](git-still-tracked.md)
+- [回到之前的版本](git-undo.md)
+- [Git 身分未設定（Please tell me who you are）](git-who.md)
+
+??? note "次要狀況（3 張）"
+
+    - [repo 擁有者不符（dubious ownership）](git-dubious.md)
+    - [無害的警告（CRLF、檔名代碼、黑底編輯器）](git-harmless.md)
+    - [殘留的鎖檔（index.lock）](git-index-lock.md)

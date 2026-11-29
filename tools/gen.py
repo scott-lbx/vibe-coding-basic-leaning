@@ -1,11 +1,14 @@
-"""產生錯誤訊息總表、各區索引頁與 zensical.toml 的 nav，並檢查卡片。
+r"""產生首頁課程目錄、各章頁、錯誤訊息總表與 zensical.toml 的 nav，並檢查卡片。
+
+課程結構（分部、章、課的順序）在 repo 根目錄的 curriculum.yml。
 
 用法（repo 根目錄）：
-    .venv\\Scripts\\python tools\\gen.py          # 產生並檢查
-    .venv\\Scripts\\python tools\\gen.py --check  # 只檢查，不寫檔
+    .venv\Scripts\python tools\gen.py          # 產生並檢查
+    .venv\Scripts\python tools\gen.py --check  # 只檢查，不寫檔
 
 檢查項目：frontmatter 必填欄、slug 與檔名一致、related 指到存在的卡、
-卡內相對連結指到存在的檔、說明段字數、簡體字、已移除主題的殘留詞。
+卡內相對連結指到存在的檔、說明段字數、簡體字、已移除主題的殘留詞、
+每張觀念卡都排進課程且只排一次。
 """
 
 import re
@@ -17,13 +20,29 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 TOML = ROOT / "zensical.toml"
+CURRICULUM = ROOT / "curriculum.yml"
+PART_NO = "一二三四五六七八九"
+# 章頁要連到 Git 指令總表的區
+GIT_AREAS = ("git", "github", "branch", "conflict")
 
-AREAS = [
-    ("win", "終端機與 VS Code"), ("git", "Git 與 GitHub"),
-    ("pages", "網站發布"), ("py", "Python 環境"),
-    ("gh", "GH Script 與 VS Code"), ("ai", "AI 工具"),
-    ("proj", "專案結構"),
-]
+
+def load_curriculum():
+    """讀 curriculum.yml，回傳 (分部清單, 章清單)。
+
+    每章加上 no（章號）與 part（分部序）。
+    """
+    data = yaml.safe_load(CURRICULUM.read_text(encoding="utf-8"))
+    parts, chapters = data["parts"], []
+    for i, part in enumerate(parts):
+        part["label"] = f"第{PART_NO[i]}部　{part['title']}"
+        for ch in part["chapters"]:
+            ch["no"], ch["part"] = len(chapters) + 1, i
+            chapters.append(ch)
+    return parts, chapters
+
+
+PARTS, CHAPTERS = load_curriculum()
+AREAS = [(ch["area"], ch["title"]) for ch in CHAPTERS]
 REQUIRED = [
     "slug", "type", "title", "area", "rhino",
     "errors", "verified", "sources", "priority", "related",
@@ -129,9 +148,11 @@ def main():
     cards, problems = load_cards()
     for meta, body, p in cards.values():
         problems += check_body(meta, body, p, cards)
-    if "--check" not in sys.argv:
+    problems += check_curriculum(cards)
+    if "--check" not in sys.argv and not problems:
         write_errors(cards)
         write_indexes(cards)
+        write_cover(cards)
         write_nav(cards)
     print(f"卡片 {len(cards)} 張；問題 {len(problems)} 個")
     for x in problems:
@@ -139,21 +160,47 @@ def main():
     return 1 if problems else 0
 
 
-def order(cards, area):
-    items = [(s, m) for s, (m, _, _) in cards.items() if m.get("area") == area]
-    return sorted(
-        items,
-        key=lambda x: (x[1]["type"] != "concept", x[1]["priority"], x[0]),
+def check_curriculum(cards):
+    """每張觀念卡都排進所屬章的 lessons，且只排一次；狀況卡不排。"""
+    out, seen = [], {}
+    for ch in CHAPTERS:
+        for s in ch["lessons"]:
+            m = cards.get(s, (None,))[0]
+            if m is None:
+                out.append(f"curriculum.yml: 找不到卡 {s}")
+            elif m["type"] != "concept" or m["area"] != ch["area"]:
+                out.append(f"curriculum.yml: {s} 不是 {ch['area']} 的觀念卡")
+            seen[s] = seen.get(s, 0) + 1
+    for s, (m, _, _) in cards.items():
+        if m["type"] == "concept" and seen.get(s) != 1:
+            out.append(f"curriculum.yml: 觀念卡 {s} 排了 {seen.get(s, 0)} 次")
+    if {a for a, _ in AREAS} != {m["area"] for m, _, _ in cards.values()}:
+        out.append("curriculum.yml: 章與 docs/ 的區不一致")
+    return out
+
+
+def chapter_cards(cards, ch):
+    """一章的 (課, 常見狀況, 次要狀況)，各是 [(slug, meta)]。"""
+    lessons = [(s, cards[s][0]) for s in ch["lessons"]]
+    probs = sorted(
+        (s, m)
+        for s, (m, _, _) in cards.items()
+        if m["area"] == ch["area"] and m["type"] == "problem"
     )
+    main = [(s, m) for s, m in probs if m["priority"] != "P2"]
+    minor = [(s, m) for s, m in probs if m["priority"] == "P2"]
+    return lessons, main, minor
+
+
+def order(cards, area):
+    """一區的卡依課程順序：課、常見狀況、次要狀況。"""
+    ch = next(c for c in CHAPTERS if c["area"] == area)
+    lessons, main, minor = chapter_cards(cards, ch)
+    return lessons + main + minor
 
 
 def write_errors(cards):
-    rows = []
-    for slug, (meta, _, p) in cards.items():
-        for e in meta.get("errors") or []:
-            rel = p.relative_to(DOCS).as_posix()
-            rows.append((e, meta["verified"], meta["title"], rel))
-    rows.sort(key=lambda r: r[0].lower().lstrip("!* "))
+    """錯誤訊息總表：依區分組，區內依原文排序。"""
     out = [
         "---",
         "title: 錯誤訊息總表",
@@ -161,52 +208,193 @@ def write_errors(cards):
         "",
         "# 錯誤訊息總表",
         "",
-        "畫面上出現錯誤時，用瀏覽器的 ++ctrl+f++ 在這頁找錯誤原文裡的一段字，"
-        "點右欄連到對應的卡。這頁由 `tools/gen.py` 從每張卡的 `errors` 欄產生。",
+        "錯誤原文的一段字，對應右欄的卡。"
+        "電腦按 ++ctrl+f++；手機用瀏覽器選單的「在網頁中尋找」。"
+        "先搜最特別的兩三個字（例如 `fetch first`）；"
+        "從終端機整行複製時，連續的空格要改成一個。",
         "",
-        "「原文」欄：**已實測**＝在本手冊環境實際看過這行字；**未核對**＝"
-        "依來源或推論寫成，確切字樣可能和你畫面上的略有不同，找不到時改搜其中的關鍵字。",
+        "「原文」欄：**已實測**＝本手冊環境實際出現過的字樣；**未核對**＝"
+        "依來源或推論寫成，字樣可能略有不同，找不到時改搜關鍵字。",
         "",
-        "| 錯誤原文 | 原文 | 卡片 |",
-        "|---|---|---|",
     ]
-    for e, verified, title, rel in rows:
-        unverified = e.endswith("（未驗證）")
-        text = e.removesuffix("（未驗證）").rstrip()
-        cell = text.replace("|", "\\|")
-        tested = verified == "tested" and not unverified
-        state = "已實測" if tested else "未核對"
-        out.append(f"| `{cell}` | {state} | [{title}]({rel}) |")
-    (DOCS / "errors.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    for area, name in AREAS:
+        rows = error_rows(cards, area)
+        if rows:
+            out += [
+                f"## {name}",
+                "",
+                "| 錯誤原文 | 原文 | 卡片 |",
+                "|---|---|---|",
+            ]
+            out += [error_line(*r) for r in rows] + [""]
+    (DOCS / "errors.md").write_text("\n".join(out), encoding="utf-8")
+
+
+def error_rows(cards, area):
+    """某一區所有卡的 errors 欄，依原文排序。
+
+    回傳 (原文, verified, 標題, 路徑, errors_when) 的清單；
+    沒有 errors_when 的卡，最後一項是空字串。
+    """
+    rows = []
+    for meta, _, p in cards.values():
+        if meta.get("area") != area:
+            continue
+        rel = p.relative_to(DOCS).as_posix()
+        when = str(meta.get("errors_when") or "").strip()
+        for e in meta.get("errors") or []:
+            rows.append((e, meta["verified"], meta["title"], rel, when))
+    return sorted(rows, key=lambda r: r[0].lower().lstrip("!* "))
+
+
+def error_line(e, verified, title, rel, when=""):
+    """一列表格：（未驗證）字尾或卡片未實測，標「未核對」。
+
+    when 是卡片的 errors_when（什麼情況下出現），有值就寫在卡片名稱前面，
+    用來區分同一句原文對到兩張卡的情況。
+    """
+    unverified = e.endswith("（未驗證）")
+    cell = e.removesuffix("（未驗證）").rstrip().replace("|", "\\|")
+    state = "已實測" if verified == "tested" and not unverified else "未核對"
+    card = f"[{title}]({rel})"
+    if when:
+        card = when.replace("|", "\\|") + "：" + card
+    return f"| `{cell}` | {state} | {card} |"
+
+
+def chapter_label(ch):
+    """側欄與目錄用的章名，例如「1　終端機與 VS Code」。"""
+    return f"{ch['no']}　{ch['title']}"
+
+
+def lesson_lines(ch, lessons, prefix=""):
+    """課程清單：每課前面標「章.課」編號。"""
+    return [
+        f"- **{ch['no']}.{k}**　[{m['title']}]({prefix}{s}.md)"
+        for k, (s, m) in enumerate(lessons, 1)
+    ]
 
 
 def write_indexes(cards):
-    for area, name in AREAS:
-        items = order(cards, area)
-        out = ["---", f"title: {name}", "---", "", f"# {name}", ""]
-        for t, label in (("concept", "觀念卡"), ("problem", "狀況卡")):
-            sub = [(s, m) for s, m in items if m["type"] == t]
-            if not sub:
-                continue
-            out += [f"## {label}", ""]
-            for s, m in sub:
-                tag = "　（次要）" if m["priority"] == "P2" else ""
-                out.append(f"- [{m['title']}]({s}.md){tag}")
-            out.append("")
-        (DOCS / area / "index.md").write_text("\n".join(out), encoding="utf-8")
+    """各章頁：本章介紹、課程（依序）、常見狀況；次要狀況收進可展開區塊。"""
+    for ch in CHAPTERS:
+        lessons, main, minor = chapter_cards(cards, ch)
+        out = [
+            "---",
+            f"title: {ch['title']}",
+            "---",
+            "",
+            f"# 第 {ch['no']} 章　{ch['title']}",
+            "",
+            ch["desc"],
+            "",
+            "## 課程",
+            "",
+            "依序閱讀的觀念卡。",
+            "",
+        ]
+        out += lesson_lines(ch, lessons) + [""]
+        if ch["area"] in GIT_AREAS:
+            out += ["指令速查見 [Git 指令總表](../git-commands.md)。", ""]
+        if main or minor:
+            out += [
+                "## 常見狀況",
+                "",
+                "依畫面或錯誤訊息查找；"
+                "錯誤原文可以到[錯誤訊息總表](../errors.md)搜尋。",
+                "",
+            ]
+            out += [f"- [{m['title']}]({s}.md)" for s, m in main] + [""]
+        if minor:
+            out += [f'??? note "次要狀況（{len(minor)} 張）"', ""]
+            out += [f"    - [{m['title']}]({s}.md)" for s, m in minor] + [""]
+        path = DOCS / ch["area"] / "index.md"
+        path.write_text("\n".join(out), encoding="utf-8")
+
+
+def cover_toc(cards):
+    """首頁的課程目錄（Markdown），分部 → 章 → 課；狀況卡只列張數。"""
+    out = ['<div class="course" markdown>', ""]
+    for i, part in enumerate(PARTS, 1):
+        out += [
+            '<div class="part" markdown>',
+            "",
+            f"### {part['label']} {{#part-{i}}}",
+            "",
+            part["desc"],
+            "{: .part-desc }",
+            "",
+            '<div class="chapters" markdown>',
+            "",
+        ]
+        for ch in part["chapters"]:
+            lessons, main, minor = chapter_cards(cards, ch)
+            a = ch["area"]
+            out += [
+                '<div class="chapter" markdown>',
+                "",
+                f"#### [{chapter_label(ch)}]({a}/index.md)",
+                "",
+                ch["desc"],
+                "{: .chapter-desc }",
+                "",
+            ]
+            out += lesson_lines(ch, lessons, f"{a}/") + [""]
+            n = len(main) + len(minor)
+            if n:
+                out += [
+                    f"[常見狀況 {n} 張]({a}/index.md#常見狀況)",
+                    "{: .chapter-more }",
+                    "",
+                ]
+            out += ["</div>", ""]
+        out += ["</div>", "", "</div>", ""]
+    return out + ["</div>"]
+
+
+def write_cover(cards):
+    """把課程目錄寫進 docs/index.md 的標記之間。"""
+    path = DOCS / "index.md"
+    text = path.read_text(encoding="utf-8")
+    block = "\n".join(cover_toc(cards))
+    new = re.sub(
+        r"(<!-- >>> 課程目錄.*?-->\n).*?(<!-- <<< 課程目錄 -->)",
+        lambda m: m.group(1) + "\n" + block + "\n\n" + m.group(2),
+        text,
+        flags=re.S,
+    )
+    path.write_text(new, encoding="utf-8")
+
+
+def nav_entry(indent, s, m, area):
+    title = m["title"].replace('"', '\\"')
+    return f'{indent}{{ "{title}" = "{area}/{s}.md" }},'
 
 
 def write_nav(cards):
+    """zensical.toml 的 nav：分部 → 章（章頁、課、常見狀況）。"""
     lines = [
         "nav = [", '  { "首頁" = "index.md" },',
         '  { "錯誤訊息總表" = "errors.md" },',
+        '  { "Git 指令總表" = "git-commands.md" },',
     ]
-    for area, name in AREAS:
-        lines.append(f'  {{ "{name}" = [')
-        lines.append(f'    "{area}/index.md",')
-        for s, m in order(cards, area):
-            title = m["title"].replace('"', '\\"')
-            lines.append(f'    {{ "{title}" = "{area}/{s}.md" }},')
+    for part in PARTS:
+        lines.append(f'  {{ "{part["label"]}" = [')
+        for ch in part["chapters"]:
+            a = ch["area"]
+            lessons, main, minor = chapter_cards(cards, ch)
+            lines += [
+                f'    {{ "{chapter_label(ch)}" = [',
+                f'      "{a}/index.md",',
+            ]
+            lines += [nav_entry("      ", s, m, a) for s, m in lessons]
+            if main or minor:
+                lines.append('      { "常見狀況" = [')
+                lines += [
+                    nav_entry("        ", s, m, a) for s, m in main + minor
+                ]
+                lines.append("      ] },")
+            lines.append("    ] },")
         lines.append("  ] },")
     lines.append("]")
     text = TOML.read_text(encoding="utf-8")

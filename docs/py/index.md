@@ -2,15 +2,21 @@
 title: Python 環境
 ---
 
-# Python 環境
+# 第 3 章　Python 環境
 
-## 觀念卡
+三種 Python、uv 新專案、conda。
 
-- [三個 Python，與 venv、uv、conda 怎麼選](py-three.md)
-- [用 uv 開新專案](py-uv.md)
-- [conda 與 Miniforge：(base)、服務條款錯誤](py-conda.md)　（次要）
+## 課程
 
-## 狀況卡
+依序閱讀的觀念卡。
 
-- [Microsoft Visual C++ 14.0 or greater is required／Failed building wheel](py-build-failed.md)
-- [裝了套件還是黃線或 No module named](py-no-module.md)
+- **3.1**　[三種 Python 與環境工具（venv、uv、conda）](py-three.md)
+- **3.2**　[uv 新專案](py-uv.md)
+- **3.3**　[conda 與 Miniforge](py-conda.md)
+
+## 常見狀況
+
+依畫面或錯誤訊息查找；錯誤原文可以到[錯誤訊息總表](../errors.md)搜尋。
+
+- [套件編譯失敗（Microsoft Visual C++ 14.0）](py-build-failed.md)
+- [找不到套件（No module named）](py-no-module.md)

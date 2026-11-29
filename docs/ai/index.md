@@ -2,20 +2,29 @@
 title: AI 工具
 ---
 
-# AI 工具
+# 第 9 章　AI 工具
 
-## 觀念卡
+三種 AI 工具形式、權限模式與規則檔。
 
-- [權限模式與 Plan 模式（Shift+Tab）](ai-permissions.md)
-- [規則檔：AGENTS.md 寫什麼](ai-rules.md)
-- [網頁對話、IDE、CLI：AI 碰得到的不一樣](ai-forms.md)　（次要）
+## 課程
 
-## 狀況卡
+依序閱讀的觀念卡。
 
-- [它沒問就動手，或每一步都要我按允許](ai-auto-acted.md)
-- [AI 不知道我用哪版 Rhino](ai-rhino-version.md)
-- [AI 不照規則做（含聊太久、deny）](ai-rules-ignored.md)
-- [想接著昨天的對話](ai-resume.md)　（次要）
-- [AI 給 bash 指令，我的終端機是 PowerShell](ai-shell.md)　（次要）
-- [用量到上限](ai-usage.md)　（次要）
-- [AI 說測過了，GH 跑出來不對](ai-verify.md)　（次要）
+- **9.1**　[三種 AI 工具形式（網頁對話、IDE、CLI）](ai-forms.md)
+- **9.2**　[AI 權限模式與 Plan 模式](ai-permissions.md)
+- **9.3**　[AI 規則檔（AGENTS.md）](ai-rules.md)
+
+## 常見狀況
+
+依畫面或錯誤訊息查找；錯誤原文可以到[錯誤訊息總表](../errors.md)搜尋。
+
+- [AI 的確認時機](ai-auto-acted.md)
+- [AI 不知道的 Rhino 版本](ai-rhino-version.md)
+- [AI 沒照規則做](ai-rules-ignored.md)
+
+??? note "次要狀況（4 張）"
+
+    - [接續先前的對話](ai-resume.md)
+    - [bash 指令與 PowerShell](ai-shell.md)
+    - [AI 用量上限](ai-usage.md)
+    - [AI 測試結果的查核](ai-verify.md)

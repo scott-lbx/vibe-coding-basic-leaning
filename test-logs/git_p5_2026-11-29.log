@@ -1,0 +1,188 @@
+### git version
+git version 2.46.2.windows.1
+
+### 1 還沒設 upstream 就 git push
+$ git push
+fatal: The current branch main has no upstream branch.
+To push the current branch and set the remote as upstream, use
+
+    git push --set-upstream origin main
+
+To have this happen automatically for branches without a tracking
+upstream, see 'push.autoSetupRemote' in 'git help config'.
+
+
+### 2 第一次 git push -u origin main：上傳並設 upstream
+$ git push -u origin main
+branch 'main' set up to track 'origin/main'.
+To ../remote.git
+ * [new branch]      main -> main
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+$ git branch -vv
+* main 3e193f9 [origin/main] 初始版本
+
+### 3 之後 commit，git status 顯示領先，git push 不用再加參數
+$ git status
+On branch main
+Your branch is ahead of 'origin/main' by 1 commit.
+  (use "git push" to publish your local commits)
+
+nothing to commit, working tree clean
+$ git push
+To ../remote.git
+   3e193f9..83310d1  main -> main
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+### 4 另一份副本 b 推了新 commit；a 還沒 fetch 前 git status 看不出來
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+### 5 git fetch：只下載，不合併
+$ git fetch
+From ../remote
+   83310d1..e97bae0  main       -> origin/main
+$ git status
+On branch main
+Your branch is behind 'origin/main' by 1 commit, and can be fast-forwarded.
+  (use "git pull" to update your local branch)
+
+nothing to commit, working tree clean
+$ ls
+README.md
+$ git log --oneline --all
+83310d1 第二版
+e97bae0 加入筆記
+3e193f9 初始版本
+
+### 6 git pull：下載並合併（這裡是 fast-forward）
+$ git pull
+Updating 83310d1..e97bae0
+Fast-forward
+ notes.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+$ ls
+README.md
+notes.txt
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+### 7 兩邊都有新 commit：push 被拒
+$ git push
+To ../remote.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to '../remote.git'
+hint: Updates were rejected because the remote contains work that you do not
+hint: have locally. This is usually caused by another repository pushing to
+hint: the same ref. If you want to integrate the remote changes, use
+hint: 'git pull' before pushing again.
+hint: See the 'Note about fast-forwards' in 'git push --help' for details.
+$ git fetch
+From ../remote
+   e97bae0..c3e113d  main       -> origin/main
+$ git status
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+nothing to commit, working tree clean
+
+### 8 沒設 pull.rebase 時 git pull（分岔）
+$ git pull
+hint: You have divergent branches and need to specify how to reconcile them.
+hint: You can do so by running one of the following commands sometime before
+hint: your next pull:
+hint:
+hint:   git config pull.rebase false  # merge
+hint:   git config pull.rebase true   # rebase
+hint:   git config pull.ff only       # fast-forward only
+hint:
+hint: You can replace "git config" with "git config --global" to set a default
+hint: preference for all repositories. You can also pass --rebase, --no-rebase,
+hint: or --ff-only on the command line to override the configured default per
+hint: invocation.
+fatal: Need to specify how to reconcile divergent branches.
+
+### 9 git pull --rebase：把自己的 commit 接到最新版後面
+$ git pull --rebase
+Rebasing (1/1)
+
+Successfully rebased and updated refs/heads/main.
+$ git log --oneline
+3202c51 a 改說明
+c3e113d b 改筆記
+e97bae0 加入筆記
+83310d1 第二版
+3e193f9 初始版本
+$ git push
+To ../remote.git
+   c3e113d..3202c51  main -> main
+
+### 10 對照：git pull --no-rebase（fetch + merge，產生合併 commit）
+$ git pull --no-rebase --no-edit
+From ../remote
+   3202c51..8f5c3b6  main       -> origin/main
+Merge made by the 'ort' strategy.
+ notes.txt | 1 +
+ 1 file changed, 1 insertion(+)
+$ git log --oneline --graph
+*   6b3d4e4 Merge branch 'main' of ../remote
+|\  
+| * 8f5c3b6 b 再改筆記
+* | ebdea5d a 再改說明
+|/  
+* 3202c51 a 改說明
+* c3e113d b 改筆記
+* e97bae0 加入筆記
+* 83310d1 第二版
+* 3e193f9 初始版本
+
+### 11 還沒 commit 的修改擋住 pull
+$ git pull
+From ../remote
+   6b3d4e4..fe57211  main       -> origin/main
+error: Your local changes to the following files would be overwritten by merge:
+	README.md
+Please commit your changes or stash them before you merge.
+Updating 6b3d4e4..fe57211
+Aborting
+
+### 12 --force-with-lease：別人推了新 commit、你還沒 fetch，會被擋
+$ git push
+To ../remote.git
+ ! [rejected]        main -> main (fetch first)
+error: failed to push some refs to '../remote.git'
+$ git push --force-with-lease
+To ../remote.git
+ ! [rejected]        main -> main (stale info)
+error: failed to push some refs to '../remote.git'
+
+### 13 fetch 之後再 --force-with-lease：通過，b 的 commit 從遠端消失
+$ git fetch
+From ../remote
+   a40da68..3da721e  main       -> origin/main
+$ git push --force-with-lease
+To ../remote.git
+ + 3da721e...86b3477 main -> main (forced update)
+$ git log --oneline origin/main
+86b3477 a 的 commit（改過訊息）
+fe57211 b 改說明
+6b3d4e4 Merge branch 'main' of ../remote
+ebdea5d a 再改說明
+8f5c3b6 b 再改筆記
+3202c51 a 改說明
+c3e113d b 改筆記
+e97bae0 加入筆記
+83310d1 第二版
+3e193f9 初始版本
+--- 遠端還有「b 的新 commit」嗎？
+（沒有了）

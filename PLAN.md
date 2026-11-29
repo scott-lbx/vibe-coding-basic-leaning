@@ -2,6 +2,19 @@
 
 > 取代 v1.0 草稿與 `archive/PLAN_v0.2_階梯版.md`。v0.2 只留作事實與來源的出處；v1.0 草稿在 M0 存進 `archive/`。兩份審查意見的處理方式見附錄。
 
+> **2026-11-29 使用者決定（優先於本文）**：
+> - 定位改為自學手冊（`curriculum.yml` 4 部 10 章）。
+> - 只講 Rhino 8：刪 `gh-pep723`，`gh-runtime` 改寫為 Rhino 8，其他卡刪 Rhino 9 內容；本文提到 Rhino 9、R9 之處作廢。
+> - 實機截圖（M1、§5、截圖數量）取消，由每張卡的動畫「實際操作」視圖取代。
+> - 卡片標題一律名詞片語，錯誤原文放括號（見 `AGENTS.md`）。
+> - Git 擴充為完整教學（覆蓋 §0 張數上限與附錄 R1-08、R1-09 的合併）：拆成 Git 基礎、GitHub 同步與協作、分支三章，新增進階章「Git 衝突處理」；涵蓋 init、status、diff、add、commit、log、show、restore、reset、revert、tag、remote、clone、fetch、pull、push、fork、Pull Request、branch、switch、merge、rebase、stash、worktree、cherry-pick 與各種衝突處理。不收：clean、bisect、submodule、blame、reflog。另有「Git 指令總表」頁。
+> - 初學者審查後的調整（2026-11-29，仍是 4 部 10 章、10 個區）：
+>   - 第 5 章改名「GitHub 同步」，第 6 章改名「分支與協作」；`github-share`、`github-fork` 搬到 `docs/branch/`（都需要 branch），`git-tag` 搬到 `docs/github/`（一半內容是 push）。
+>   - 第 4 章 `git-commit` 排到 `git-status` 之前；第 6 章順序是 branch、merge、stash、PR、fork，rebase、worktree、cherry-pick 排最後。
+>   - 新增兩張觀念卡：`win-start`（開始之前的準備）、`github-first-upload`（第一次上傳到 GitHub）。共 87 張。
+>   - 新增選用欄 `errors_when`；「次要」標籤只顯示在狀況卡；用詞表見 `AGENTS.md`。
+>   - 沒做：把 rebase、worktree、cherry-pick 移到進階章，把衝突的成因、merge 衝突、預防併入第二部（會動到 10 個區的劃分，留待決定）。
+
 ## 0 結論
 
 - 這本手冊是 zh-TW 的 GitHub Pages 網站，只有兩種卡片：**觀念卡**（一張圖加三句話）、**狀況卡**（看到這個畫面怎麼解）。以實機截圖為主，錯誤訊息照原文收進 `errors` 欄，彙整成錯誤訊息總表，用瀏覽器 Ctrl+F 找原文。全站不放搜尋框（決定 14）。不教演算法、不教寫程式，沒有練習。
@@ -10,7 +23,7 @@
 
 | 數量 | 上限 | 實際 |
 |---|---|---|
-| 卡片總數 | 70 | 66 |
+| 卡片總數 | 70（2026-11-29 起不設上限） | 85 |
 | P1（開站前完成） | 45 | 45 |
 | 實機截圖 | 120 | 106（P1 佔 81；另有自繪圖 3 張） |
 | AI 區卡片 | 12 | 10 |
@@ -19,11 +32,11 @@
 
 | | 是 | 不是 |
 |---|---|---|
-| 形式 | 速查卡：觀念快速說明＋狀況解答書 | 教程、課本、課程講義 |
-| 呈現 | 實機截圖加框線與編號，文字只補截圖說不清的 | 長篇文字 |
+| 形式 | 自學手冊（2026-11-29 改）：觀念卡依 `curriculum.yml` 排成 4 部 10 章的課程，可照順序自學；狀況卡留在各章「常見狀況」當解答書 | 課本式長文、課程講義、練習題 |
+| 呈現 | 每張卡一個動畫圖解（簡易觀念／實際操作）＋實機截圖，文字只補圖說不清的 | 長篇文字 |
 | 讀者 | (a) 用 AI 寫東西的新手（vibe coder）；(b) 熟 Rhino／GH、但沒用過 Script 元件的人。兩者都當作零程式基礎；Windows 使用者 | 已熟命令列的開發者；想學寫程式的人 |
 | 主題 | Git／GitHub、Windows 終端機、VS Code、Python 環境（venv、pip、uv、conda）、GH Script 元件與 VS Code 的連接、AI agentic 工具、專案結構、GitHub Pages | 演算法、程式語法、腳本內容、GH 基本操作 |
-| 用法 | 從首頁或錯誤訊息總表找到一張卡，看完就能動手 | 依序讀完 |
+| 用法 | 從封面的課程目錄照章節讀；卡關時從各章「常見狀況」或錯誤訊息總表找到一張卡；左側目錄隨時跳轉 | 一定要依序讀完 |
 | 語言 | 只有繁體中文（zh-TW） | 英文版（決定 10） |
 
 **已移除（v0.2 或 v1.0 有，v1.1 不做）**
@@ -217,7 +230,7 @@ gh-vibe-handbook/
 
 | 事實 | 對策 | 依據 |
 |---|---|---|
-| Source 設 GitHub Actions；網址 `<帳號>.github.io/gh-vibe-handbook`；限制：網站 1 GB、頻寬軟上限每月 100 GB、單次部署 10 分鐘逾時，自訂 workflow 不受每小時 10 次的限制 | workflow 以 `zensical new` 產生的為底，不抄舊教學；不設自訂網域 | [S5][G19] |
+| Source 設 GitHub Actions；網址 `<帳號>.github.io/vibe-coding-basic-leaning`（2026-11-29 repo 改名，原為 gh-vibe-handbook）；限制：網站 1 GB、頻寬軟上限每月 100 GB、單次部署 10 分鐘逾時，自訂 workflow 不受每小時 10 次的限制 | workflow 以 `zensical new` 產生的為底，不抄舊教學；不設自訂網域 | [S5][G19] |
 | GitHub Free 只能從 public repo 發布；Pro 可從 private 發布，但網站一樣公開 | repo 設 public；草稿另放 private | [G17] |
 | 每筆 commit 都帶作者 email；截圖和文字可能有個資 | 維護者用 noreply；`check_deid` 掃 commit email、`C:\Users\`、`ghp_`、`sk-`；PR 勾選「已遮蔽」 | [G8][S13] |
 | 廠商介面截圖的公開轉載授權 | 未查證，見決定 9 | — |
@@ -262,7 +275,7 @@ gh-vibe-handbook/
 | 8 | 這個 repo 要不要加進 `~/.claude/CLAUDE.md` 的 Ollama 分級清單 | 由使用者本人決定並自己修改，代理不得代改；卡片短，多半 Claude 直接寫較划算 |
 | 9 | 廠商介面截圖公開轉載的授權 | 開站前查 McNeel、Microsoft、GitHub 的政策；在那之前只截自己的操作畫面，不搬官方文件裡的圖 |
 | 10 | 英文版 | 不做；要做的話建站工具要重新評估 |
-| 11 | repo 名稱與擁有者 | 沿用 `gh-vibe-handbook`，放個人帳號；公開後改名會讓網址改變 |
+| 11 | repo 名稱與擁有者 | 2026-11-29 改名為 `vibe-coding-basic-leaning`（原為 `gh-vibe-handbook`，文件內的專案代號沿用舊名），放個人帳號；公開後改名會讓網址改變 |
 | 12 | 舊素材（Git 草稿 L1、11 月建議文件 L2） | 內容拆進卡片後，原檔加一行「已由 gh-vibe-handbook 取代」，原檔不刪 |
 | 13 | RhinoAI 面板與 MCPConnect 收不收 | 不收（本版範圍只有 Script 元件與 VS Code 的連接）；要收的話，在 AI 區加一張 P2，仍在 12 張上限內 |
 | 14 | 搜尋框 | 不放：首頁不放搜尋框、站內搜尋關閉；錯誤原文改由錯誤訊息總表＋Ctrl+F 查（2026-11-29 新增） |
@@ -271,11 +284,15 @@ gh-vibe-handbook/
 
 類型：官＝官方文件、單＝單一來源（第三方或論壇）、本＝本機草稿（不公開，只寫簡稱）、課＝課程網站、多＝多來源。未寫日期者皆為 2026-11-28 讀取。代號沿用 v1.0，刪卡後不再引用的代號留空號，不重編。
 
-**本機草稿（本）**：L1 Git 章草稿 `手冊草稿_git`（Git 2.46.2、Git Bash 實測）｜L2 `11月回顧_長期教學文件建議.md`｜L3 `1110_AI工具與專案開工_教學大綱.md`｜L4 `1117_AI協作實戰_教學大綱.md`
+**本機草稿（本）**：L1 Git 章草稿 `手冊草稿_git`（Git 2.46.2、Git Bash 實測）｜L2 `11月回顧_長期教學文件建議.md`｜L3 `1110_AI工具與專案開工_教學大綱.md`｜L4 `1117_AI協作實戰_教學大綱.md`｜L5 本 repo 的 `test-logs/`（2026-11-29 實測紀錄；Git for Windows 2.46.2、Git Bash）
 
 **Git／GitHub**：G1 https://git-scm.com/docs/gitfaq （官）｜G2 https://git-scm.com/docs/git-init （官）｜G3 https://git-scm.com/docs/gitignore （官）｜G4 https://github.blog/open-source/git/git-security-vulnerabilities-announced-7 （官，2026-11-10）｜G5 https://git-scm.com/install/windows （官）｜G30 https://github.com/git-for-windows/git/releases （官）｜G6 https://docs.github.com/en/repositories/working-with-files/managing-large-files/about-large-files-on-github （官）｜G7 https://docs.github.com/repositories/working-with-files/managing-large-files/about-git-large-file-storage （官）｜G8 https://docs.github.com/en/account-and-profile/reference/email-addresses-reference （官）｜G9 https://docs.github.com/en/account-and-profile/how-tos/email-preferences/blocking-command-line-pushes-that-expose-your-personal-email-address （官）｜G10 https://docs.github.com/en/get-started/getting-started-with-git/caching-your-github-credentials-in-git ；https://docs.github.com/en/get-started/git-basics/why-is-git-always-asking-for-my-credentials （官）｜G11 https://github.blog/changelog/2026-11-19-github-desktop-now-supports-multiple-accounts-per-host （官）｜
 G12 https://docs.github.com/en/account-and-profile/reference/permission-levels-for-a-personal-account-repository （官）｜G14 https://docs.github.com/en/code-security/concepts/secret-security/push-protection ；https://docs.github.com/en/code-security/how-tos/secure-your-secrets/work-with-leak-prevention/push-protection-on-the-command-line （官）｜G15 https://docs.github.com/en/pages/getting-started-with-github-pages/about-github-pages （官）｜G16 https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site （官）｜G17 https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site （官）｜G18 https://docs.github.com/en/enterprise-cloud@latest/pages/getting-started-with-github-pages/troubleshooting-404-errors-for-github-pages-sites （官）｜G19 https://docs.github.com/en/pages/getting-started-with-github-pages/github-pages-limits （官）｜G20 https://docs.github.com/en/desktop/making-changes-in-a-branch/pushing-changes-to-github-from-github-desktop ；https://docs.github.com/en/desktop/making-changes-in-a-branch/managing-branches-in-github-desktop （官）｜G21 https://github.com/github/gitignore （官）｜G22 https://discourse.mcneel.com/t/version-control-for-gh/128645 （單）｜G23 https://swcarpentry.github.io/git-novice/09-conflict.html （課）｜G24 https://stackoverflow.com/questions/74754620/git-bad-object-desktop-ini （單）｜
 G25 https://support.atlassian.com/bitbucket-cloud/kb/git-command-returns-fatal-error-detected-dubious-ownership/ （單）｜G26 https://www.git-tower.com/learn/git/faq/fatal-refusing-to-merge-unrelated-histories （單）｜G27 https://jeffbailey.us/blog/2026/09/20/git-src-refspec-does-not-match-any （單）｜G28 https://happygitwithr.com/ （課）｜G29 https://github.com/actions/configure-pages/issues/83 （單）｜G31 https://github.blog/changelog/2026-08-27-github-classroom-deprecated ；https://github.blog/changelog/2026-05-26-github-classroom-sign-ups-are-no-longer-available （官）
+
+**Git 課（2026-11-29 新增）**：G40 https://git-scm.com/docs/git-status （官）｜G41 https://git-scm.com/docs/git-diff （官）｜G45 https://git-scm.com/docs/git-log （官）｜G46 https://git-scm.com/docs/git-show （官）｜G47 https://git-scm.com/docs/git-tag （官）｜G49 https://git-scm.com/docs/git-config （官）｜G50 https://git-scm.com/docs/git-restore （官）｜G51 https://git-scm.com/docs/git-reset （官）｜G52 https://git-scm.com/docs/git-revert （官）｜G53 https://git-scm.com/docs/git （官）｜G55 https://git-scm.com/docs/git-remote （官）｜G56 https://git-scm.com/docs/git-clone （官）｜G57 https://docs.github.com/en/get-started/git-basics/managing-remote-repositories （官）｜G58 https://docs.github.com/en/repositories/working-with-files/using-files/downloading-source-code-archives （官）｜G59 https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/fork-a-repo ；https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/working-with-forks/syncing-a-fork ；https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/proposing-changes-to-your-work-with-pull-requests/creating-a-pull-request-from-a-fork （官）｜G60 https://git-scm.com/docs/git-push （官）｜G61 https://git-scm.com/docs/git-fetch （官）｜G62 https://git-scm.com/docs/git-pull （官）｜G63 https://docs.github.com/en/get-started/using-git/pushing-commits-to-a-remote-repository （官）｜G64 https://docs.github.com/en/get-started/using-git/getting-changes-from-a-remote-repository （官）｜G65 https://git-scm.com/docs/git-merge （官）｜G66 https://git-scm.com/docs/git-stash （官）｜G67 https://git-scm.com/docs/git-cherry-pick （官）｜G70 https://git-scm.com/docs/git-rebase （官）｜G72 https://git-scm.com/docs/git-worktree （官）｜G82 https://docs.github.com/en/pull-requests/collaborating-with-pull-requests/addressing-merge-conflicts/about-merge-conflicts （官）｜G83 https://git-scm.com/docs/gitworkflows （官）｜G84 https://docs.github.com/en/get-started/using-github/github-flow （官）｜V20 https://code.visualstudio.com/docs/sourcecontrol/branches-worktrees （官）｜V26 https://code.visualstudio.com/docs/sourcecontrol/staging-commits （官）｜V29 https://code.visualstudio.com/docs/sourcecontrol/github （官）
+
+**初學者審查後新增（2026-11-29 讀取）**：V30 https://code.visualstudio.com/docs/setup/windows （官）｜V31 https://code.visualstudio.com/docs/terminal/basics （官）｜V32 https://code.visualstudio.com/docs/editing/workspaces/workspaces （官）｜V33 https://code.visualstudio.com/docs/getstarted/userinterface （官）｜V34 https://code.visualstudio.com/download （官）｜G90 https://docs.github.com/en/get-started/start-your-journey/creating-an-account-on-github （官）｜G93 https://docs.github.com/en/repositories/creating-and-managing-repositories/creating-a-new-repository （官）｜G94 https://docs.github.com/en/migrations/importing-source-code/using-the-command-line-to-import-source-code/adding-locally-hosted-code-to-github （官）｜G95 https://docs.github.com/en/repositories/creating-and-managing-repositories/quickstart-for-repositories （官）｜W17 https://learn.microsoft.com/en-us/powershell/scripting/windows-powershell/starting-windows-powershell （官）
 
 **VS Code（全部官方）**：V1 https://code.visualstudio.com/docs/sourcecontrol/repos-remotes｜V2 https://code.visualstudio.com/docs/sourcecontrol/history｜V3 https://code.visualstudio.com/docs/sourcecontrol/merge-conflicts｜V4 https://code.visualstudio.com/docs/sourcecontrol/quickstart｜V5 https://code.visualstudio.com/docs/editor/workspace-trust｜V6 https://code.visualstudio.com/docs/terminal/profiles｜V7 https://code.visualstudio.com/docs/configure/settings｜V8 https://code.visualstudio.com/docs/editing/codebasics｜V9 https://code.visualstudio.com/docs/python/python-tutorial｜V10 https://code.visualstudio.com/docs/python/environments｜V11 https://marketplace.visualstudio.com/items?itemName=ms-python.python｜V12 https://marketplace.visualstudio.com/items?itemName=ms-dotnettools.csdevkit
 
