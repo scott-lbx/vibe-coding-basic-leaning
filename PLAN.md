@@ -230,7 +230,7 @@ gh-vibe-handbook/
 
 | 事實 | 對策 | 依據 |
 |---|---|---|
-| Source 設 GitHub Actions；網址 `<帳號>.github.io/gh-vibe-handbook`；限制：網站 1 GB、頻寬軟上限每月 100 GB、單次部署 10 分鐘逾時，自訂 workflow 不受每小時 10 次的限制 | workflow 以 `zensical new` 產生的為底，不抄舊教學；不設自訂網域 | [S5][G19] |
+| Source 設 GitHub Actions；網址 `<帳號>.github.io/vibe-coding-basic-leaning`（2026-11-29 repo 改名，原為 gh-vibe-handbook）；限制：網站 1 GB、頻寬軟上限每月 100 GB、單次部署 10 分鐘逾時，自訂 workflow 不受每小時 10 次的限制 | workflow 以 `zensical new` 產生的為底，不抄舊教學；不設自訂網域 | [S5][G19] |
 | GitHub Free 只能從 public repo 發布；Pro 可從 private 發布，但網站一樣公開 | repo 設 public；草稿另放 private | [G17] |
 | 每筆 commit 都帶作者 email；截圖和文字可能有個資 | 維護者用 noreply；`check_deid` 掃 commit email、`C:\Users\`、`ghp_`、`sk-`；PR 勾選「已遮蔽」 | [G8][S13] |
 | 廠商介面截圖的公開轉載授權 | 未查證，見決定 9 | — |
@@ -275,7 +275,7 @@ gh-vibe-handbook/
 | 8 | 這個 repo 要不要加進 `~/.claude/CLAUDE.md` 的 Ollama 分級清單 | 由使用者本人決定並自己修改，代理不得代改；卡片短，多半 Claude 直接寫較划算 |
 | 9 | 廠商介面截圖公開轉載的授權 | 開站前查 McNeel、Microsoft、GitHub 的政策；在那之前只截自己的操作畫面，不搬官方文件裡的圖 |
 | 10 | 英文版 | 不做；要做的話建站工具要重新評估 |
-| 11 | repo 名稱與擁有者 | 沿用 `gh-vibe-handbook`，放個人帳號；公開後改名會讓網址改變 |
+| 11 | repo 名稱與擁有者 | 2026-11-29 改名為 `vibe-coding-basic-leaning`（原為 `gh-vibe-handbook`，文件內的專案代號沿用舊名），放個人帳號；公開後改名會讓網址改變 |
 | 12 | 舊素材（Git 草稿 L1、11 月建議文件 L2） | 內容拆進卡片後，原檔加一行「已由 gh-vibe-handbook 取代」，原檔不刪 |
 | 13 | RhinoAI 面板與 MCPConnect 收不收 | 不收（本版範圍只有 Script 元件與 VS Code 的連接）；要收的話，在 AI 區加一張 P2，仍在 12 張上限內 |
 | 14 | 搜尋框 | 不放：首頁不放搜尋框、站內搜尋關閉；錯誤原文改由錯誤訊息總表＋Ctrl+F 查（2026-11-29 新增） |

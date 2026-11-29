@@ -1,7 +1,7 @@
 [project]
 site_name = "GH × Vibe Coding 自學手冊"
 site_description = "給零程式基礎的設計與建築學生自學的工具課：終端機、VS Code、Git、Python 環境、GH Script 元件與 AI 工具。"
-site_url = "https://scott-lbx.github.io/gh-vibe-handbook/"
+site_url = "https://scott-lbx.github.io/vibe-coding-basic-leaning/"
 copyright = "內容未實測的卡片頁首會標示「未實測」。"
 extra_css = ["stylesheets/extra.css"]
 extra_javascript = ["javascripts/anim.js"]
