@@ -10,9 +10,9 @@ title: AI 工具
 
 依序閱讀的觀念卡。
 
-- **9.1**　[三種 AI 工具形式（網頁對話、IDE、CLI）](ai-forms.md)
+- **9.1**　[三種 AI 工具形式](ai-forms.md)
 - **9.2**　[AI 權限模式與 Plan 模式](ai-permissions.md)
-- **9.3**　[AI 規則檔（AGENTS.md）](ai-rules.md)
+- **9.3**　[AI 規則檔](ai-rules.md)
 
 ## 常見狀況
 

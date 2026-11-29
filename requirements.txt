@@ -1,2 +1,4 @@
-zensical==0.1.4
+Markdown==3.11.4
+pymdown-extensions==13.1.2
+Pygments==2.21.0
 pyyaml>=6

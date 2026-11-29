@@ -11,7 +11,7 @@ errors:
 verified: untested
 verified_env: ""
 verified_date: ""
-sources: [G29, G16, S5]
+sources: [G29, G16]
 priority: P1
 related: [pages-what, pages-404, pages-stale]
 ---
@@ -208,7 +208,7 @@ Resource not accessible by integration
 
 ## 原因
 
-workflow（自動建置、部署網站的設定檔）要發布時，repo 的 Pages 設定或權限不讓它發布。例如 **Settings** > **Pages** 的 **Source** 沒設成 **GitHub Actions** [G29][S5]。
+workflow（自動建置、部署網站的設定檔）要發布時，repo 的 Pages 設定或權限不讓它發布。例如 **Settings** > **Pages** 的 **Source** 沒設成 **GitHub Actions** [G29]。
 
 | 訊息關鍵字 | 原因 |
 |---|---|
@@ -229,12 +229,7 @@ permissions:
   id-token: write
 ```
 
-## 預防
-
-workflow 用建站工具產生的版本（例如 `zensical new`），不要照舊教學自己抄 [S5]。
-
 ## 來源
 
 - [G29] actions/configure-pages issue #83 — <https://github.com/actions/configure-pages/issues/83>（單一來源）
 - [G16] GitHub Docs：Configuring a publishing source for your GitHub Pages site — <https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site>（官方）
-- [S5] Zensical：Publish your site — <https://zensical.org/docs/publish-your-site>（官方）

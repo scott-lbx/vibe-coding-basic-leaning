@@ -20,7 +20,7 @@
  *   data-s="=2"      只在第 2 步出現
  *   data-at="1:-200,0 2:-100,0"  第 1、2 步時位移多少；沒列到的步驟回到原位
  *   data-hl="2"      只在第 2 步加強調（範圍寫 "2-3"）
- * 圖示：<use xlink:href="#i-file" x="" y="" width="48" height="48"/>，清單見 overrides/partials/anim-sprite.html。
+ * 圖示：<use xlink:href="#i-file" x="" y="" width="48" height="48"/>，清單見 theme/anim-sprite.html。
  *
  * 手機上圖框（.anim-scroll）可以左右捲動時，每換一步會把這一步的重點捲到圖框中間：
  * 有 data-hl 強調中的元素就取它，沒有就取 data-s 從這一步開始出現的元素。

@@ -11,13 +11,13 @@ repo、commit、檔案狀態、歷史與復原。
 依序閱讀的觀念卡。
 
 - **4.1**　[Git、GitHub 與 VS Code 的分工](git-what.md)
-- **4.2**　[Git 安裝與初次設定（版本、編輯器、身分）](git-setup.md)
-- **4.3**　[建立 repo（init）](git-init.md)
-- **4.4**　[存成一版（add、commit）](git-commit.md)
-- **4.5**　[檔案狀態與差異（status、diff）](git-status.md)
-- **4.6**　[commit 歷史查詢（log、show）](git-log.md)
+- **4.2**　[Git 安裝與初次設定](git-setup.md)
+- **4.3**　[建立 repo](git-init.md)
+- **4.4**　[存成一版](git-commit.md)
+- **4.5**　[檔案狀態與差異](git-status.md)
+- **4.6**　[commit 歷史查詢](git-log.md)
 - **4.7**　[.gitignore 排除清單](git-ignore.md)
-- **4.8**　[復原的三種方式（restore、reset、revert）](git-restore.md)
+- **4.8**　[復原的三種方式](git-restore.md)
 
 指令速查見 [Git 指令總表](../git-commands.md)。
 

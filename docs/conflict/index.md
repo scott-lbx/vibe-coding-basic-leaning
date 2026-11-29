@@ -10,10 +10,10 @@ title: Git 衝突處理
 
 依序閱讀的觀念卡。
 
-- **10.1**　[衝突的成因（CONFLICT）](conflict-why.md)
-- **10.2**　[merge 衝突的處理（Merge Editor、merge --abort）](conflict-merge.md)
-- **10.3**　[rebase 衝突的處理（continue、skip、abort）](conflict-rebase.md)
-- **10.4**　[stash 的衝突（stash pop）](conflict-stash.md)
+- **10.1**　[衝突的成因](conflict-why.md)
+- **10.2**　[merge 衝突的處理](conflict-merge.md)
+- **10.3**　[rebase 衝突的處理](conflict-rebase.md)
+- **10.4**　[stash 的衝突](conflict-stash.md)
 - **10.5**　[衝突的預防](conflict-prevent.md)
 
 指令速查見 [Git 指令總表](../git-commands.md)。

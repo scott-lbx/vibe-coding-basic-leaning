@@ -77,6 +77,11 @@ body[data-md-color-scheme="slate"][data-md-color-accent] {
 [data-md-color-scheme="slate"] .door-ai h3 { color: #d9a58f; }
 .md-typeset .tile ol { margin: 0; padding-left: 1.2rem; }
 .md-typeset .tile ol li { font-size: .74rem; margin: .15rem 0; }
+/* 首頁「觀念重點」：每組一句說明、章、代表課 */
+.md-typeset .concept-desc { margin: 0 0 .5rem; font-size: .74rem; line-height: 1.6; color: var(--md-default-fg-color--light); }
+.md-typeset .concepts ul { list-style: none; margin: 0; padding: 0; }
+.md-typeset .concepts li { margin: .25rem 0; font-size: .72rem; line-height: 1.6; }
+.md-typeset .concepts li strong { margin-right: .2rem; font-weight: 600; color: var(--md-default-fg-color--light); }
 
 /* ===== 動畫圖解（docs/javascripts/anim.js）===== */
 /* 配色：低飽和；藍＝本機，赭＝GitHub／雲端，綠＝成功，紅＝錯誤，灰＝輔助。

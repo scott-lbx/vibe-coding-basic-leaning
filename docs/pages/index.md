@@ -10,7 +10,7 @@ GitHub Pages 的網址、公開範圍與發布來源。
 
 依序閱讀的觀念卡。
 
-- **7.1**　[GitHub Pages 基本設定（網址、公開、發布來源）](pages-what.md)
+- **7.1**　[GitHub Pages 基本設定](pages-what.md)
 
 ## 常見狀況
 

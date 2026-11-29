@@ -14,6 +14,7 @@
 >   - 新增兩張觀念卡：`win-start`（開始之前的準備）、`github-first-upload`（第一次上傳到 GitHub）。共 87 張。
 >   - 新增選用欄 `errors_when`；「次要」標籤只顯示在狀況卡；用詞表見 `AGENTS.md`。
 >   - 沒做：把 rebase、worktree、cherry-pick 移到進階章，把衝突的成因、merge 衝突、預防併入第二部（會動到 10 個區的劃分，留待決定）。
+> - 停用 Zensical（2026-11-29 晚上）：刪 `zensical.toml`、`overrides/`、`tools/build_offline.py`，改由 `tools/build.py` 把 `docs/` 轉成 `site/`（Python-Markdown＋pymdown-extensions，外框在 `theme/`），網址維持目錄式。本文提到 Zensical、`zensical.toml`、`zensical new` 之處作廢；§6 的「退路」與 M4「Zensical 去留」不再適用。
 
 ## 0 結論
 
@@ -218,12 +219,13 @@ related: [git-publish, git-conflict]
 gh-vibe-handbook/
 ├─ AGENTS.md         # 維護規則：只用繁中、frontmatter 必填、數字附來源、截圖去識別化
 ├─ CLAUDE.md         # 一行 @AGENTS.md：保險做法，不是必要（見 ai-rules）；不建 CLAUDE.local.md [A3]
-├─ README.md  requirements.txt  zensical.toml   # 維護說明；釘 zensical 版本；設定檔用 Zensical 原生的 zensical.toml（v1.2 改）
+├─ README.md  requirements.txt  curriculum.yml   # 維護說明；釘 Markdown 套件版本；課程結構與網站名稱（2026-11-29 停用 Zensical 後改）
+├─ theme/            # 網站外框：base.css、site.js、anim-sprite.html（tools/build.py 套用）
 ├─ docs/  index.md  errors.md（產生）  win/ git/ pages/ py/ gh/ ai/ proj/  assets/shots/<slug>/
 ├─ test-logs/  tools/（lint_cards 含截圖檢查、check_zh_tw、check_deid、gen_errors）  archive/  .github/workflows/docs.yml
 ```
 
-- **Zensical**：目前 0.1.4（2026-11-27 發布，beta，需要 Python 3.11 以上），M0 再看有沒有更新版 [S18][S2]。連動分頁 `content.tabs.link` [S6]；站內搜尋以 `[project.plugins.search] enabled = false` 關閉（決定 14）；截圖放大、亮暗兩版圖、圖片壓縮、提示框原生支援 [S4]；`zensical new` 產生 Actions workflow [S5]。
+- **建站**：2026-11-29 起停用 Zensical，改用 `tools/build.py`（見開頭的決定）；以下 Zensical 的敘述只留作紀錄。原寫：Zensical 目前 0.1.4（2026-11-27 發布，beta，需要 Python 3.11 以上），M0 再看有沒有更新版 [S18][S2]。連動分頁 `content.tabs.link` [S6]；站內搜尋以 `[project.plugins.search] enabled = false` 關閉（決定 14）；截圖放大、亮暗兩版圖、圖片壓縮、提示框原生支援 [S4]；`zensical new` 產生 Actions workflow [S5]。
 - **退路**：讀得懂 `mkdocs.yml`，理論上可退回 Material 9.8（2027-05-05 停止維護），未驗證 [S3][S1]。不選 Material 單獨用、MkDocs 2.0、Starlight、Docusaurus、VitePress（理由見 v1.0 草稿 §6）[S7][S8][S9][S10]。
 
 **GitHub Pages 與公開**

@@ -1,6 +1,7 @@
-r"""產生首頁課程目錄、各章頁、錯誤訊息總表與 zensical.toml 的 nav，並檢查卡片。
+r"""產生首頁課程目錄、各章頁與錯誤訊息總表，並檢查卡片。
 
-課程結構（分部、章、課的順序）在 repo 根目錄的 curriculum.yml。
+課程結構（分部、章、課的順序）與網站名稱在 repo 根目錄的 curriculum.yml；
+左側目錄由 tools/build.py 依同一份資料產生。
 
 用法（repo 根目錄）：
     .venv\Scripts\python tools\gen.py          # 產生並檢查
@@ -19,7 +20,6 @@ import yaml
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-TOML = ROOT / "zensical.toml"
 CURRICULUM = ROOT / "curriculum.yml"
 PART_NO = "一二三四五六七八九"
 # 章頁要連到 Git 指令總表的區
@@ -27,21 +27,21 @@ GIT_AREAS = ("git", "github", "branch", "conflict")
 
 
 def load_curriculum():
-    """讀 curriculum.yml，回傳 (分部清單, 章清單)。
+    """讀 curriculum.yml，回傳 (網站設定, 分部清單, 章清單)。
 
     每章加上 no（章號）與 part（分部序）。
     """
     data = yaml.safe_load(CURRICULUM.read_text(encoding="utf-8"))
-    parts, chapters = data["parts"], []
+    site, parts, chapters = data["site"], data["parts"], []
     for i, part in enumerate(parts):
         part["label"] = f"第{PART_NO[i]}部　{part['title']}"
         for ch in part["chapters"]:
             ch["no"], ch["part"] = len(chapters) + 1, i
             chapters.append(ch)
-    return parts, chapters
+    return site, parts, chapters
 
 
-PARTS, CHAPTERS = load_curriculum()
+SITE, PARTS, CHAPTERS = load_curriculum()
 AREAS = [(ch["area"], ch["title"]) for ch in CHAPTERS]
 REQUIRED = [
     "slug", "type", "title", "area", "rhino",
@@ -149,15 +149,26 @@ def main():
     for meta, body, p in cards.values():
         problems += check_body(meta, body, p, cards)
     problems += check_curriculum(cards)
+    problems += check_short_titles(cards)
     if "--check" not in sys.argv and not problems:
         write_errors(cards)
         write_indexes(cards)
         write_cover(cards)
-        write_nav(cards)
     print(f"卡片 {len(cards)} 張；問題 {len(problems)} 個")
     for x in problems:
         print("  -", x)
     return 1 if problems else 0
+
+
+def check_short_titles(cards):
+    """目錄用的短標題不得再有全形括號或冒號。"""
+    out = []
+    for m, _, p in cards.values():
+        t = short_title(m["title"])
+        if re.search("[（）：]", t):
+            rel = p.relative_to(DOCS).as_posix()
+            out.append(f"{rel}: 目錄短標題仍有括號或冒號「{t}」")
+    return out
 
 
 def check_curriculum(cards):
@@ -267,10 +278,20 @@ def chapter_label(ch):
     return f"{ch['no']}　{ch['title']}"
 
 
+def short_title(title):
+    """目錄用的短標題：去掉冒號後半段與結尾的全形括號補充。
+
+    例如「三種終端機（PowerShell、cmd、Git Bash）」→「三種終端機」。
+    卡片頁的 H1 與 frontmatter title 不變。
+    """
+    t = title.split("：", 1)[0]
+    return re.sub(r"\s*（[^（）]*）\s*$", "", t).strip() or title
+
+
 def lesson_lines(ch, lessons, prefix=""):
-    """課程清單：每課前面標「章.課」編號。"""
+    """課程清單：每課前面標「章.課」編號；用短標題。"""
     return [
-        f"- **{ch['no']}.{k}**　[{m['title']}]({prefix}{s}.md)"
+        f"- **{ch['no']}.{k}**　[{short_title(m['title'])}]({prefix}{s}.md)"
         for k, (s, m) in enumerate(lessons, 1)
     ]
 
@@ -364,47 +385,6 @@ def write_cover(cards):
         flags=re.S,
     )
     path.write_text(new, encoding="utf-8")
-
-
-def nav_entry(indent, s, m, area):
-    title = m["title"].replace('"', '\\"')
-    return f'{indent}{{ "{title}" = "{area}/{s}.md" }},'
-
-
-def write_nav(cards):
-    """zensical.toml 的 nav：分部 → 章（章頁、課、常見狀況）。"""
-    lines = [
-        "nav = [", '  { "首頁" = "index.md" },',
-        '  { "錯誤訊息總表" = "errors.md" },',
-        '  { "Git 指令總表" = "git-commands.md" },',
-    ]
-    for part in PARTS:
-        lines.append(f'  {{ "{part["label"]}" = [')
-        for ch in part["chapters"]:
-            a = ch["area"]
-            lessons, main, minor = chapter_cards(cards, ch)
-            lines += [
-                f'    {{ "{chapter_label(ch)}" = [',
-                f'      "{a}/index.md",',
-            ]
-            lines += [nav_entry("      ", s, m, a) for s, m in lessons]
-            if main or minor:
-                lines.append('      { "常見狀況" = [')
-                lines += [
-                    nav_entry("        ", s, m, a) for s, m in main + minor
-                ]
-                lines.append("      ] },")
-            lines.append("    ] },")
-        lines.append("  ] },")
-    lines.append("]")
-    text = TOML.read_text(encoding="utf-8")
-    new = re.sub(
-        r"(# >>> nav.*?\n).*?(# <<< nav)",
-        lambda m: m.group(1) + "\n".join(lines) + "\n" + m.group(2),
-        text,
-        flags=re.S,
-    )
-    TOML.write_text(new, encoding="utf-8")
 
 
 if __name__ == "__main__":

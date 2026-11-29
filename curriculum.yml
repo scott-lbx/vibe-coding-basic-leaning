@@ -1,7 +1,12 @@
 # 課程結構：分部 → 章（= docs/ 底下的一個區）→ 課（觀念卡，依學習順序）。
 # 狀況卡不用列，tools/gen.py 會依區自動放到各章的「常見狀況」。
-# 首頁目錄、各章頁、zensical.toml 的 nav、本機預覽（tools/preview.py）都由這份產生。
+# 首頁目錄、各章頁（tools/gen.py）與網站的左側目錄（tools/build.py）都由這份產生。
 # 用詞：標題與說明一律用名詞片語、短句；同一件事全站同一個詞（終端機、VS Code、GH、Script 元件、repo、commit）。
+site:
+  name: GH × Vibe Coding 自學手冊
+  description: 給零程式基礎的設計與建築學生自學的工具課：終端機、VS Code、Git、Python 環境、GH Script 元件與 AI 工具。
+  url: https://scott-lbx.github.io/vibe-coding-basic-leaning/
+  footer: 內容未實測的卡片頁首會標示「未實測」。
 parts:
   - title: 基本工具
     desc: 終端機、VS Code、專案資料夾與 Python 環境。
