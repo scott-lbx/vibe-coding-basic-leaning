@@ -1,0 +1,5 @@
+# 2026-11-29 GitHub Actions run 46238597334（Pages 尚未啟用時第一次 push 觸發），actions/configure-pages@v6 步驟
+##[error]Get Pages site failed. Please verify that the repository has Pages enabled and configured to build using GitHub Actions, or consider exploring the `enablement` parameter for this action. Error: Not Found - https://docs.github.com/rest/pages/pages#get-a-apiname-pages-site
+##[error]HttpError: Not Found - https://docs.github.com/rest/pages/pages#get-a-apiname-pages-site
+
+# 用 gh api 把 Pages 來源設成 GitHub Actions（build_type=workflow）後 rerun：全部步驟成功

@@ -11,7 +11,7 @@
  *   data-s="2"       第 2 步起才出現
  *   data-s="1-2"     只在第 1～2 步出現（最後一步看不到）
  *   data-at="1:-200,0 2:-100,0"  第 1、2 步時位移多少；沒列到的步驟回到原位
- *   data-hl="2"      第 2 步時加強調（可寫 "2-3"）
+ *   data-hl="2"      只在第 2 步加強調（範圍寫 "2-3"）
  * 圖示：<use href="#i-laptop" x="" y="" width="48" height="48"/>，清單見 overrides/partials/anim-sprite.html。
  */
 (function () {
@@ -60,7 +60,9 @@
         el.style.transform = "translate(" + d[0] + "px," + d[1] + "px)";
       });
       hls.forEach(function (el) {
-        var r = parseRange(el.getAttribute("data-hl"), n);
+        // data-hl 單一數字＝只有那一步（和 data-s 不同）
+        var v = el.getAttribute("data-hl");
+        var r = parseRange(v.indexOf("-") < 0 ? "=" + v : v, n);
         el.classList.toggle("a-hl", cur >= r[0] && cur <= r[1]);
       });
       steps.forEach(function (li, i) { li.classList.toggle("a-cur", i + 1 === cur); });

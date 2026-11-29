@@ -47,6 +47,7 @@
   --a-ai: #5c6670; --a-hl: #c9822e;
 }
 .anim {
+  text-align: left;
   margin: 1.4rem 0; padding: .8rem .8rem .4rem; border: 1px solid #d5d8dd; border-radius: .2rem;
   background: var(--a-paper);
 }
