@@ -18,6 +18,7 @@ index.html，所以本機直接用瀏覽器開 site/index.html 也能逐頁點�
 建站最後檢查全站的站內連結與錨點，有找不到的就印出並回傳 1。
 """
 
+import hashlib
 import html
 import posixpath
 import re
@@ -65,9 +66,9 @@ PAGE = """<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">{robots}
-<link rel="stylesheet" href="{up}assets/base.css">
-<link rel="stylesheet" href="{up}assets/pygments.css">
-<link rel="stylesheet" href="{up}stylesheets/extra.css">
+<link rel="stylesheet" href="{up}assets/base.css?v={v[base]}">
+<link rel="stylesheet" href="{up}assets/pygments.css?v={v[pyg]}">
+<link rel="stylesheet" href="{up}stylesheets/extra.css?v={v[extra]}">
 </head><body data-md-color-scheme="default" data-md-color-accent="blue">
 <script>try{{var s=localStorage.getItem("color-scheme")||(matchMedia("(prefers-color-scheme: dark)").matches?"slate":"default");document.body.setAttribute("data-md-color-scheme",s)}}catch(e){{}}</script>
 <a class="skip" href="#main">跳到內文</a>
@@ -81,8 +82,8 @@ PAGE = """<!doctype html>
 <nav class="side" id="side" aria-label="目錄">{side}</nav>
 <main class="md-typeset" id="main">{crumb}{body}{pager}<footer class="foot">{footer}</footer></main>
 </div>
-<script src="{up}assets/site.js"></script>
-<script src="{up}javascripts/anim.js"></script>
+<script src="{up}assets/site.js?v={v[site]}"></script>
+<script src="{up}javascripts/anim.js?v={v[anim]}"></script>
 </body></html>
 """
 
@@ -123,7 +124,49 @@ def md_to_html(text, md_rel, page_out):
     body = markdown.Markdown(
         extensions=EXTS, extension_configs=EXT_CFG
     ).convert(text)
-    return collapse_sources(fix_links(body, md_rel, page_out))
+    body = collapse_sources(fix_links(body, md_rel, page_out))
+    return FIGURE.sub(lambda m: static_last_step(m.group(0)), body)
+
+
+FIGURE = re.compile(r'<figure class="anim">.*?</figure>', re.S)
+VIEW = re.compile(r'(<div class="anim-view"[^>]*>)(.*?)(</div>)', re.S)
+SHOWN = re.compile(r'<[a-zA-Z][^>]*\sdata-s="([^"]+)"[^>]*>')
+
+
+def static_last_step(fig):
+    """動畫在 JS 接手前（或 JS 沒載入）就顯示乾淨的最後一步。
+
+    每個視圖：data-s 範圍不含最後一步的元素先加 a-off（看不見）；
+    第二個以後的視圖先加 hidden。anim.js 載入後照常逐步切換。
+    沒有這一步，JS 失效時每一步的字會全部疊在一起。
+    """
+
+    def view(m, first):
+        inner = m.group(2)
+        steps = inner.split('<ol class="anim-steps"', 1)[-1]
+        n = len(re.findall(r"<li[ >]", steps))
+        inner = SHOWN.sub(lambda t: hide_if_off(t, n), inner)
+        head = m.group(1) if first else m.group(1)[:-1] + " hidden>"
+        return head + inner + m.group(3)
+
+    count = iter(range(1000))
+    return VIEW.sub(lambda m: view(m, next(count) == 0), fig)
+
+
+def hide_if_off(tag_match, n):
+    """data-s 範圍（"2"、"1-2"、"=2"）不含第 n 步，就在標籤加上 a-off。"""
+    tag, v = tag_match.group(0), tag_match.group(1).strip()
+    if v.startswith("="):
+        lo = hi = int(v[1:])
+    elif "-" in v:
+        lo, hi = (int(x) for x in v.split("-", 1))
+    else:
+        lo, hi = int(v), n
+    if lo <= n <= hi:
+        return tag
+    if re.search(r'\sclass="', tag):
+        return re.sub(r'(\sclass=")', r"\1a-off ", tag, count=1)
+    return re.sub(r"^(<[a-zA-Z]+)", r'\1 class="a-off"', tag)
 
 
 SOURCES = re.compile(r'<h2 id="來源">.*?</h2>(.*?)(?=<h2[ >]|\Z)', re.S)
@@ -307,8 +350,8 @@ def related_list(cards, related, page_out):
 class Writer:
     """把一頁套上外框寫進 site/。"""
 
-    def __init__(self, cards):
-        self.cards = cards
+    def __init__(self, cards, ver):
+        self.cards, self.ver = cards, ver
         self.seq = reading_order(cards)
         self.sprite = (THEME / "anim-sprite.html").read_text(encoding="utf-8")
 
@@ -326,6 +369,7 @@ class Writer:
                 else ""
             ),
             up=up,
+            v=self.ver,
             site=html.escape(SITE["name"]),
             sprite=self.sprite,
             side=Sidebar(self.cards, key, up).render()
@@ -428,6 +472,24 @@ def copy_assets():
     (assets / "pygments.css").write_text(
         light + "\n" + dark + "\n" + reset, encoding="utf-8"
     )
+    return asset_versions()
+
+
+def asset_versions():
+    """CSS、JS 的內容 hash，接在網址後面（?v=）。
+
+    GitHub Pages 讓瀏覽器快取 10 分鐘；網址不變時，剛部署完可能拿到舊的
+    anim.js 配新的頁面，動畫的步驟會全部疊在一起。內容一改網址就變。
+    """
+    files = {
+        "base": "assets/base.css", "pyg": "assets/pygments.css",
+        "extra": "stylesheets/extra.css", "site": "assets/site.js",
+        "anim": "javascripts/anim.js",
+    }
+    return {
+        k: hashlib.sha1((OUT / f).read_bytes()).hexdigest()[:10]
+        for k, f in files.items()
+    }
 
 
 def site_href(page, href):
@@ -454,6 +516,7 @@ def check_links():
             if re.match(r"[a-z]+:|//|#", href):
                 continue
             path, _, frag = href.partition("#")
+            path = path.partition("?")[0]
             target = site_href(p, path)
             where = p.relative_to(OUT.resolve()).as_posix()
             if not target.exists():
@@ -473,10 +536,10 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir()
-    copy_assets()
+    ver = copy_assets()
 
     # 封面、兩張總表、各章頁與卡片、動畫總覽、404
-    w = Writer(cards)
+    w = Writer(cards, ver)
     w.doc("index.md", "index")
     w.doc("errors.md", "errors")
     w.doc("git-commands.md", "git-commands")
