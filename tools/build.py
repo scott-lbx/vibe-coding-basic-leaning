@@ -118,12 +118,33 @@ def fix_links(body, md_rel, page_out):
 
 
 def md_to_html(text, md_rel, page_out):
-    """Markdown 轉 HTML（去掉 frontmatter），並改寫 .md 連結。"""
+    """Markdown 轉 HTML（去掉 frontmatter），改寫 .md 連結、收合來源段。"""
     text = re.sub(r"^---\n.*?\n---\n", "", text, flags=re.S)
     body = markdown.Markdown(
         extensions=EXTS, extension_configs=EXT_CFG
     ).convert(text)
-    return fix_links(body, md_rel, page_out)
+    return collapse_sources(fix_links(body, md_rel, page_out))
+
+
+SOURCES = re.compile(r'<h2 id="來源">.*?</h2>(.*?)(?=<h2[ >]|\Z)', re.S)
+
+
+def collapse_sources(body):
+    """「## 來源」整段收進預設收起的 <details>，標題列出幾則來源。
+
+    卡片 Markdown 不變；id 留在 <details> 上，#來源 的連結仍然有效。
+    """
+
+    def repl(m):
+        inner = m.group(1).strip()
+        n = len(re.findall(r"<li[ >]", inner))
+        label = f"來源（{n} 則）" if n else "來源"
+        return (
+            f'<details class="sources" id="來源"><summary>{label}</summary>\n'
+            f"{inner}\n</details>\n"
+        )
+
+    return SOURCES.sub(repl, body)
 
 
 def front_title(text, default):

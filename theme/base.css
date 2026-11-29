@@ -111,6 +111,14 @@ main { flex: 1; min-width: 0; overflow-wrap: anywhere; padding: 1.2rem 1.8rem 3r
 .md-typeset details > summary { cursor: pointer; }
 .md-typeset .admonition.warning, .md-typeset .admonition.danger { border-left-color: #b4474a; }
 
+/* 卡片的「來源」：預設收起（tools/build.py 的 collapse_sources），樣式比提示框安靜 */
+.md-typeset details.sources { margin: 2.2rem 0 1rem; padding: .5rem 0 0; border: 0; border-radius: 0;
+  border-top: 1px solid var(--md-default-fg-color--lightest); font-size: .7rem; color: var(--md-default-fg-color--light); }
+.md-typeset details.sources > summary { margin: 0; font-size: .74rem; font-weight: 600; color: var(--md-default-fg-color--light); }
+.md-typeset details.sources > summary:hover { color: var(--md-accent-fg-color); }
+.md-typeset details.sources ul { margin: .5rem 0 0; padding-left: 1.1rem; }
+.md-typeset details.sources li { margin: .25rem 0; }
+
 /* 鍵盤按鍵（++ctrl+f++） */
 .md-typeset .keys kbd { font-family: var(--md-code-font-family); font-size: .8em; border: 1px solid var(--md-default-fg-color--lighter);
   border-radius: .15rem; padding: 0 .3em; }
