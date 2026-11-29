@@ -6,14 +6,18 @@ title: Git 與 GitHub
 
 ## 觀念卡
 
+先懂這幾件事，後面的狀況比較好對照。
+
 - [commit 與歷史（Source Control Graph）](git-commit.md)
 - [.gitignore：什麼進 Git、什麼不進](git-ignore.md)
 - [裝好 Git 先設：版本、編輯器、身分（noreply）](git-setup.md)
 - [Git、GitHub、VS Code 差在哪（repo 與 .git）](git-what.md)
-- [branch：先在支線上試](git-branch.md)　（次要）
-- [和別人共用 repo：協作者與 Pull Request](github-share.md)　（次要）
+- [branch：先在支線上試](git-branch.md)
+- [和別人共用 repo：協作者與 Pull Request](github-share.md)
 
 ## 狀況卡
+
+照你看到的畫面或錯誤找。
 
 - [檔案裡出現 <<<<<<< 和 =======](git-conflict.md)
 - [.gh 衝突：Cannot merge binary files](git-conflict-gh.md)
@@ -26,10 +30,13 @@ title: Git 與 GitHub
 - [寫進 .gitignore 了，檔案還在變更清單](git-still-tracked.md)
 - [改壞了想回到之前（自己改的、AI 改的）](git-undo.md)
 - [Please tell me who you are／push 會公開 email](git-who.md)
-- [VS Code 左下只剩一串代號](git-detached.md)　（次要）
-- [You have divergent branches](git-divergent.md)　（次要）
-- [detected dubious ownership](git-dubious.md)　（次要）
-- [嚇人但不是錯：CRLF 警告、檔名變碼、黑底編輯器](git-harmless.md)　（次要）
-- [index.lock: File exists](git-index-lock.md)　（次要）
-- [pull 說 local changes would be overwritten](git-overwritten.md)　（次要）
-- [push 被擋：檔案太大（.3dm、影片放哪）](git-too-large.md)　（次要）
+
+??? note "較少碰到的狀況（7 張）"
+
+    - [VS Code 左下只剩一串代號](git-detached.md)
+    - [You have divergent branches](git-divergent.md)
+    - [detected dubious ownership](git-dubious.md)
+    - [嚇人但不是錯：CRLF 警告、檔名變碼、黑底編輯器](git-harmless.md)
+    - [index.lock: File exists](git-index-lock.md)
+    - [pull 說 local changes would be overwritten](git-overwritten.md)
+    - [push 被擋：檔案太大（.3dm、影片放哪）](git-too-large.md)

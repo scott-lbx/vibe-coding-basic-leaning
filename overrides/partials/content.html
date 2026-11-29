@@ -1,11 +1,11 @@
-{#- 卡片頁首：類型、Rhino 版本、驗證狀態。frontmatter 欄位見 AGENTS.md -#}
+{#- 卡片頁首：類型、Rhino 版本、驗證狀態（放在 H1 下方）。frontmatter 欄位見 AGENTS.md -#}
 {% include "partials/anim-sprite.html" %}
 {% include "partials/actions.html" %}
 {% if "<h1" not in page.content %}
   <h1>{{ page.title | d(config.site_name, true)}}</h1>
 {% endif %}
 {% set m = page.meta or {} %}
-{% if m.type %}
+{% macro card_meta(m) %}
 <div class="card-meta">
   {% if m.type == "concept" %}<span class="chip chip-concept">觀念卡</span>{% else %}<span class="chip chip-problem">狀況卡</span>{% endif %}
   {% for v in (m.rhino or []) %}<span class="chip chip-rhino">Rhino {{ v }}</span>{% endfor %}
@@ -18,8 +18,25 @@
   {% endif %}
   {% if m.priority == "P2" %}<span class="chip chip-p2">次要</span>{% endif %}
 </div>
+{% endmacro %}
+{% if m.type and "</h1>" in page.content %}
+  {% set parts = page.content.split("</h1>") %}
+  {{ parts[0] | safe }}</h1>
+  {{ card_meta(m) }}
+  {{ parts[1:] | join("</h1>") | safe }}
+{% else %}
+  {% if m.type %}{{ card_meta(m) }}{% endif %}
+  {{ page.content }}
 {% endif %}
-{{ page.content }}
+{#- 狀況卡沒有「常見狀況」段：用 frontmatter 的 related 列出相關卡（標題與網址取自 nav） -#}
+{% if m.type == "problem" and m.related and nav %}
+<h2 class="related-head">相關卡</h2>
+<ul class="related-list">
+  {% for sec in nav.items %}{% for it in (sec.children or []) %}{% for r in m.related %}
+    {% if it.url and ("/" ~ r ~ "/") in ("/" ~ it.url) %}<li><a href="{{ it.url | url }}">{{ it.title }}</a></li>{% endif %}
+  {% endfor %}{% endfor %}{% endfor %}
+</ul>
+{% endif %}
 {% include "partials/tags.html" %}
 {% include "partials/source-file.html" %}
 {% include "partials/feedback.html" %}

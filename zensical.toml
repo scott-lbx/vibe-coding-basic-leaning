@@ -144,6 +144,8 @@ def_list = {}
 md_in_html = {}
 tables = {}
 toc.permalink = true
+# 保留中文標題當錨點（預設會變成 #_1、#_2）；寫法見 zensical/config.py 的 _resolve_toc
+toc.slugify = { object = "pymdownx.slugs.slugify", kwds = { case = "lower" } }
 pymdownx.details = {}
 pymdownx.highlight.anchor_linenums = true
 pymdownx.highlight.pygments_lang_class = true

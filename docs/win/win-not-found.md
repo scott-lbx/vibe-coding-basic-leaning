@@ -26,6 +26,138 @@ related: [win-terminal, win-exec-policy, git-setup, py-three, py-uv, ai-shell]
 
 # 打指令說找不到：git、python、pip、claude、uv
 
+<figure class="anim">
+<div class="anim-view" data-label="簡易觀念">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 300" role="img" aria-label="終端機靠 PATH 清單找程式：資料夾不在清單裡就找不到，加進去並重開終端機後找得到">
+<rect class="zone" x="16" y="40" width="190" height="220" rx="6"/>
+<text x="111" y="30" text-anchor="middle">終端機</text>
+<rect class="zone" x="236" y="40" width="230" height="220" rx="6" data-hl="1"/>
+<text x="351" y="30" text-anchor="middle">PATH 清單</text>
+<rect class="zone" x="496" y="40" width="208" height="220" rx="6"/>
+<text x="600" y="30" text-anchor="middle">程式裝在這</text>
+<use class="local" xlink:href="#i-terminal" x="83" y="56" width="56" height="56"/>
+<text class="mono" x="111" y="136" text-anchor="middle" data-s="1-4">claude</text>
+<text class="mono" x="111" y="136" text-anchor="middle" data-s="5">claude --version</text>
+<text class="mono bad" x="111" y="172" text-anchor="middle" data-s="2-3">not recognized</text>
+<use class="bad" xlink:href="#i-no" x="150" y="56" width="32" height="32" data-s="2-3"/>
+<g data-s="3-4">
+<use class="local" xlink:href="#i-undo" x="36" y="190" width="36" height="36"/>
+<text class="sub" x="78" y="214">關掉重開</text>
+</g>
+<g data-s="5">
+<use class="ok" xlink:href="#i-ok" x="150" y="56" width="32" height="32"/>
+<text class="ok" x="111" y="172" text-anchor="middle">印出版本號</text>
+</g>
+<path class="arrow local flow" d="M184 84 H 246" marker-end="url(#a-arrow-local)" data-s="1"/>
+<rect class="box" x="252" y="60" width="198" height="30" rx="4"/>
+<rect class="fill-mute" x="266" y="72" width="120" height="6" rx="3"/>
+<rect class="box" x="252" y="100" width="198" height="30" rx="4"/>
+<rect class="fill-mute" x="266" y="112" width="150" height="6" rx="3"/>
+<rect class="box" x="252" y="140" width="198" height="30" rx="4"/>
+<rect class="fill-mute" x="266" y="152" width="100" height="6" rx="3"/>
+<text class="sub ok" x="351" y="236" text-anchor="middle" data-s="4">加進 PATH</text>
+<use class="local" xlink:href="#i-folder" x="568" y="60" width="64" height="64"/>
+<text class="sub" x="600" y="146" text-anchor="middle">%USERPROFILE%</text>
+<text class="sub bad" x="600" y="236" text-anchor="middle" data-s="2-3">不在清單裡</text>
+<g data-at="1:252,0 2:252,0 3:252,0">
+<rect class="box local" x="252" y="180" width="198" height="30" rx="4" data-hl="4"/>
+<text class="mono local" x="351" y="200" text-anchor="middle">.local\bin</text>
+</g>
+</svg>
+<ol class="anim-steps">
+<li>打 <code>claude</code>，終端機到 <b>PATH</b>（找程式的路徑清單）裡找。</li>
+<li>程式的資料夾不在清單裡，就說 <code>not recognized</code>。</li>
+<li>剛裝完時終端機還在用舊的 PATH：先關掉重開。</li>
+<li>還是不行，把 <code>.local\bin</code> 加進 PATH，再重開終端機。</li>
+<li>打 <code>claude --version</code>，印出版本號就好了。</li>
+</ol>
+</div>
+<div class="anim-view" data-label="實際操作（終端機、Windows 設定）">
+<svg class="vsc" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 420" role="img" aria-label="PowerShell 說找不到 claude；重開終端機、在環境變數的 Path 新增 .local\bin 後印出版本">
+<rect class="v-frame" x="0.5" y="0.5" width="719" height="419" rx="6"/>
+<rect class="v-bar" x="0.5" y="0.5" width="719" height="30"/>
+<rect x="8" y="4" width="150" height="26" rx="4" style="fill:#ffffff"/>
+<use class="v-icon" xlink:href="#i-terminal" x="16" y="9" width="16" height="16"/>
+<rect class="v-code" x="38" y="13" width="90" height="8" rx="2"/>
+<text class="v-dim" x="640" y="20">—</text><text class="v-dim" x="666" y="20">☐</text>
+<rect class="v-row" x="684" y="4" width="24" height="22" rx="3" data-hl="2"/>
+<text class="v-dim" x="692" y="20">✕</text>
+<rect class="t-bg" x="0.5" y="30" width="719" height="389.5"/>
+<text class="t" x="16" y="56" data-s="1-2">PS C:\...&gt; claude</text>
+<text class="t" x="16" y="56" data-s="3">PS C:\...&gt; claude --version</text>
+<rect class="v-row" x="10" y="63" width="450" height="18" style="fill:none" data-hl="1"/>
+<text class="t-err" x="16" y="76" data-s="1-6">claude : The term 'claude' is not recognized as the name of a cmdlet</text>
+<rect x="16" y="68" width="140" height="8" rx="2" style="fill:#3a3a3a" data-s="7"/>
+<text class="t" x="16" y="100" data-s="7">PS C:\...&gt;</text>
+<rect class="t-caret" x="92" y="89" width="7" height="14" data-s="7"/>
+<g data-s="4-6">
+<rect class="m-box" x="120" y="110" width="440" height="290" rx="4"/>
+<rect class="v-bar" x="120.5" y="110.5" width="439" height="28"/>
+<text x="134" y="129">環境變數</text>
+<text class="v-dim" x="540" y="129">✕</text>
+<rect class="v-code" x="136" y="148" width="120" height="8" rx="2"/>
+<rect class="v-input" x="136" y="162" width="408" height="96"/>
+<rect class="v-code" x="146" y="170" width="60" height="8" rx="2"/>
+<rect class="v-code" x="260" y="170" width="180" height="8" rx="2"/>
+<rect class="v-row" x="137" y="186" width="406" height="22" data-hl="5-6"/>
+<text x="146" y="201">Path</text>
+<rect class="v-code" x="260" y="193" width="220" height="8" rx="2"/>
+<rect class="v-code" x="146" y="215" width="70" height="8" rx="2"/>
+<rect class="v-code" x="260" y="215" width="160" height="8" rx="2"/>
+<rect class="v-code" x="146" y="237" width="50" height="8" rx="2"/>
+<rect class="v-code" x="260" y="237" width="200" height="8" rx="2"/>
+<rect class="g-btn2" x="304" y="276" width="72" height="24" rx="3"/>
+<rect class="v-code" x="320" y="284" width="40" height="8" rx="2"/>
+<rect class="g-btn2" x="384" y="276" width="72" height="24" rx="3"/>
+<text x="420" y="292" text-anchor="middle">編輯</text>
+<rect class="g-btn2" x="464" y="276" width="72" height="24" rx="3"/>
+<rect class="v-code" x="480" y="284" width="40" height="8" rx="2"/>
+<rect class="v-code" x="136" y="318" width="120" height="8" rx="2"/>
+<rect class="v-input" x="136" y="332" width="408" height="56"/>
+<rect class="v-code" x="146" y="342" width="80" height="8" rx="2"/>
+<rect class="v-code" x="260" y="342" width="200" height="8" rx="2"/>
+<rect class="v-code" x="146" y="364" width="60" height="8" rx="2"/>
+<rect class="v-code" x="260" y="364" width="150" height="8" rx="2"/>
+</g>
+<g data-s="=6">
+<rect class="m-box" x="190" y="150" width="420" height="240" rx="4"/>
+<rect class="v-bar" x="190.5" y="150.5" width="419" height="28"/>
+<rect class="v-code" x="204" y="160" width="100" height="8" rx="2"/>
+<rect class="v-input" x="206" y="190" width="290" height="184"/>
+<rect class="v-code" x="214" y="200" width="200" height="8" rx="2"/>
+<rect class="v-code" x="214" y="222" width="160" height="8" rx="2"/>
+<rect class="v-code" x="214" y="244" width="230" height="8" rx="2"/>
+<rect class="m-sel" x="207" y="258" width="288" height="22"/>
+<text x="214" y="273" style="font-family:Consolas,monospace">%USERPROFILE%\.local\bin</text>
+<line class="v-caret" x1="378" y1="262" x2="378" y2="277"/>
+<rect class="g-btn2" x="506" y="190" width="90" height="24" rx="3"/>
+<text x="551" y="206" text-anchor="middle">新增</text>
+<rect class="g-btn2" x="506" y="222" width="90" height="24" rx="3"/>
+<rect class="v-code" x="526" y="230" width="50" height="8" rx="2"/>
+<rect class="g-btn2" x="506" y="254" width="90" height="24" rx="3"/>
+<rect class="v-code" x="526" y="262" width="50" height="8" rx="2"/>
+<rect class="g-btn2" x="506" y="286" width="90" height="24" rx="3"/>
+<rect class="v-code" x="526" y="294" width="50" height="8" rx="2"/>
+</g>
+<g data-s="=2"><circle class="v-click" cx="696" cy="16" r="12"/></g>
+<g data-s="=5"><circle class="v-click" cx="420" cy="288" r="14"/></g>
+<g data-s="=6"><circle class="v-click" cx="551" cy="202" r="14"/></g>
+<g data-at="1:50,-130 2:276,-184 3:50,-130 4:-120,-76 5:0,88 6:131,2">
+<path class="v-cursor" transform="translate(420,200)" d="M0 0V19l5-4.5 3.8 8.4 3-1.3-3.8-8.3h6.6z"/>
+</g>
+</svg>
+<ol class="anim-steps">
+<li>打 <code>claude</code>，回紅字 <code>…is not recognized…</code>。</li>
+<li>先按右上 <b>✕</b> 關掉終端機，再重開。</li>
+<li>重開後打 <code>claude --version</code>，還是找不到。</li>
+<li>開始選單搜「環境變數」，開「編輯您帳戶的環境變數」。</li>
+<li>選 <b>Path</b>，按 <b>編輯</b>。</li>
+<li>按 <b>新增</b>，填 <code>%USERPROFILE%\.local\bin</code>。</li>
+<li>再關掉終端機重開，<code>claude --version</code> 印出版本號。</li>
+</ol>
+</div>
+</figure>
+
 ## 你會看到
 
 <div class="shot-todo"><b>①</b>PowerShell｜剛裝完沒重開｜框中文錯誤行</div>

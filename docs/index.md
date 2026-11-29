@@ -16,7 +16,7 @@ hide:
 
 ## 看到錯誤訊息
 
-到 **[錯誤訊息總表](errors.md)**，按 ++ctrl+f++ 貼上錯誤原文裡的一段字，點右欄的卡。
+到 **[錯誤訊息總表](errors.md)**，找錯誤原文裡的一段字（電腦按 ++ctrl+f++；手機用瀏覽器選單的「在網頁中尋找」），點右欄的卡。
 
 ## 沒有錯誤訊息，但是……
 
@@ -27,11 +27,9 @@ hide:
 ### 改了卻沒變
 
 - [在 VS Code 改了，GH 結果沒變](gh/gh-unchanged.md)
-- [push 了，網站部署失敗](pages/pages-actions-failed.md)
+- [push 了，網站沒更新](pages/pages-stale.md)
 - [寫進 .gitignore 了，檔案還在](git/git-still-tracked.md)
-- [AI 不照規則做](ai/ai-rules-ignored.md)
 - [裝了套件還是 No module named](py/py-no-module.md)
-- [GH 的 Python 找不到 numpy](gh/gh-r-pkg.md)
 
 </div>
 
@@ -43,8 +41,6 @@ hide:
 - [commit 了，GitHub 看不到](git/git-publish.md)
 - [開錯資料夾，AI 找不到檔](win/vsc-open-folder.md)
 - [改壞了想回到之前](git/git-undo.md)
-- [資料夾該怎麼放](proj/proj-layout.md)
-- [#load、# env: 找不到檔](gh/gh-path.md)
 
 </div>
 
@@ -53,8 +49,6 @@ hide:
 ### 不知道選哪個
 
 - [三個 Python：venv、uv、conda](py/py-three.md)
-- [GitHub Pages 的發布來源](pages/pages-what.md)
-- [AI 的權限模式](ai/ai-permissions.md)
 - [PowerShell、cmd、Git Bash](win/win-terminal.md)
 - [VS Code 和 GH 怎麼接](gh/gh-link.md)
 - [Rhino 8 還是 Rhino 9](gh/gh-runtime.md)
@@ -63,9 +57,9 @@ hide:
 
 </div>
 
-## 從哪裡開始
+其他狀況在左側各區的清單裡。
 
-只是起點清單，不必照順序讀完。
+## 第一次來
 
 <div class="tiles" markdown>
 
@@ -77,9 +71,8 @@ hide:
 2. [Script 元件：放上畫布、開編輯器](gh/gh-script.md)
 3. [元件變紅：錯誤在哪看](gh/gh-script-errors.md)
 4. [VS Code 和 GH 怎麼接](gh/gh-link.md)
-5. [路徑寫法](gh/gh-path.md)
-6. [改了沒變](gh/gh-unchanged.md)
-7. [找不到套件](gh/gh-r-pkg.md)
+
+[GH 區全部卡片](gh/index.md)
 
 </div>
 
@@ -88,13 +81,11 @@ hide:
 ### 我用 AI 寫東西、第一次碰 Git／環境
 
 1. [終端機有三種](win/win-terminal.md)
-2. [打指令說找不到](win/win-not-found.md)
-3. [Git、GitHub、VS Code 差在哪](git/git-what.md)
-4. [裝好 Git 先設定](git/git-setup.md)
-5. [commit 了 GitHub 看不到](git/git-publish.md)
-6. [改壞了想回到之前](git/git-undo.md)
-7. [三個 Python 怎麼選](py/py-three.md)
-8. [AI 的權限模式](ai/ai-permissions.md)
+2. [Git、GitHub、VS Code 差在哪](git/git-what.md)
+3. [commit 了 GitHub 看不到](git/git-publish.md)
+4. [AI 的權限模式](ai/ai-permissions.md)
+
+[Git 區全部卡片](git/index.md)
 
 </div>
 
@@ -111,4 +102,4 @@ hide:
 | <span class="chip chip-untested">未實測</span> | 依論壇或推論寫成，可能有誤 |
 | <span class="chip chip-p2">次要</span> | 較少碰到的狀況 |
 
-紅色虛線框「截圖待補」是預定拍攝的畫面，第一版還沒有實機截圖。
+灰色虛線框「截圖待補」是預定拍攝的畫面，第一版還沒有實機截圖。

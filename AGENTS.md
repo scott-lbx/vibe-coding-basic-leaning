@@ -67,3 +67,12 @@ related: [git-publish]      # 其他卡的 slug
 ## 截圖（M1）
 
 照 PLAN §5：1280×800 視窗、亮色主題、框線 `#E5484D` 3 px、遮蔽帳號與 `C:\Users\<名字>`、檔名 `<slug>__<序號>-<內容>__<環境>.webp`，放 `docs/assets/shots/<slug>/`。圖片加 `{ .shot }` class。
+
+## 動畫圖解（每張卡一個，兩個視圖）
+
+- 每張卡在第一個 `## ` 標題之前放一個 `<figure class="anim">`：觀念卡放在粗體結論後，狀況卡放在 `# 標題` 後。
+- 兩個視圖：`data-label="簡易觀念"`（方框、圖示、箭頭的示意動畫），以及 `data-label="實際操作（介面名）"`（用 SVG 重繪 VS Code、終端機、GitHub 網頁、Grasshopper 等介面，游標移動、點擊）。範本：`docs/git/git-commit.md`。
+- 語法見 `docs/javascripts/anim.js` 開頭註解；可用 class 見 `docs/stylesheets/extra.css`「動畫圖解」以下；圖示見 `overrides/partials/anim-sprite.html`。
+- 事實只取卡片文字；卡片沒有的介面字用灰色條。gh 區只畫載入那幾行，不畫腳本內容。
+- 強調目前這一步用 `data-hl`（觀念視圖是墨色粗框，實際操作視圖是低飽和琥珀框），不要另寫強調色；紅色只給錯誤。文字色只用 extra.css 的 class（都已調到 ≥4.5:1），不要 inline 寫灰字。
+- 檢查（不需建站）：`python tools/lint_anim.py`（結構、步數、圖示、座標、圖以外文字不得改動）；目視：`python tools/preview.py` 產生 `preview/index.html`，把所有動畫排在一頁。

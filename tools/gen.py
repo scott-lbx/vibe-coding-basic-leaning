@@ -148,12 +148,7 @@ def order(cards, area):
 
 
 def write_errors(cards):
-    rows = []
-    for slug, (meta, _, p) in cards.items():
-        for e in meta.get("errors") or []:
-            rel = p.relative_to(DOCS).as_posix()
-            rows.append((e, meta["verified"], meta["title"], rel))
-    rows.sort(key=lambda r: r[0].lower().lstrip("!* "))
+    """錯誤訊息總表：依區分組，區內依原文排序。"""
     out = [
         "---",
         "title: 錯誤訊息總表",
@@ -161,38 +156,77 @@ def write_errors(cards):
         "",
         "# 錯誤訊息總表",
         "",
-        "畫面上出現錯誤時，用瀏覽器的 ++ctrl+f++ 在這頁找錯誤原文裡的一段字，"
-        "點右欄連到對應的卡。這頁由 `tools/gen.py` 從每張卡的 `errors` 欄產生。",
+        "畫面上出現錯誤時，在這頁找錯誤原文裡的一段字，點右欄連到對應的卡。"
+        "電腦按 ++ctrl+f++；手機用瀏覽器選單裡的「在網頁中尋找」。",
         "",
         "「原文」欄：**已實測**＝在本手冊環境實際看過這行字；**未核對**＝"
         "依來源或推論寫成，確切字樣可能和你畫面上的略有不同，找不到時改搜其中的關鍵字。",
         "",
-        "| 錯誤原文 | 原文 | 卡片 |",
-        "|---|---|---|",
     ]
-    for e, verified, title, rel in rows:
-        unverified = e.endswith("（未驗證）")
-        text = e.removesuffix("（未驗證）").rstrip()
-        cell = text.replace("|", "\\|")
-        tested = verified == "tested" and not unverified
-        state = "已實測" if tested else "未核對"
-        out.append(f"| `{cell}` | {state} | [{title}]({rel}) |")
-    (DOCS / "errors.md").write_text("\n".join(out) + "\n", encoding="utf-8")
+    for area, name in AREAS:
+        rows = error_rows(cards, area)
+        if rows:
+            out += [
+                f"## {name}",
+                "",
+                "| 錯誤原文 | 原文 | 卡片 |",
+                "|---|---|---|",
+            ]
+            out += [error_line(*r) for r in rows] + [""]
+    (DOCS / "errors.md").write_text("\n".join(out), encoding="utf-8")
+
+
+def error_rows(cards, area):
+    """某一區所有卡的 errors 欄，依原文排序。
+
+    回傳 (原文, verified, 標題, 路徑) 的清單。
+    """
+    rows = []
+    for meta, _, p in cards.values():
+        if meta.get("area") != area:
+            continue
+        rel = p.relative_to(DOCS).as_posix()
+        for e in meta.get("errors") or []:
+            rows.append((e, meta["verified"], meta["title"], rel))
+    return sorted(rows, key=lambda r: r[0].lower().lstrip("!* "))
+
+
+def error_line(e, verified, title, rel):
+    """一列表格：（未驗證）字尾或卡片未實測，標「未核對」。"""
+    unverified = e.endswith("（未驗證）")
+    cell = e.removesuffix("（未驗證）").rstrip().replace("|", "\\|")
+    state = "已實測" if verified == "tested" and not unverified else "未核對"
+    return f"| `{cell}` | {state} | [{title}]({rel}) |"
 
 
 def write_indexes(cards):
+    """各區索引：觀念卡、常見狀況；次要（P2）狀況收進可展開區塊。"""
     for area, name in AREAS:
         items = order(cards, area)
         out = ["---", f"title: {name}", "---", "", f"# {name}", ""]
-        for t, label in (("concept", "觀念卡"), ("problem", "狀況卡")):
-            sub = [(s, m) for s, m in items if m["type"] == t]
-            if not sub:
-                continue
-            out += [f"## {label}", ""]
-            for s, m in sub:
-                tag = "　（次要）" if m["priority"] == "P2" else ""
-                out.append(f"- [{m['title']}]({s}.md){tag}")
-            out.append("")
+        concept = [(s, m) for s, m in items if m["type"] == "concept"]
+        main = [
+            (s, m)
+            for s, m in items
+            if m["type"] == "problem" and m["priority"] != "P2"
+        ]
+        minor = [
+            (s, m)
+            for s, m in items
+            if m["type"] == "problem" and m["priority"] == "P2"
+        ]
+        if concept:
+            out += [
+                "## 觀念卡", "",
+                "先懂這幾件事，後面的狀況比較好對照。", "",
+            ]
+            out += [f"- [{m['title']}]({s}.md)" for s, m in concept] + [""]
+        if main:
+            out += ["## 狀況卡", "", "照你看到的畫面或錯誤找。", ""]
+            out += [f"- [{m['title']}]({s}.md)" for s, m in main] + [""]
+        if minor:
+            out += [f'??? note "較少碰到的狀況（{len(minor)} 張）"', ""]
+            out += [f"    - [{m['title']}]({s}.md)" for s, m in minor] + [""]
         (DOCS / area / "index.md").write_text("\n".join(out), encoding="utf-8")
 
 
