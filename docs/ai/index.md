@@ -2,17 +2,19 @@
 title: AI 工具
 ---
 
-# AI 工具
+# 第 7 章　AI 工具
 
-## 觀念卡
+三種 AI 工具碰得到的範圍、權限模式，以及規則檔。
 
-先懂這幾件事，後面的狀況比較好對照。
+## 課程
 
-- [權限模式與 Plan 模式（Shift+Tab）](ai-permissions.md)
-- [規則檔：AGENTS.md 寫什麼](ai-rules.md)
-- [網頁對話、IDE、CLI：AI 碰得到的不一樣](ai-forms.md)
+照順序讀；每一課是一張觀念卡。
 
-## 狀況卡
+- **7.1**　[網頁對話、IDE、CLI：AI 碰得到的不一樣](ai-forms.md)
+- **7.2**　[權限模式與 Plan 模式（Shift+Tab）](ai-permissions.md)
+- **7.3**　[規則檔：AGENTS.md 寫什麼](ai-rules.md)
+
+## 遇到狀況
 
 照你看到的畫面或錯誤找。
 

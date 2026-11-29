@@ -1,13 +1,24 @@
 # gh-vibe-handbook
 
-給 vibe coder 新手與 Grasshopper 使用者的工具與環境速查手冊（GitHub Pages 網站）。規劃見 `PLAN.md`，寫卡規則見 `AGENTS.md`。
+給 vibe coder 新手與 Grasshopper 使用者自學的工具與環境手冊（GitHub Pages 網站）：3 部 7 章的課程，加上各章的狀況解答。規劃見 `PLAN.md`，寫卡規則見 `AGENTS.md`，課程順序見 `curriculum.yml`。
 
 ## 目前狀態（第一版，2026-11-29）
 
 - 66 張卡都已寫好初稿，但**除了部分 Git 卡，其他都還沒實測**（頁首會標示）。
-- 截圖還沒拍，頁面上的紅色虛線框「截圖待補」是預定要拍的畫面（PLAN §3、§5）。
-- 尚未 `git init`、尚未部署。
+- 截圖還沒拍，頁面上的灰色虛線框「截圖待補」是預定要拍的畫面（PLAN §3、§5）。
+- 每張卡都有動畫圖解（簡易觀念／實際操作兩個視圖）。
 - 實測紀錄放 `test-logs/`；標「已實測」的 Git 卡都能在那裡或本機 Git 草稿找到原文。
+
+## 資料夾
+
+| 路徑 | 內容 |
+|---|---|
+| `docs/` | 網站內容：封面 `index.md`、錯誤總表、7 區卡片（`docs/<區>/<slug>.md`） |
+| `curriculum.yml` | 課程結構：分部、章、課的順序 |
+| `overrides/` | 主題覆寫：卡片標籤、相關卡、動畫圖示 |
+| `tools/` | `gen.py`（產生與檢查）、`lint_anim.py`（動畫檢查）、`preview.py`（本機預覽） |
+| `test-logs/` | 實測紀錄 |
+| `CLAUDE.md`、`AGENTS.md` | 給 AI 代理的寫卡規則 |
 
 ## 本機預覽
 
@@ -18,24 +29,17 @@ py -3.13 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 ```
 
-改完卡片後：
+改完卡片或 `curriculum.yml` 後：
 
 ```powershell
 .venv\Scripts\python tools\gen.py
-.venv\Scripts\zensical serve
+.venv\Scripts\python tools\lint_anim.py
+.venv\Scripts\python tools\preview.py
 ```
 
-瀏覽器開終端機印出的網址（通常是 <http://localhost:8000/gh-vibe-handbook/>）。
+雙擊 `preview\index.html` 就能看封面、各章、卡片與左側目錄（不必建站；外框是近似版，正式樣子以建站為準）。`preview\anim-gallery.html` 把全部動畫排在一頁。
 
-不想開伺服器時，建離線版，直接雙擊 `site_offline\index.html`：
-
-```powershell
-.venv\Scripts\python tools\build_offline.py
-```
-
-（Mermaid 圖要連網才會畫出來。）
-
-`tools\gen.py` 會產生 `docs\errors.md`、各區 `index.md` 與 `zensical.toml` 裡的 nav，並檢查 frontmatter、連結、簡體字與已移除主題的殘留詞。
+`tools\gen.py` 依 `curriculum.yml` 產生封面的課程目錄、各章頁（`docs\<區>\index.md`）、`docs\errors.md` 與 `zensical.toml` 裡的 nav，並檢查 frontmatter、連結、簡體字、已移除主題的殘留詞，以及每張觀念卡都排進課程。
 
 ## 部署
 

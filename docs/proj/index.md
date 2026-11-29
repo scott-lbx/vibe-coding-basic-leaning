@@ -1,16 +1,18 @@
 ---
-title: 專案結構
+title: 專案資料夾
 ---
 
-# 專案結構
+# 第 2 章　專案資料夾
 
-## 觀念卡
+一個專案一個資料夾：README 給人看，AGENTS.md 給 AI 看。
 
-先懂這幾件事，後面的狀況比較好對照。
+## 課程
 
-- [專案資料夾樣板：README 給人、AGENTS.md 給 AI](proj-layout.md)
+照順序讀；每一課是一張觀念卡。
 
-## 狀況卡
+- **2.1**　[專案資料夾樣板：README 給人、AGENTS.md 給 AI](proj-layout.md)
+
+## 遇到狀況
 
 照你看到的畫面或錯誤找。
 

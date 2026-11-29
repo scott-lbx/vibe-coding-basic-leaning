@@ -46,6 +46,29 @@ body[data-md-color-scheme="slate"][data-md-color-accent] {
 .md-typeset img.shot { border: 1px solid #ccc; }
 [data-md-color-scheme="slate"] .md-typeset img.shot { border: 6px solid #e8e8e8; }
 
+/* 封面：導言、三種讀法、課程目錄（分部 → 章 → 課） */
+.md-typeset .lead { font-size: .9rem; line-height: 1.7; color: var(--md-default-fg-color--light); max-width: 38rem; }
+.howto { display: grid; grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr)); gap: 1.2rem;
+         margin: 1.4rem 0; padding: 1rem 0; border-top: 1px solid var(--md-default-fg-color--lightest);
+         border-bottom: 1px solid var(--md-default-fg-color--lightest); }
+.md-typeset .howto p { margin: .2rem 0; font-size: .74rem; line-height: 1.6; }
+.md-typeset .howto strong { font-size: .8rem; color: var(--md-accent-fg-color); }
+.course { display: grid; gap: 1.4rem; margin: 1rem 0 2rem; }
+.part { border: 1px solid var(--md-default-fg-color--lightest); border-radius: .2rem; padding: 1rem 1.2rem 1.2rem; }
+.md-typeset .part h3 { margin: 0 0 .3rem; font-size: .95rem; }
+.md-typeset .part-desc { margin: 0 0 1rem; font-size: .74rem; color: var(--md-default-fg-color--light); }
+.chapters { display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 1rem 1.6rem; }
+.chapter { border-top: 1px solid var(--md-default-fg-color--lightest); padding-top: .6rem; }
+.md-typeset .chapter h4 { margin: 0 0 .2rem; font-size: .82rem; }
+.md-typeset .chapter h4 a { color: var(--md-default-fg-color); }
+.md-typeset .chapter h4 a:hover { color: var(--md-accent-fg-color); }
+.md-typeset .chapter-desc { margin: 0 0 .4rem; font-size: .7rem; color: var(--md-default-fg-color--light); }
+.md-typeset .chapter ul { list-style: none; margin: 0 0 .4rem; padding: 0; }
+.md-typeset .chapter li { margin: .15rem 0; font-size: .74rem; line-height: 1.5; }
+.md-typeset .chapter li strong, .md-typeset .lessons-no { font-variant-numeric: tabular-nums;
+  color: var(--md-default-fg-color--light); font-weight: 600; margin-right: .2rem; }
+.md-typeset .chapter-more { margin: 0; font-size: .7rem; }
+
 /* 首頁 */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .8rem; margin: 1rem 0 1.6rem; }
 .tile { border: 1px solid var(--md-default-fg-color--lighter); border-radius: .2rem; padding: .6rem .9rem; }

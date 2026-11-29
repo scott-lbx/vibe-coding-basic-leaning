@@ -1,0 +1,41 @@
+# 課程結構：分部 → 章（= docs/ 底下的一個區）→ 課（觀念卡，依學習順序）。
+# 狀況卡不用列，tools/gen.py 會依區自動放到各章的「遇到狀況」。
+# 首頁目錄、各章頁、zensical.toml 的 nav、本機預覽（tools/preview.py）都由這份產生。
+parts:
+  - title: 基本工具
+    desc: 打指令的終端機、寫東西的 VS Code、放檔案的專案資料夾，以及 Python 環境。之後每一章都會用到。
+    chapters:
+      - area: win
+        title: 終端機與 VS Code
+        desc: 認得三種終端機，把 VS Code 裝好、設好。
+        lessons: [win-terminal, vsc-extensions, vsc-settings]
+      - area: proj
+        title: 專案資料夾
+        desc: 一個專案一個資料夾：README 給人看，AGENTS.md 給 AI 看。
+        lessons: [proj-layout]
+      - area: py
+        title: Python 環境
+        desc: 分清楚電腦上的幾個 Python，用 uv 開新專案。
+        lessons: [py-three, py-uv, py-conda]
+  - title: 版本管理與發布
+    desc: 用 Git 存每一版、放上 GitHub 備份與分享，再用 GitHub Pages 變成網站。
+    chapters:
+      - area: git
+        title: Git 與 GitHub
+        desc: repo、commit、.gitignore、branch，以及和別人共用。
+        lessons: [git-what, git-setup, git-commit, git-ignore, git-branch, github-share]
+      - area: pages
+        title: 網站發布
+        desc: GitHub Pages 的網址、公開範圍與發布來源。
+        lessons: [pages-what]
+  - title: GH Script 與 AI 協作
+    desc: 在 Grasshopper 用 Script 元件、接上 VS Code，並讓 AI 安全地幫你改。
+    chapters:
+      - area: gh
+        title: GH Script 與 VS Code
+        desc: Rhino 8 與 9 的差別、Script 元件怎麼用、錯誤在哪看、怎麼接 VS Code。
+        lessons: [gh-runtime, gh-script, gh-script-errors, gh-link, gh-pep723, gh-rhinocode]
+      - area: ai
+        title: AI 工具
+        desc: 三種 AI 工具碰得到的範圍、權限模式，以及規則檔。
+        lessons: [ai-forms, ai-permissions, ai-rules]

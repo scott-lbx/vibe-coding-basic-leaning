@@ -30,6 +30,24 @@ title: 錯誤訊息總表
 | `UnicodeDecodeError: 'cp950' codec can't decode` | 未核對 | [中文變亂碼或檔案讀不了（cp950、UTF-16、Big5）](win/win-encoding.md) |
 | `which is not on PATH` | 未核對 | [打指令說找不到：git、python、pip、claude、uv](win/win-not-found.md) |
 
+## 專案資料夾
+
+| 錯誤原文 | 原文 | 卡片 |
+|---|---|---|
+| `bad object refs/desktop.ini` | 未核對 | [專案放雲端、中文或太深的路徑就出怪事](proj/proj-path.md) |
+| `Filename too long` | 未核對 | [專案放雲端、中文或太深的路徑就出怪事](proj/proj-path.md) |
+
+## Python 環境
+
+| 錯誤原文 | 原文 | 卡片 |
+|---|---|---|
+| `CondaToSNonInteractiveError: Terms of Service have not been accepted` | 未核對 | [conda 與 Miniforge：(base)、服務條款錯誤](py/py-conda.md) |
+| `error: Microsoft Visual C++ 14.0 or greater is required` | 未核對 | [Microsoft Visual C++ 14.0 or greater is required／Failed building wheel](py/py-build-failed.md) |
+| `Failed building wheel` | 未核對 | [Microsoft Visual C++ 14.0 or greater is required／Failed building wheel](py/py-build-failed.md) |
+| `Import "numpy" could not be resolved Pylance(reportMissingImports)` | 未核對 | [裝了套件還是黃線或 No module named](py/py-no-module.md) |
+| `ModuleNotFoundError: No module named 'numpy'` | 未核對 | [裝了套件還是黃線或 No module named](py/py-no-module.md) |
+| `Preparing metadata (pyproject.toml) did not run successfully.` | 未核對 | [Microsoft Visual C++ 14.0 or greater is required／Failed building wheel](py/py-build-failed.md) |
+
 ## Git 與 GitHub
 
 | 錯誤原文 | 原文 | 卡片 |
@@ -74,17 +92,6 @@ title: 錯誤訊息總表
 | `Get Pages site failed. Please verify that the repository has Pages enabled and configured to build using GitHub Actions` | 未核對 | [部署失敗：Get Pages site failed 等](pages/pages-actions-failed.md) |
 | `Resource not accessible by integration` | 未核對 | [部署失敗：Get Pages site failed 等](pages/pages-actions-failed.md) |
 
-## Python 環境
-
-| 錯誤原文 | 原文 | 卡片 |
-|---|---|---|
-| `CondaToSNonInteractiveError: Terms of Service have not been accepted` | 未核對 | [conda 與 Miniforge：(base)、服務條款錯誤](py/py-conda.md) |
-| `error: Microsoft Visual C++ 14.0 or greater is required` | 未核對 | [Microsoft Visual C++ 14.0 or greater is required／Failed building wheel](py/py-build-failed.md) |
-| `Failed building wheel` | 未核對 | [Microsoft Visual C++ 14.0 or greater is required／Failed building wheel](py/py-build-failed.md) |
-| `Import "numpy" could not be resolved Pylance(reportMissingImports)` | 未核對 | [裝了套件還是黃線或 No module named](py/py-no-module.md) |
-| `ModuleNotFoundError: No module named 'numpy'` | 未核對 | [裝了套件還是黃線或 No module named](py/py-no-module.md) |
-| `Preparing metadata (pyproject.toml) did not run successfully.` | 未核對 | [Microsoft Visual C++ 14.0 or greater is required／Failed building wheel](py/py-build-failed.md) |
-
 ## GH Script 與 VS Code
 
 | 錯誤原文 | 原文 | 卡片 |
@@ -100,10 +107,3 @@ title: 錯誤訊息總表
 | 錯誤原文 | 原文 | 卡片 |
 |---|---|---|
 | `The token '&&' is not a valid statement separator` | 未核對 | [AI 給 bash 指令，我的終端機是 PowerShell](ai/ai-shell.md) |
-
-## 專案結構
-
-| 錯誤原文 | 原文 | 卡片 |
-|---|---|---|
-| `bad object refs/desktop.ini` | 未核對 | [專案放雲端、中文或太深的路徑就出怪事](proj/proj-path.md) |
-| `Filename too long` | 未核對 | [專案放雲端、中文或太深的路徑就出怪事](proj/proj-path.md) |

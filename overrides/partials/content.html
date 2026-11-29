@@ -28,12 +28,17 @@
   {% if m.type %}{{ card_meta(m) }}{% endif %}
   {{ page.content }}
 {% endif %}
-{#- 狀況卡沒有「常見狀況」段：用 frontmatter 的 related 列出相關卡（標題與網址取自 nav） -#}
+{#- 狀況卡沒有「常見狀況」段：用 frontmatter 的 related 列出相關卡（標題與網址取自 nav）。
+    nav 是 分部 → 章 → 課｜遇到狀況 → 狀況卡，卡在第 3 或第 4 層（見 tools/gen.py write_nav） -#}
+{% macro related_li(x, related) %}{% for r in related %}
+  {% if x.url and ("/" ~ r ~ "/") in ("/" ~ x.url) %}<li><a href="{{ x.url | url }}">{{ x.title }}</a></li>{% endif %}
+{% endfor %}{% endmacro %}
 {% if m.type == "problem" and m.related and nav %}
 <h2 class="related-head">相關卡</h2>
 <ul class="related-list">
-  {% for sec in nav.items %}{% for it in (sec.children or []) %}{% for r in m.related %}
-    {% if it.url and ("/" ~ r ~ "/") in ("/" ~ it.url) %}<li><a href="{{ it.url | url }}">{{ it.title }}</a></li>{% endif %}
+  {% for part in nav.items %}{% for ch in (part.children or []) %}{% for it in (ch.children or []) %}
+    {{ related_li(it, m.related) }}
+    {% for x in (it.children or []) %}{{ related_li(x, m.related) }}{% endfor %}
   {% endfor %}{% endfor %}{% endfor %}
 </ul>
 {% endif %}

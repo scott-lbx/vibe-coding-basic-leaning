@@ -2,20 +2,22 @@
 title: GH Script 與 VS Code
 ---
 
-# GH Script 與 VS Code
+# 第 6 章　GH Script 與 VS Code
 
-## 觀念卡
+Rhino 8 與 9 的差別、Script 元件怎麼用、錯誤在哪看、怎麼接 VS Code。
 
-先懂這幾件事，後面的狀況比較好對照。
+## 課程
 
-- [VS Code 和 GH 怎麼接（總覽）](gh-link.md)
-- [Rhino 9 的 Script Package References（PEP 723）](gh-pep723.md)
-- [Rhino 8 與 9 的 Script 執行環境不一樣](gh-runtime.md)
-- [Script 元件：放上畫布、開編輯器、改輸入輸出](gh-script.md)
-- [元件變紅：錯誤在哪看、怎麼複製給 AI](gh-script-errors.md)
-- [rhinocode：從終端機叫 Rhino 跑腳本](gh-rhinocode.md)
+照順序讀；每一課是一張觀念卡。
 
-## 狀況卡
+- **6.1**　[Rhino 8 與 9 的 Script 執行環境不一樣](gh-runtime.md)
+- **6.2**　[Script 元件：放上畫布、開編輯器、改輸入輸出](gh-script.md)
+- **6.3**　[元件變紅：錯誤在哪看、怎麼複製給 AI](gh-script-errors.md)
+- **6.4**　[VS Code 和 GH 怎麼接（總覽）](gh-link.md)
+- **6.5**　[Rhino 9 的 Script Package References（PEP 723）](gh-pep723.md)
+- **6.6**　[rhinocode：從終端機叫 Rhino 跑腳本](gh-rhinocode.md)
+
+## 遇到狀況
 
 照你看到的畫面或錯誤找。
 

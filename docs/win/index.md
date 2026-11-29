@@ -2,17 +2,19 @@
 title: 終端機與 VS Code
 ---
 
-# 終端機與 VS Code
+# 第 1 章　終端機與 VS Code
 
-## 觀念卡
+認得三種終端機，把 VS Code 裝好、設好。
 
-先懂這幾件事，後面的狀況比較好對照。
+## 課程
 
-- [要裝的擴充套件：Python、C# Dev Kit](vsc-extensions.md)
-- [終端機有三種：PowerShell、cmd、Git Bash](win-terminal.md)
-- [使用者設定與工作區設定（.vscode/settings.json）](vsc-settings.md)
+照順序讀；每一課是一張觀念卡。
 
-## 狀況卡
+- **1.1**　[終端機有三種：PowerShell、cmd、Git Bash](win-terminal.md)
+- **1.2**　[要裝的擴充套件：Python、C# Dev Kit](vsc-extensions.md)
+- **1.3**　[使用者設定與工作區設定（.vscode/settings.json）](vsc-settings.md)
+
+## 遇到狀況
 
 照你看到的畫面或錯誤找。
 

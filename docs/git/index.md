@@ -2,20 +2,22 @@
 title: Git 與 GitHub
 ---
 
-# Git 與 GitHub
+# 第 4 章　Git 與 GitHub
 
-## 觀念卡
+repo、commit、.gitignore、branch，以及和別人共用。
 
-先懂這幾件事，後面的狀況比較好對照。
+## 課程
 
-- [commit 與歷史（Source Control Graph）](git-commit.md)
-- [.gitignore：什麼進 Git、什麼不進](git-ignore.md)
-- [裝好 Git 先設：版本、編輯器、身分（noreply）](git-setup.md)
-- [Git、GitHub、VS Code 差在哪（repo 與 .git）](git-what.md)
-- [branch：先在支線上試](git-branch.md)
-- [和別人共用 repo：協作者與 Pull Request](github-share.md)
+照順序讀；每一課是一張觀念卡。
 
-## 狀況卡
+- **4.1**　[Git、GitHub、VS Code 差在哪（repo 與 .git）](git-what.md)
+- **4.2**　[裝好 Git 先設：版本、編輯器、身分（noreply）](git-setup.md)
+- **4.3**　[commit 與歷史（Source Control Graph）](git-commit.md)
+- **4.4**　[.gitignore：什麼進 Git、什麼不進](git-ignore.md)
+- **4.5**　[branch：先在支線上試](git-branch.md)
+- **4.6**　[和別人共用 repo：協作者與 Pull Request](github-share.md)
+
+## 遇到狀況
 
 照你看到的畫面或錯誤找。
 

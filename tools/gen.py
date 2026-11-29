@@ -1,11 +1,14 @@
-"""產生錯誤訊息總表、各區索引頁與 zensical.toml 的 nav，並檢查卡片。
+r"""產生首頁課程目錄、各章頁、錯誤訊息總表與 zensical.toml 的 nav，並檢查卡片。
+
+課程結構（分部、章、課的順序）在 repo 根目錄的 curriculum.yml。
 
 用法（repo 根目錄）：
-    .venv\\Scripts\\python tools\\gen.py          # 產生並檢查
-    .venv\\Scripts\\python tools\\gen.py --check  # 只檢查，不寫檔
+    .venv\Scripts\python tools\gen.py          # 產生並檢查
+    .venv\Scripts\python tools\gen.py --check  # 只檢查，不寫檔
 
 檢查項目：frontmatter 必填欄、slug 與檔名一致、related 指到存在的卡、
-卡內相對連結指到存在的檔、說明段字數、簡體字、已移除主題的殘留詞。
+卡內相對連結指到存在的檔、說明段字數、簡體字、已移除主題的殘留詞、
+每張觀念卡都排進課程且只排一次。
 """
 
 import re
@@ -17,13 +20,27 @@ import yaml
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
 TOML = ROOT / "zensical.toml"
+CURRICULUM = ROOT / "curriculum.yml"
+PART_NO = "一二三四五六七八九"
 
-AREAS = [
-    ("win", "終端機與 VS Code"), ("git", "Git 與 GitHub"),
-    ("pages", "網站發布"), ("py", "Python 環境"),
-    ("gh", "GH Script 與 VS Code"), ("ai", "AI 工具"),
-    ("proj", "專案結構"),
-]
+
+def load_curriculum():
+    """讀 curriculum.yml，回傳 (分部清單, 章清單)。
+
+    每章加上 no（章號）與 part（分部序）。
+    """
+    data = yaml.safe_load(CURRICULUM.read_text(encoding="utf-8"))
+    parts, chapters = data["parts"], []
+    for i, part in enumerate(parts):
+        part["label"] = f"第{PART_NO[i]}部　{part['title']}"
+        for ch in part["chapters"]:
+            ch["no"], ch["part"] = len(chapters) + 1, i
+            chapters.append(ch)
+    return parts, chapters
+
+
+PARTS, CHAPTERS = load_curriculum()
+AREAS = [(ch["area"], ch["title"]) for ch in CHAPTERS]
 REQUIRED = [
     "slug", "type", "title", "area", "rhino",
     "errors", "verified", "sources", "priority", "related",
@@ -129,9 +146,11 @@ def main():
     cards, problems = load_cards()
     for meta, body, p in cards.values():
         problems += check_body(meta, body, p, cards)
-    if "--check" not in sys.argv:
+    problems += check_curriculum(cards)
+    if "--check" not in sys.argv and not problems:
         write_errors(cards)
         write_indexes(cards)
+        write_cover(cards)
         write_nav(cards)
     print(f"卡片 {len(cards)} 張；問題 {len(problems)} 個")
     for x in problems:
@@ -139,12 +158,43 @@ def main():
     return 1 if problems else 0
 
 
-def order(cards, area):
-    items = [(s, m) for s, (m, _, _) in cards.items() if m.get("area") == area]
-    return sorted(
-        items,
-        key=lambda x: (x[1]["type"] != "concept", x[1]["priority"], x[0]),
+def check_curriculum(cards):
+    """每張觀念卡都排進所屬章的 lessons，且只排一次；狀況卡不排。"""
+    out, seen = [], {}
+    for ch in CHAPTERS:
+        for s in ch["lessons"]:
+            m = cards.get(s, (None,))[0]
+            if m is None:
+                out.append(f"curriculum.yml: 找不到卡 {s}")
+            elif m["type"] != "concept" or m["area"] != ch["area"]:
+                out.append(f"curriculum.yml: {s} 不是 {ch['area']} 的觀念卡")
+            seen[s] = seen.get(s, 0) + 1
+    for s, (m, _, _) in cards.items():
+        if m["type"] == "concept" and seen.get(s) != 1:
+            out.append(f"curriculum.yml: 觀念卡 {s} 排了 {seen.get(s, 0)} 次")
+    if {a for a, _ in AREAS} != {m["area"] for m, _, _ in cards.values()}:
+        out.append("curriculum.yml: 章與 docs/ 的區不一致")
+    return out
+
+
+def chapter_cards(cards, ch):
+    """一章的 (課, 常見狀況, 次要狀況)，各是 [(slug, meta)]。"""
+    lessons = [(s, cards[s][0]) for s in ch["lessons"]]
+    probs = sorted(
+        (s, m)
+        for s, (m, _, _) in cards.items()
+        if m["area"] == ch["area"] and m["type"] == "problem"
     )
+    main = [(s, m) for s, m in probs if m["priority"] != "P2"]
+    minor = [(s, m) for s, m in probs if m["priority"] == "P2"]
+    return lessons, main, minor
+
+
+def order(cards, area):
+    """一區的卡依課程順序：課、常見狀況、次要狀況。"""
+    ch = next(c for c in CHAPTERS if c["area"] == area)
+    lessons, main, minor = chapter_cards(cards, ch)
+    return lessons + main + minor
 
 
 def write_errors(cards):
@@ -199,48 +249,130 @@ def error_line(e, verified, title, rel):
     return f"| `{cell}` | {state} | [{title}]({rel}) |"
 
 
+def chapter_label(ch):
+    """側欄與目錄用的章名，例如「1　終端機與 VS Code」。"""
+    return f"{ch['no']}　{ch['title']}"
+
+
+def lesson_lines(ch, lessons, prefix=""):
+    """課程清單：每課前面標「章.課」編號。"""
+    return [
+        f"- **{ch['no']}.{k}**　[{m['title']}]({prefix}{s}.md)"
+        for k, (s, m) in enumerate(lessons, 1)
+    ]
+
+
 def write_indexes(cards):
-    """各區索引：觀念卡、常見狀況；次要（P2）狀況收進可展開區塊。"""
-    for area, name in AREAS:
-        items = order(cards, area)
-        out = ["---", f"title: {name}", "---", "", f"# {name}", ""]
-        concept = [(s, m) for s, m in items if m["type"] == "concept"]
-        main = [
-            (s, m)
-            for s, m in items
-            if m["type"] == "problem" and m["priority"] != "P2"
+    """各章頁：本章介紹、課程（依序）、遇到狀況；次要狀況收進可展開區塊。"""
+    for ch in CHAPTERS:
+        lessons, main, minor = chapter_cards(cards, ch)
+        out = [
+            "---",
+            f"title: {ch['title']}",
+            "---",
+            "",
+            f"# 第 {ch['no']} 章　{ch['title']}",
+            "",
+            ch["desc"],
+            "",
+            "## 課程",
+            "",
+            "照順序讀；每一課是一張觀念卡。",
+            "",
         ]
-        minor = [
-            (s, m)
-            for s, m in items
-            if m["type"] == "problem" and m["priority"] == "P2"
-        ]
-        if concept:
-            out += [
-                "## 觀念卡", "",
-                "先懂這幾件事，後面的狀況比較好對照。", "",
-            ]
-            out += [f"- [{m['title']}]({s}.md)" for s, m in concept] + [""]
-        if main:
-            out += ["## 狀況卡", "", "照你看到的畫面或錯誤找。", ""]
+        out += lesson_lines(ch, lessons) + [""]
+        if main or minor:
+            out += ["## 遇到狀況", "", "照你看到的畫面或錯誤找。", ""]
             out += [f"- [{m['title']}]({s}.md)" for s, m in main] + [""]
         if minor:
             out += [f'??? note "較少碰到的狀況（{len(minor)} 張）"', ""]
             out += [f"    - [{m['title']}]({s}.md)" for s, m in minor] + [""]
-        (DOCS / area / "index.md").write_text("\n".join(out), encoding="utf-8")
+        path = DOCS / ch["area"] / "index.md"
+        path.write_text("\n".join(out), encoding="utf-8")
+
+
+def cover_toc(cards):
+    """首頁的課程目錄（Markdown），分部 → 章 → 課；狀況卡只列張數。"""
+    out = ['<div class="course" markdown>', ""]
+    for i, part in enumerate(PARTS, 1):
+        out += [
+            '<div class="part" markdown>',
+            "",
+            f"### {part['label']} {{#part-{i}}}",
+            "",
+            part["desc"],
+            "{: .part-desc }",
+            "",
+            '<div class="chapters" markdown>',
+            "",
+        ]
+        for ch in part["chapters"]:
+            lessons, main, minor = chapter_cards(cards, ch)
+            a = ch["area"]
+            out += [
+                '<div class="chapter" markdown>',
+                "",
+                f"#### [{chapter_label(ch)}]({a}/index.md)",
+                "",
+                ch["desc"],
+                "{: .chapter-desc }",
+                "",
+            ]
+            out += lesson_lines(ch, lessons, f"{a}/") + [""]
+            n = len(main) + len(minor)
+            if n:
+                out += [
+                    f"[遇到狀況 {n} 張]({a}/index.md#遇到狀況)",
+                    "{: .chapter-more }",
+                    "",
+                ]
+            out += ["</div>", ""]
+        out += ["</div>", "", "</div>", ""]
+    return out + ["</div>"]
+
+
+def write_cover(cards):
+    """把課程目錄寫進 docs/index.md 的標記之間。"""
+    path = DOCS / "index.md"
+    text = path.read_text(encoding="utf-8")
+    block = "\n".join(cover_toc(cards))
+    new = re.sub(
+        r"(<!-- >>> 課程目錄.*?-->\n).*?(<!-- <<< 課程目錄 -->)",
+        lambda m: m.group(1) + "\n" + block + "\n\n" + m.group(2),
+        text,
+        flags=re.S,
+    )
+    path.write_text(new, encoding="utf-8")
+
+
+def nav_entry(indent, s, m, area):
+    title = m["title"].replace('"', '\\"')
+    return f'{indent}{{ "{title}" = "{area}/{s}.md" }},'
 
 
 def write_nav(cards):
+    """zensical.toml 的 nav：分部 → 章（章頁、課、遇到狀況）。"""
     lines = [
         "nav = [", '  { "首頁" = "index.md" },',
         '  { "錯誤訊息總表" = "errors.md" },',
     ]
-    for area, name in AREAS:
-        lines.append(f'  {{ "{name}" = [')
-        lines.append(f'    "{area}/index.md",')
-        for s, m in order(cards, area):
-            title = m["title"].replace('"', '\\"')
-            lines.append(f'    {{ "{title}" = "{area}/{s}.md" }},')
+    for part in PARTS:
+        lines.append(f'  {{ "{part["label"]}" = [')
+        for ch in part["chapters"]:
+            a = ch["area"]
+            lessons, main, minor = chapter_cards(cards, ch)
+            lines += [
+                f'    {{ "{chapter_label(ch)}" = [',
+                f'      "{a}/index.md",',
+            ]
+            lines += [nav_entry("      ", s, m, a) for s, m in lessons]
+            if main or minor:
+                lines.append('      { "遇到狀況" = [')
+                lines += [
+                    nav_entry("        ", s, m, a) for s, m in main + minor
+                ]
+                lines.append("      ] },")
+            lines.append("    ] },")
         lines.append("  ] },")
     lines.append("]")
     text = TOML.read_text(encoding="utf-8")

@@ -2,17 +2,19 @@
 title: Python 環境
 ---
 
-# Python 環境
+# 第 3 章　Python 環境
 
-## 觀念卡
+分清楚電腦上的幾個 Python，用 uv 開新專案。
 
-先懂這幾件事，後面的狀況比較好對照。
+## 課程
 
-- [三個 Python，與 venv、uv、conda 怎麼選](py-three.md)
-- [用 uv 開新專案](py-uv.md)
-- [conda 與 Miniforge：(base)、服務條款錯誤](py-conda.md)
+照順序讀；每一課是一張觀念卡。
 
-## 狀況卡
+- **3.1**　[三個 Python，與 venv、uv、conda 怎麼選](py-three.md)
+- **3.2**　[用 uv 開新專案](py-uv.md)
+- **3.3**　[conda 與 Miniforge：(base)、服務條款錯誤](py-conda.md)
+
+## 遇到狀況
 
 照你看到的畫面或錯誤找。
 
