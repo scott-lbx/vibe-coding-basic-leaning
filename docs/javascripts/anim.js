@@ -21,6 +21,9 @@
  *   data-at="1:-200,0 2:-100,0"  第 1、2 步時位移多少；沒列到的步驟回到原位
  *   data-hl="2"      只在第 2 步加強調（範圍寫 "2-3"）
  * 圖示：<use xlink:href="#i-file" x="" y="" width="48" height="48"/>，清單見 overrides/partials/anim-sprite.html。
+ *
+ * 手機上圖框（.anim-scroll）可以左右捲動時，每換一步會把這一步的重點捲到圖框中間：
+ * 有 data-hl 強調中的元素就取它，沒有就取 data-s 從這一步開始出現的元素。
  */
 (function () {
   "use strict";
@@ -114,6 +117,51 @@
       counter.textContent = "第 " + cur + " / " + n + " 步";
       prev.disabled = cur <= 1;
       next.disabled = cur >= n;
+      follow();
+    }
+
+    /* 元素在這一步「結束後」的橫向範圍（viewBox 單位）；沒有形狀回傳 null。
+       data-at 的位移有過場，當下量畫面會量到移動前的位置，所以用 getBBox
+       加上自己與上層在這一步的 data-at 位移。 */
+    function spanX(el) {
+      var b = el.getBBox(), dx = 0;
+      if (!b.width && !b.height) return null;
+      for (var a = el; a && a !== svg; a = a.parentNode) {
+        if (!a.hasAttribute("data-at")) continue;
+        var m = a._at || (a._at = parseAt(a.getAttribute("data-at")));
+        dx += (m[cur] || [0, 0])[0];
+      }
+      return [b.x + dx, b.x + b.width + dx];
+    }
+
+    /* 圖框可以橫向捲動時（手機），把這一步的重點捲到圖框中間：先取強調中的元素（.a-hl），
+       沒有就取這一步剛出現的元素。只動圖框自己的捲動位置，不捲整頁；每一步都重新計算，
+       讀者手動捲過也照樣對位。圖框不能捲（桌面、視圖還沒顯示）時不做任何事。 */
+    function follow() {
+      var room = wrap.scrollWidth - wrap.clientWidth;
+      if (room < 1) return;
+      var targets = [];
+      hls.forEach(function (el) {
+        if (el.classList.contains("a-hl") && !el.closest(".a-off")) targets.push(el);
+      });
+      if (!targets.length) shows.forEach(function (el) {
+        if (parseRange(el.getAttribute("data-s"), n)[0] === cur && !el.closest(".a-off")) targets.push(el);
+      });
+      var lo = Infinity, hi = -Infinity, ctm;
+      try {
+        ctm = svg.getScreenCTM();
+        targets.forEach(function (el) {
+          var r = spanX(el);
+          if (r) { lo = Math.min(lo, r[0]); hi = Math.max(hi, r[1]); }
+        });
+      } catch (e) { return; }
+      if (!ctm || hi < lo) return;
+      // viewBox 座標 → 圖框內容的橫向位置（捲到一半時 ctm.e 與 scrollLeft 互相抵消）
+      var mid = ctm.a * (lo + hi) / 2 + ctm.e - wrap.getBoundingClientRect().left + wrap.scrollLeft;
+      var left = Math.max(0, Math.min(room, Math.round(mid - wrap.clientWidth / 2)));
+      var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      if (calm || !("scrollBehavior" in document.documentElement.style)) wrap.scrollLeft = left;
+      else wrap.scrollTo({ left: left, behavior: "smooth" });
     }
     function stop() {
       if (timer) { clearInterval(timer); timer = null; }

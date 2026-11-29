@@ -161,7 +161,7 @@ python -c "import sys; print(sys.flags.utf8_mode)"
 
 - 單一來源說 Python 3.15 起預設就用 UTF-8，3.14 以前才會這樣（未驗證）。
 - Rhino 內建的 Python 3.9 是否受影響（未驗證）。
-- Git 把中文檔名顯示成 `\345\261` 這類數字，是另一件事，見 [裝好 Git 先設](../git/git-setup.md)。
+- Git 把中文檔名顯示成 `\345\261` 這類數字，是另一件事，見 [Git 安裝與初次設定](../git/git-setup.md)。
 
 ## 預防
 

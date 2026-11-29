@@ -163,7 +163,7 @@ _SystemInfo
 
 ## 預防
 
-Windows 帳號用英文名稱、使用者資料夾不要被 OneDrive 重新導向（見 [使用者名稱是中文](../win/win-zh-username.md)、[專案路徑](../proj/proj-path.md)）。
+Windows 帳號用英文名稱、使用者資料夾不要被 OneDrive 重新導向（見 [中文使用者名稱的問題](../win/win-zh-username.md)、[專案路徑的問題](../proj/proj-path.md)）。
 
 ## 來源
 

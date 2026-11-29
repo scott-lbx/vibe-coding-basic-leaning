@@ -8,7 +8,7 @@ errors:
   - "LF will be replaced by CRLF the next time Git touches it"
   - '"\345\261\213\351\240\202_final.gh"'
 verified: tested
-verified_env: "Git for Windows 2.46.2（Git Bash，本機拋棄式 repo）"
+verified_env: "Git for Windows 2.46.2（Git Bash）"
 verified_date: 2026-11-28
 sources: [L1]
 priority: P2
@@ -68,8 +68,9 @@ related: [git-setup, git-conflict, win-encoding]
 <svg class="vsc" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 420" role="img" aria-label="終端機：git add 出現 CRLF 警告；git status 的中文檔名變數字，設 core.quotepath 後正常；pull 後進入 Vim，打 :wq 離開">
 <rect class="v-frame" x="0.5" y="0.5" width="719" height="419" rx="6"/>
 <rect class="v-bar" x="0.5" y="0.5" width="719" height="30"/>
-<use class="v-icon" xlink:href="#i-terminal" x="12" y="6" width="18" height="18"/>
-<rect class="v-code" x="36" y="11" width="110" height="9" rx="2"/>
+<rect x="8" y="4" width="150" height="26" rx="4" style="fill:#ffffff"/>
+<use class="v-icon" xlink:href="#i-terminal" x="16" y="9" width="16" height="16"/>
+<text x="38" y="22">PowerShell</text>
 <text class="v-dim" x="640" y="20">—</text><text class="v-dim" x="666" y="20">☐</text><text class="v-dim" x="692" y="20">✕</text>
 <rect class="t-bg" x="1" y="31" width="718" height="388"/>
 <text class="t-prompt" x="20" y="70">PS&gt;</text><text class="t" x="48" y="70">git add a.txt</text>
@@ -161,7 +162,7 @@ git config --global core.editor "code --wait"
 
 ## 預防
 
-裝 Git 時把編輯器選成 VS Code，並先設 `core.quotepath false`，見 [裝好 Git 先設](git-setup.md)。
+裝 Git 時把編輯器選成 VS Code，並先設 `core.quotepath false`，見 [Git 安裝與初次設定](git-setup.md)。
 
 ## 來源
 

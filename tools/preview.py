@@ -185,7 +185,7 @@ def chips(m):
         out.append('<span class="chip chip-doc">依官方文件，未實測</span>')
     else:
         out.append('<span class="chip chip-untested">未實測</span>')
-    if m["priority"] == "P2":
+    if m["type"] == "problem" and m["priority"] == "P2":
         out.append('<span class="chip chip-p2">次要</span>')
     return '<div class="card-meta">' + "".join(out) + "</div>"
 
@@ -200,6 +200,7 @@ def sidebar(cards, cur, up):
     out = [
         link("index.html", "首頁（課程目錄）", "index"),
         link("errors.html", "錯誤訊息總表", "errors"),
+        link("git-commands.html", "Git 指令總表", "git-commands"),
     ]
     for part in gen.PARTS:
         out.append(f'<div class="side-part">{part["label"]}</div>')
@@ -358,6 +359,15 @@ def main():
         "錯誤訊息總表",
         "errors",
         md_to_html((DOCS / "errors.md").read_text(encoding="utf-8"), ""),
+        cards,
+        sprite,
+        seq,
+    )
+    write(
+        "git-commands.html",
+        "Git 指令總表",
+        "git-commands",
+        md_to_html((DOCS / "git-commands.md").read_text(encoding="utf-8"), ""),
         cards,
         sprite,
         seq,

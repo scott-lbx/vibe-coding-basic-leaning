@@ -1,0 +1,138 @@
+### git version
+git version 2.46.2.windows.1
+
+### 1 兩邊改不同檔：自動合併
+$ git merge b1 -m "合併 b1"
+Merge made by the 'ort' strategy.
+ notes.txt | 1 +
+ 1 file changed, 1 insertion(+)
+
+### 2 同一個檔、不同段落：自動合併
+$ git merge b1 -m "合併 b1"
+Auto-merging README.md
+Merge made by the 'ort' strategy.
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+--- README.md 內容（第 2 行來自 main、第 6 行來自 b1）：
+# 專案名稱
+樓層數：8
+
+結構：RC
+
+外牆：玻璃帷幕
+
+### 3 同一個檔、同一段：merge 衝突
+* 051c394 b1 改樓層數為 4
+| * 6540174 main 改樓層數為 8
+|/  
+* 03d071e 初始版本
+$ git merge b1
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+--- exit code: 1
+$ git status
+On branch main
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+--- README.md 內容：
+# 專案名稱
+<<<<<<< HEAD
+樓層數：8
+=======
+樓層數：4
+>>>>>>> b1
+
+結構：RC
+
+外牆：清水模
+
+### 4 放棄合併：git merge --abort
+$ git merge --abort
+$ git status
+On branch main
+nothing to commit, working tree clean
+--- README.md 內容：
+# 專案名稱
+樓層數：8
+
+結構：RC
+
+外牆：清水模
+$ git log --oneline
+6540174 main 改樓層數為 8
+03d071e 初始版本
+
+### 5 處理衝突：改好檔案 → git add → git commit
+$ git add README.md
+$ git status
+On branch main
+All conflicts fixed but you are still merging.
+  (use "git commit" to conclude merge)
+
+$ git commit -m "merge: 合併 b1，樓層數採 8"
+[main be1b701] merge: 合併 b1，樓層數採 8
+$ git log --oneline --graph
+*   be1b701 merge: 合併 b1，樓層數採 8
+|\  
+| * 051c394 b1 改樓層數為 4
+* | 6540174 main 改樓層數為 8
+|/  
+* 03d071e 初始版本
+
+### 6 pull 衝突：遠端和本機改了同一段
+$ git pull
+From <tmp>/gitlab-p8/remote
+   be1b701..22a6b4d  main       -> origin/main
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+--- exit code: 1
+$ git status
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+You have unmerged paths.
+  (fix conflicts and run "git commit")
+  (use "git merge --abort" to abort the merge)
+
+Unmerged paths:
+  (use "git add <file>..." to mark resolution)
+	both modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+--- README.md 內容：
+# 專案名稱
+樓層數：8
+
+<<<<<<< HEAD
+結構：SRC
+=======
+結構：鋼構
+>>>>>>> 22a6b4d10f4fcbca9b2ae10a8d9f94313cc5939d
+
+外牆：清水模
+$ git merge --abort
+$ git status
+On branch main
+Your branch and 'origin/main' have diverged,
+and have 1 and 1 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+nothing to commit, working tree clean
+
+### 7 二進位檔（假的 .gh）：兩邊都改就衝突
+$ git merge b2
+warning: Cannot merge binary files: site.gh (HEAD vs. b2)
+Auto-merging site.gh
+CONFLICT (content): Merge conflict in site.gh
+Automatic merge failed; fix conflicts and then commit the result.

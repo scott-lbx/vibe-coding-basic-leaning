@@ -22,6 +22,8 @@ DOCS = ROOT / "docs"
 TOML = ROOT / "zensical.toml"
 CURRICULUM = ROOT / "curriculum.yml"
 PART_NO = "一二三四五六七八九"
+# 章頁要連到 Git 指令總表的區
+GIT_AREAS = ("git", "github", "branch", "conflict")
 
 
 def load_curriculum():
@@ -207,7 +209,9 @@ def write_errors(cards):
         "# 錯誤訊息總表",
         "",
         "錯誤原文的一段字，對應右欄的卡。"
-        "電腦按 ++ctrl+f++；手機用瀏覽器選單的「在網頁中尋找」。",
+        "電腦按 ++ctrl+f++；手機用瀏覽器選單的「在網頁中尋找」。"
+        "先搜最特別的兩三個字（例如 `fetch first`）；"
+        "從終端機整行複製時，連續的空格要改成一個。",
         "",
         "「原文」欄：**已實測**＝本手冊環境實際出現過的字樣；**未核對**＝"
         "依來源或推論寫成，字樣可能略有不同，找不到時改搜關鍵字。",
@@ -229,24 +233,33 @@ def write_errors(cards):
 def error_rows(cards, area):
     """某一區所有卡的 errors 欄，依原文排序。
 
-    回傳 (原文, verified, 標題, 路徑) 的清單。
+    回傳 (原文, verified, 標題, 路徑, errors_when) 的清單；
+    沒有 errors_when 的卡，最後一項是空字串。
     """
     rows = []
     for meta, _, p in cards.values():
         if meta.get("area") != area:
             continue
         rel = p.relative_to(DOCS).as_posix()
+        when = str(meta.get("errors_when") or "").strip()
         for e in meta.get("errors") or []:
-            rows.append((e, meta["verified"], meta["title"], rel))
+            rows.append((e, meta["verified"], meta["title"], rel, when))
     return sorted(rows, key=lambda r: r[0].lower().lstrip("!* "))
 
 
-def error_line(e, verified, title, rel):
-    """一列表格：（未驗證）字尾或卡片未實測，標「未核對」。"""
+def error_line(e, verified, title, rel, when=""):
+    """一列表格：（未驗證）字尾或卡片未實測，標「未核對」。
+
+    when 是卡片的 errors_when（什麼情況下出現），有值就寫在卡片名稱前面，
+    用來區分同一句原文對到兩張卡的情況。
+    """
     unverified = e.endswith("（未驗證）")
     cell = e.removesuffix("（未驗證）").rstrip().replace("|", "\\|")
     state = "已實測" if verified == "tested" and not unverified else "未核對"
-    return f"| `{cell}` | {state} | [{title}]({rel}) |"
+    card = f"[{title}]({rel})"
+    if when:
+        card = when.replace("|", "\\|") + "：" + card
+    return f"| `{cell}` | {state} | {card} |"
 
 
 def chapter_label(ch):
@@ -281,8 +294,16 @@ def write_indexes(cards):
             "",
         ]
         out += lesson_lines(ch, lessons) + [""]
+        if ch["area"] in GIT_AREAS:
+            out += ["指令速查見 [Git 指令總表](../git-commands.md)。", ""]
         if main or minor:
-            out += ["## 常見狀況", "", "依畫面或錯誤訊息查找。", ""]
+            out += [
+                "## 常見狀況",
+                "",
+                "依畫面或錯誤訊息查找；"
+                "錯誤原文可以到[錯誤訊息總表](../errors.md)搜尋。",
+                "",
+            ]
             out += [f"- [{m['title']}]({s}.md)" for s, m in main] + [""]
         if minor:
             out += [f'??? note "次要狀況（{len(minor)} 張）"', ""]
@@ -355,6 +376,7 @@ def write_nav(cards):
     lines = [
         "nav = [", '  { "首頁" = "index.md" },',
         '  { "錯誤訊息總表" = "errors.md" },',
+        '  { "Git 指令總表" = "git-commands.md" },',
     ]
     for part in PARTS:
         lines.append(f'  {{ "{part["label"]}" = [')

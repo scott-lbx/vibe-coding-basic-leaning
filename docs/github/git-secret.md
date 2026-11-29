@@ -2,7 +2,7 @@
 slug: git-secret
 type: problem
 title: "commit 裡的密鑰（GH013）"
-area: git
+area: github
 rhino: []
 errors:
   - "GH013（未驗證）"
@@ -164,7 +164,7 @@ GitHub 的 push protection（推送前自動掃密鑰）在你的 commit 裡找�
 ## 解法
 
 1. 不要點訊息裡的放行網址：那是「我確定要推上去」的按鈕，點了選理由，密鑰就能照樣推上 GitHub [G14]。
-2. 把 key 從檔案裡刪掉，改放 `.env`，並把 `.env` 寫進 [.gitignore](git-ignore.md)。
+2. 把 key 從檔案裡刪掉，改放 `.env`，並把 `.env` 寫進 [.gitignore](../git/git-ignore.md)。
 3. 訊息只列一個 commit，而且是最新的那個：照下面的指令重做它再 push（key 本來就放在 `.env` 裡才需要第一行）[G14][L1]。
 4. 列了好幾個 commit：不要自己改歷史，找人或請 AI 照 [G14] 的步驟協助；key 若已外洩，先到該服務作廢、重發一把。
 

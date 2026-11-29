@@ -126,7 +126,7 @@ Filename too long
 
 1. 在 C 槽建一個 `C:\gh-projects\` 資料夾，專案用英文名稱放在底下，例如 `C:\gh-projects\my-project\`。
 2. 還沒出錯：把整個專案資料夾搬到這裡 [L3]；已經出現 `desktop.ini` 錯誤：從 GitHub 重新 clone（把 repo 整個抓到本機）到這裡，再把還沒 push 的檔手動複製過來 [G24]。
-3. 使用者資料夾被 OneDrive 重新導向時，Rhino Python 也可能起不來，照 [Python 3 failed initialization](../gh/gh-init-failed.md) 處理（未驗證）[RH14]。
+3. 使用者資料夾被 OneDrive 重新導向時，Rhino Python 也可能起不來，照 [Python 3 初始化失敗](../gh/gh-init-failed.md) 處理（未驗證）[RH14]。
 4. 出現 `Filename too long`：在專案資料夾的終端機打下面這行，讓 Git 接受長路徑（未驗證）。
 
 ```powershell

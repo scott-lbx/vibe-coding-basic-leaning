@@ -40,19 +40,19 @@ related: [pages-what, pages-actions-failed, pages-stale]
 <rect class="zone" x="526" y="50" width="178" height="190" rx="6" data-hl="3"/>
 <text x="615" y="40" text-anchor="middle">Settings &gt; Pages</text>
 <use class="remote" xlink:href="#i-gear" x="591" y="70" width="48" height="48"/>
-<text class="sub" x="615" y="150" text-anchor="middle">分支要選對</text>
+<text class="sub" x="615" y="150" text-anchor="middle">branch 要選對</text>
 <text class="sub" x="615" y="174" text-anchor="middle">資料夾：/ 或 /docs</text>
 <text class="sub ok" x="615" y="210" text-anchor="middle" data-s="3">指到放網站的那個</text>
 </svg>
 <ol class="anim-steps">
 <li>打開網站網址，GitHub 去發布來源的最上層找入口檔。</li>
 <li>只有 <code>Index.html</code>（大小寫不同）或放錯位置：找不到，顯示 404。</li>
-<li>到 <b>Settings</b> &gt; <b>Pages</b>，確認分支和資料夾指到放網站的那個。</li>
+<li>到 <b>Settings</b> &gt; <b>Pages</b>，確認 branch（分支）和資料夾指到放網站的那個。</li>
 <li>最上層放小寫 <code>index.html</code>，push、等部署跑完：網站出現。</li>
 </ol>
 </div>
 <div class="anim-view" data-label="實際操作（GitHub 網頁）">
-<svg class="vsc" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 420" role="img" aria-label="GitHub 網頁操作：看到 404，檢查發布資料夾裡的入口檔與 Pages 的分支、資料夾，改成 index.html 後重新整理">
+<svg class="vsc" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 420" role="img" aria-label="GitHub 網頁操作：看到 404，檢查發布資料夾裡的入口檔與 Pages 的 branch、資料夾，改成 index.html 後重新整理">
 <rect class="v-frame" x="0.5" y="0.5" width="719" height="419" rx="6"/>
 <rect class="v-bar" x="0.5" y="0.5" width="719" height="34"/>
 <text class="v-dim" x="14" y="22">←</text><text class="v-dim" x="34" y="22">→</text>
@@ -157,11 +157,11 @@ related: [pages-what, pages-actions-failed, pages-stale]
 
 ## 原因
 
-GitHub 在發布來源的最上層找不到入口檔（網站首頁的那個檔）。常見是檔名或位置不對，或 **Settings** > **Pages** 選的分支、資料夾不是放網站的那個。
+GitHub 在發布來源的最上層找不到入口檔（網站首頁的那個檔）。常見是檔名或位置不對，或 **Settings** > **Pages** 選的 branch、資料夾不是放網站的那個。
 
 ## 解法
 
-1. 到 repo 的 **Settings** > **Pages**，看 **Source** 選的是哪一種（見 [GitHub Pages 是什麼](pages-what.md)）。
+1. 到 repo 的 **Settings** > **Pages**，看 **Source** 選的是哪一種（見 [GitHub Pages 基本設定](pages-what.md)）。
 2. 選 **Deploy from a branch**：確認 branch 與資料夾（`/` 或 `/docs`）選對，而且那個資料夾最上層有 `index.html`、`index.md` 或 `README.md` [G17]。
 3. 選 **GitHub Actions**：workflow 上傳的成品最上層要有 `index.html`；到 **Actions** 分頁看最近一次部署有沒有成功，紅叉就看 [部署失敗](pages-actions-failed.md) [G18]。
 4. 檔名大小寫要完全一樣，`Index.html` 不行 [G18]；改好 push 後，等部署跑完再重新整理（見 [網站沒更新](pages-stale.md)）。

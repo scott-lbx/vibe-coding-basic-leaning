@@ -1,20 +1,19 @@
 ---
 slug: git-commit
 type: concept
-title: "commit 與歷史（Source Control Graph）"
+title: "存成一版（add、commit）"
 area: git
 rhino: []
 errors: []
 verified: tested
-verified_env: "Git for Windows 2.46.2（Git Bash，本機拋棄式 repo）"
+verified_env: "Git for Windows 2.46.2（Git Bash）"
 verified_date: 2026-11-28
 sources: [L1, V2]
 priority: P1
 related: [git-what, git-publish, git-undo, git-who]
 ---
 
-# commit 與歷史（Source Control Graph）
-
+# 存成一版（add、commit）
 **commit 是整個專案的一張快照，附一句說明、作者與時間；歷史就是一串 commit。**
 
 <figure class="anim">
@@ -38,7 +37,7 @@ related: [git-what, git-publish, git-undo, git-who]
 <text class="sub" x="328" y="152" text-anchor="middle">site.gh</text>
 </g>
 <text class="sub" x="121" y="200" text-anchor="middle" data-s="=1">兩個檔都改過</text>
-<text class="sub ok" x="345" y="200" text-anchor="middle" data-s="=2">按 + 挑進來</text>
+<text class="sub ok" x="345" y="200" text-anchor="middle" data-s="=2">add：按 + 挑進來</text>
 <g data-s="=3">
 <path class="arrow ok flow" d="M380 110 C 430 110, 440 150, 600 160" marker-end="url(#a-arrow-ok)"/>
 <use class="ok" xlink:href="#i-camera" x="410" y="58" width="44" height="44"/>
@@ -54,8 +53,8 @@ related: [git-what, git-publish, git-undo, git-who]
 <text class="sub" x="640" y="140" text-anchor="middle" data-s="4">新</text>
 </svg>
 <ol class="anim-steps">
-<li>你改了兩個檔，它們出現在 <b>Changes</b> 清單。</li>
-<li>按檔名旁的 <code>+</code>，把這次要存的檔放進準備區（<b>Staged Changes</b>）。</li>
+<li>你在工作資料夾改了兩個檔，它們出現在 <b>Changes</b> 清單。</li>
+<li>按檔名旁的 <code>+</code>（就是 add），把這次要存的檔放進準備區（<b>Staged Changes</b>）。</li>
 <li>寫一句說明、按 <b>Commit</b>：Git 替準備區拍一張快照，得到代號 <code>ce641ab</code>。</li>
 <li>每次 commit 都接在最後面，連成歷史；沒放進準備區的檔留在原地，下次再存。</li>
 </ol>
@@ -75,15 +74,15 @@ related: [git-what, git-publish, git-undo, git-who]
 <circle cx="17" cy="148" r="3"/><circle cx="17" cy="166" r="3"/><circle cx="30" cy="152" r="3"/>
 <path d="M17 151v12M30 155c0 6-13 4-13 8"/>
 </g>
-<circle class="v-badge" cx="34" cy="168" r="7"/>
-<text class="v-badge-t" x="34" y="171" text-anchor="middle" data-s="1-4">2</text>
-<text class="v-badge-t" x="34" y="171" text-anchor="middle" data-s="5">1</text>
+<circle class="v-badge" cx="34" cy="168" r="7.5"/>
+<text class="v-badge-t" x="34" y="172" text-anchor="middle" style="font-size:11px" data-s="1-4">2</text>
+<text class="v-badge-t" x="34" y="172" text-anchor="middle" style="font-size:11px" data-s="5">1</text>
 <use class="v-icon" xlink:href="#i-box" x="11" y="196" width="24" height="24"/>
 <rect class="v-side" x="46.5" y="30" width="253" height="366"/>
 <text class="v-head" x="60" y="50">SOURCE CONTROL</text>
 <rect class="v-input" x="58" y="62" width="230" height="30" rx="2" data-hl="4"/>
-<text class="v-dim" x="66" y="81" style="font-size:9.5px" data-s="1-3">Message (Ctrl+Enter to commit on "main")</text>
-<text class="v-dim" x="66" y="81" style="font-size:9.5px" data-s="5">Message (Ctrl+Enter to commit on "main")</text>
+<text class="v-dim" x="66" y="81" style="font-size:11px" data-s="1-3">Message (Ctrl+Enter to commit on…</text>
+<text class="v-dim" x="66" y="81" style="font-size:11px" data-s="5">Message (Ctrl+Enter to commit on…</text>
 <text x="66" y="82" style="fill:#1f1f1f" data-s="=4">更新專案說明</text>
 <line class="v-caret" x1="141" y1="70" x2="141" y2="86" data-s="=4"/>
 <rect class="v-btn" x="58" y="100" width="230" height="28" rx="2" data-hl="5"/>
@@ -143,7 +142,7 @@ related: [git-what, git-publish, git-undo, git-who]
 </svg>
 <ol class="anim-steps">
 <li>點左邊的 <b>Source Control</b> 圖示；藍色數字 2 表示有兩個檔改過。</li>
-<li>滑鼠移到 <b>Changes</b> 裡的 site.gh，按右邊出現的 <code>+</code>。</li>
+<li>滑鼠移到 <b>Changes</b> 裡的 site.gh，按右邊出現的 <code>+</code>（等於 <code>git add site.gh</code>）。</li>
 <li>site.gh 移到 <b>Staged Changes</b>：這次要存的檔。</li>
 <li>在上方訊息框打一句說明，例如「更新專案說明」。</li>
 <li>按藍色的 <b>Commit</b>：Staged 清空、訊息框清空，<b>Graph</b> 最上面多一筆 commit。</li>
@@ -153,33 +152,39 @@ related: [git-what, git-publish, git-undo, git-who]
 
 ## 說明
 
+存一版分兩步：先 add（把這次要存的檔挑進準備區），再 commit（替準備區拍一張快照），接到歷史。
+
+| 區 | 裡面是什麼 | 在 VS Code 叫 |
+|---|---|---|
+| 工作資料夾 | 你正在改的檔案；改過還沒存的檔列在這一區 | **Changes** |
+| 準備區 | 這次 commit 要存的檔；add 就是把檔案放進這裡，沒放進來的下次再存 | **Staged Changes** |
+| 歷史 | 存好的一串 commit，新的接在最後面 | **Graph** |
+
 | 步驟 | 在 VS Code 點哪裡 | 終端機 |
 |---|---|---|
-| 1 挑要存的檔 | Source Control 的 **Changes** 清單，檔名旁按 `+`，檔案移到 **Staged Changes** | `git add 檔名` |
-| 2 寫說明 | 清單上方的訊息框打一句話 | — |
-| 3 存成一版 | 按 **Commit** | `git commit -m "說明"` |
+| 1 挑要存的檔（add） | Source Control 的 **Changes** 清單，檔名旁按 `+`，檔案移到 **Staged Changes** | `git add 檔名` |
+| 2 寫說明 | 清單上方的訊息框打一句話，寫「做了什麼」，例如 `更新專案說明`，不要寫 `update` | — |
+| 3 存成一版（commit） | 按 **Commit** | `git commit -m "說明"` |
 | 4 看歷史 | Source Control 面板的 **Graph** 區，點一個 commit 展開看改了哪些檔 | `git log --oneline` |
 
 ```text
-$ git commit -m "feat: 更新專案說明"
-[main (root-commit) ce641ab] feat: 更新專案說明
+$ git commit -m "更新專案說明"
+[main (root-commit) ce641ab] 更新專案說明
  2 files changed, 3 insertions(+)
 
 $ git log --oneline
-ce641ab feat: 更新專案說明
+ce641ab 更新專案說明
 ```
 
-（範例訊息在實測後改寫過，輸出格式相同。）
-
-`ce641ab` 是這個 commit 的短代號，之後退回或比較都用它。訊息寫「做了什麼」，例如 `更新專案說明`，不要寫 `update`。commit 只存在你的電腦，push 之後 GitHub 才看得到。
+`ce641ab` 是這個 commit 的短代號，之後退回或比較都用它。commit 只存在你的電腦，push（送上 GitHub）之後 GitHub 才看得到。
 
 ## 常見狀況
 
-- [Please tell me who you are／push 會公開 email](git-who.md)
-- [commit 了 GitHub 看不到：Publish 與 Sync Changes](git-publish.md)
-- [改壞了想回到之前（自己改的、AI 改的）](git-undo.md)
+- [Git 身分未設定（Please tell me who you are）](git-who.md)
+- [GitHub 上看不到 commit（Publish、Sync Changes）](../github/git-publish.md)
+- [回到之前的版本](git-undo.md)
 
 ## 來源
 
-- [L1] Git 章草稿實測紀錄（Git 2.46.2，Git Bash）— 本機草稿
+- [L1] Git 章草稿實測紀錄（Git 2.46.2，Git Bash）— 本機草稿（範例訊息在實測後改寫過，輸出格式相同）
 - [V2] VS Code：Source Control History — <https://code.visualstudio.com/docs/sourcecontrol/history>（官方）

@@ -2,20 +2,20 @@
 slug: github-share
 type: concept
 title: "repo 共用與 Pull Request"
-area: git
+area: branch
 rhino: []
 errors: []
 verified: official-doc
 verified_env: ""
 verified_date: ""
-sources: [G12, L1]
+sources: [G12, V1, G60, G62, L1]
 priority: P2
-related: [git-branch, git-rejected, git-conflict, git-repo-not-found]
+related: [git-branch, git-merge, git-commit, github-pull, github-push, git-rejected, git-conflict, git-repo-not-found]
 ---
 
 # repo 共用與 Pull Request
 
-**協作者能直接 push；Pull Request 讓改動先被看過再合進 main。**
+**協作者能直接 push；Pull Request（請對方合併的申請）讓改動先被看過再合進 main。**
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -163,22 +163,34 @@ related: [git-branch, git-rejected, git-conflict, git-repo-not-found]
 
 ## 說明
 
-協作者（能直接改 repo 的人）在 repo 的 **Settings** > **Collaborators** 加，對方接受邀請才生效。個人帳號的 private repo，協作者一律可寫入、沒有唯讀 [G12]。PR（請對方合併支線的申請）照下表三步。
+協作者（能直接改 repo 的人）在 repo 的 **Settings** > **Collaborators** 加，對方接受邀請才生效。個人帳號的 private repo，協作者一律可寫入、沒有唯讀 [G12]。
 
-| 步驟 | 在哪裡按 | 會看到 |
+| 每天怎麼做 | 在 VS Code 按哪裡 | 終端機 |
+|---|---|---|
+| ① 開工先 pull，拿到對方的新 commit | **Sync Changes** 或狀態列的同步圖示，也可以 **More Actions**（**...**）→ **Pull** [V1]；見[下載更新](../github/github-pull.md) | `git pull` [G62] |
+| ② 改 | 照平常改檔、存檔 | — |
+| ③ commit | **Changes** 清單的檔名旁按 `+`，訊息框寫一句說明，按 **Commit**；見[存成一版](../git/git-commit.md) | `git add 檔名`，再 `git commit -m "說明"` |
+| ④ push，讓對方拿得到 | **Sync Changes**（先 pull 再 push）[V1]；見[上傳 commit](../github/github-push.md) | `git push` [G60] |
+
+Pull Request 簡稱 PR，照第二張表三步。
+
+| PR 的步驟 | 在哪裡按 | 會看到 |
 |---|---|---|
 | ① 開 PR | 把 [branch](git-branch.md) push 上去後，repo 頁面上方黃色橫條的 **Compare & pull request**；寫好標題與說明送出 | 一個新的 PR 頁 |
 | ② 看改動 | PR 頁的 **Files changed** 分頁 | 一行一行的差異，可以在行旁留言 |
-| ③ 合併 | 沒問題就按 **Merge pull request** | 改動進到 main；大家回本機按 **Sync Changes**（或 `git pull`） |
+| ③ 合併（觀念見[合併分支](git-merge.md)） | 沒問題就按 **Merge pull request** | 改動進到 main；大家回本機按 **Sync Changes**（或 `git pull`） |
 
 ## 常見狀況
 
-- [push 被拒：rejected（fetch first）](git-rejected.md)
-- [檔案裡出現 `<<<<<<<` 和 `=======`](git-conflict.md)
-- [remote: Repository not found（網址或帳號不對）](git-repo-not-found.md)
-- [commit 了 GitHub 看不到：Publish 與 Sync Changes](git-publish.md)
+- [push 被拒（rejected、fetch first）](../github/git-rejected.md)
+- [文字檔衝突（<<<<<<< 與 =======）](../conflict/git-conflict.md)
+- [找不到遠端 repo（Repository not found）](../github/git-repo-not-found.md)
+- [GitHub 上看不到 commit（Publish、Sync Changes）](../github/git-publish.md)
 
 ## 來源
 
 - [G12] GitHub Docs：Permission levels for a personal account repository — <https://docs.github.com/en/account-and-profile/reference/permission-levels-for-a-personal-account-repository>（官方）
+- [V1] VS Code：Working with repositories and remotes — <https://code.visualstudio.com/docs/sourcecontrol/repos-remotes>（官方）
+- [G60] git-push — <https://git-scm.com/docs/git-push>（官方）
+- [G62] git-pull — <https://git-scm.com/docs/git-pull>（官方）
 - [L1] Git 章草稿（Pull Request 網頁步驟，依官方文件整理，未實測）— 本機草稿

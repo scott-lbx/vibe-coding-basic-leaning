@@ -200,9 +200,9 @@ related: [ai-permissions, vsc-open-folder, ai-shell]
 
 ## 常見狀況
 
-- [權限模式與 Plan 模式（Shift+Tab）](ai-permissions.md)
-- [開錯資料夾：not a git repository、AI 找不到檔](../win/vsc-open-folder.md)
-- [AI 給 bash 指令，我的終端機是 PowerShell](ai-shell.md)
+- [AI 權限模式與 Plan 模式](ai-permissions.md)
+- [開錯資料夾（not a git repository）](../win/vsc-open-folder.md)
+- [bash 指令與 PowerShell](ai-shell.md)
 
 ## 來源
 

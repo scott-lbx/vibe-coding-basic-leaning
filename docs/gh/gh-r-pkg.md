@@ -6,6 +6,7 @@ area: gh
 rhino: [8]
 errors:
   - "ModuleNotFoundError: No module named 'numpy'"
+errors_when: "GH 的 Script 元件"
 verified: official-doc
 verified_env: ""
 verified_date: ""
@@ -138,14 +139,14 @@ ModuleNotFoundError: No module named 'numpy'
 
 ## 原因
 
-Rhino 用的是自己內建的 Python，你在系統 Python 或 VS Code 的 `.venv`（專案專用的 Python 環境）裝的套件，它看不到（見 [三個 Python](../py/py-three.md)）。
+Rhino 用的是自己內建的 Python，你在系統 Python 或 VS Code 的 `.venv`（專案專用的 Python 環境）裝的套件，它看不到（見 [三種 Python 與環境工具](../py/py-three.md)）。
 
 ## 解法
 
 1. 雙擊元件打開編輯器，在最上面 `#! python 3` 下一行加 `#r: numpy`（官方另一種寫法是 `#requirements: numpy`）[RH4]。
 2. 要好幾個套件就用逗號隔開寫在同一行 [RH2]；指定版本照 pip 的寫法 `套件名==版本`（未驗證）。
 3. 回 GH 重算，第一次執行會自動用 pip 從網路下載安裝，要等一下。
-4. 安裝時出現編譯失敗，看 [Failed building wheel](../py/py-build-failed.md)；Rhino 8 裝不到新版套件，看 [執行環境](gh-runtime.md)。
+4. 安裝時出現編譯失敗，看 [套件編譯失敗](../py/py-build-failed.md)；Rhino 8 裝不到新版套件，看 [執行環境](gh-runtime.md)。
 
 ```python
 #! python 3

@@ -1,7 +1,7 @@
 ---
 slug: git-setup
 type: concept
-title: "Git 初次設定（版本、編輯器、noreply 身分）"
+title: "Git 安裝與初次設定（版本、編輯器、身分）"
 area: git
 rhino: []
 errors: []
@@ -13,8 +13,7 @@ priority: P1
 related: [git-who, git-harmless, git-first-push, win-not-found]
 ---
 
-# Git 初次設定（版本、編輯器、noreply 身分）
-
+# Git 安裝與初次設定（版本、編輯器、身分）
 **裝 Git for Windows 2.56.1 以上，編輯器選 VS Code，再設好主線名稱與 noreply 信箱；整台電腦只做一次。**
 
 <figure class="anim">
@@ -72,7 +71,7 @@ related: [git-who, git-harmless, git-first-push, win-not-found]
 </g>
 </svg>
 <ol class="anim-steps">
-<li>終端機打 <code>git --version</code>：要 2.56.1 以上，這版修了 6 個漏洞。</li>
+<li>還沒裝 Git 就先到 Git for Windows 下載安裝；<code>git --version</code> 要 2.56.1 以上，這版修了 6 個漏洞。</li>
 <li>安裝程式的編輯器選 VS Code，合併時才不會跳出 Vim。</li>
 <li>主線名稱設成 GitHub 用的 <code>main</code>（Git for Windows 預設叫 <code>master</code>）。</li>
 <li>設 <code>core.quotepath false</code>，中文檔名才不會變成一串代碼。</li>
@@ -126,7 +125,7 @@ related: [git-who, git-harmless, git-first-push, win-not-found]
 </g>
 </svg>
 <ol class="anim-steps">
-<li>點一下終端機，打 <code>git --version</code> 看版本；低於 2.56.1 就更新。</li>
+<li>點一下終端機，打 <code>git --version</code> 看版本；說找不到指令，多半是還沒裝，低於 2.56.1 就更新。</li>
 <li>打 <code>init.defaultBranch main</code> 那行：新 repo 的主線叫 <code>main</code>。</li>
 <li>打 <code>core.quotepath false</code> 那行：中文檔名正常顯示。</li>
 <li>設 <code>user.name</code> 與 <code>user.email</code>，信箱填 noreply 地址。</li>
@@ -139,6 +138,7 @@ related: [git-who, git-harmless, git-first-push, win-not-found]
 
 | 項目 | 怎麼做 | 為什麼 |
 |---|---|---|
+| 安裝 | 還沒裝 Git：到 [Git for Windows 下載頁](https://git-scm.com/install/windows) [G5] 下載安裝程式來裝；歷次版本在 [Git for Windows Releases](https://github.com/git-for-windows/git/releases) [G30] | 沒裝的話，`git --version` 會說找不到指令，見[找不到指令](../win/win-not-found.md) |
 | 版本 | 終端機打 `git --version`；低於 2.56.1 就到 [Git for Windows Releases](https://github.com/git-for-windows/git/releases) [G30] 下載新版，或打 `git update-git-for-windows` [G5] | 2.56.1 修了 6 個漏洞 [G4] |
 | 編輯器 | 安裝程式的 **Choosing the default editor** 頁選 VS Code | 預防合併時跳出 Vim（黑底、不知怎麼離開的編輯器） |
 | 主線名稱 | `git config --global init.defaultBranch main` | Git for Windows 預設叫 `master`，GitHub 叫 `main` [L1][G2] |
@@ -157,10 +157,10 @@ noreply 地址的格式是 `ID+帳號@users.noreply.github.com` [G8]。最後一
 
 ## 常見狀況
 
-- [Please tell me who you are／push 會公開 email](git-who.md)
-- [第一次 push：src refspec main、unrelated histories](git-first-push.md)
-- [嚇人但不是錯：CRLF 警告、檔名變碼、黑底編輯器](git-harmless.md)
-- [打指令說找不到：git、python、pip、claude、uv](../win/win-not-found.md)
+- [Git 身分未設定（Please tell me who you are）](git-who.md)
+- [第一次 push 失敗（src refspec、unrelated histories）](../github/git-first-push.md)
+- [無害的警告（CRLF、檔名代碼、黑底編輯器）](git-harmless.md)
+- [找不到指令（git、python、pip、claude、uv）](../win/win-not-found.md)
 
 ## 來源
 

@@ -111,7 +111,7 @@ related: [py-uv, py-conda, py-no-module, gh-runtime, gh-r-pkg, win-not-found]
 | 名稱 | 是什麼 | 什麼情況用 |
 |---|---|---|
 | venv＋pip | Python 內建的做法：`py -m venv .venv` 建箱，啟用後用 `python -m pip install` 裝套件 [W8] | 照舊教學、作業指定用 pip |
-| uv | 一個工具管 Python 版本、.venv 與套件清單 | 自己開新專案，見 [用 uv 開新專案](py-uv.md) |
+| uv | 一個工具管 Python 版本、.venv 與套件清單 | 自己開新專案，見 [uv 新專案](py-uv.md) |
 | conda（Miniforge） | 另一套環境管理，能裝非 Python 的函式庫 | pip 裝不起來的套件（例如 GDAL）才考慮（未驗證） |
 | requirements.txt | venv＋pip 的套件清單（套件==版本） | 換電腦時 `python -m pip install -r requirements.txt` 重裝 |
 
@@ -143,11 +143,11 @@ py list
 
 ## 常見狀況
 
-- [裝了套件還是黃線或 No module named](py-no-module.md)
-- [Microsoft Visual C++ 14.0 or greater is required／Failed building wheel](py-build-failed.md)
-- [打指令說找不到：git、python、pip、claude、uv](../win/win-not-found.md)
-- [GH 的 Python 說 No module named 'numpy'](../gh/gh-r-pkg.md)
-- [conda 與 Miniforge：(base)、服務條款錯誤](py-conda.md)
+- [找不到套件（No module named）](py-no-module.md)
+- [套件編譯失敗（Microsoft Visual C++ 14.0）](py-build-failed.md)
+- [找不到指令（git、python、pip、claude、uv）](../win/win-not-found.md)
+- [GH 的 Python 套件（No module named 'numpy'）](../gh/gh-r-pkg.md)
+- [conda 與 Miniforge](py-conda.md)
 
 ## 來源
 

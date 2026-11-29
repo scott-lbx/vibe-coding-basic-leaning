@@ -1,26 +1,25 @@
 ---
 slug: git-branch
 type: concept
-title: "branch 支線"
-area: git
+title: "分支（branch）"
+area: branch
 rhino: []
 errors:
   - "error: the branch 'ai-try' is not fully merged"
 verified: tested
-verified_env: "Git for Windows 2.46.2（Git Bash，本機拋棄式 repo）"
+verified_env: "Git for Windows 2.46.2（Git Bash）"
 verified_date: 2026-11-28
 sources: [L1]
 priority: P2
-related: [git-commit, git-undo, git-publish, git-conflict, git-detached]
+related: [git-commit, git-merge, git-undo, git-publish, git-conflict, git-detached]
 ---
 
-# branch 支線
-
-**branch（平行的實驗線）讓你先在支線上試，main 完全不受影響。**
+# 分支（branch）
+**branch（分支，平行的實驗線）讓你先在上面試，main 完全不受影響。**
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
-<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 300" role="img" aria-label="branch：從 main 分出支線 ai-try，在支線上 commit，main 不受影響，最後切回 main 合併">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 300" role="img" aria-label="branch：從 main 分出 ai-try，在 ai-try 上 commit，main 不受影響，最後切回 main 合併">
 <text class="mono local" x="16" y="115">main</text>
 <path class="line" d="M60 110 H 240"/>
 <path class="line" d="M240 110 H 560" data-s="5"/>
@@ -36,7 +35,7 @@ related: [git-commit, git-undo, git-publish, git-conflict, git-detached]
 <circle class="node" cx="330" cy="200" r="10"/>
 <circle class="node" cx="410" cy="200" r="10"/>
 <circle class="node" cx="490" cy="200" r="10"/>
-<text class="sub" x="410" y="262" text-anchor="middle">支線上的 commit</text>
+<text class="sub" x="410" y="262" text-anchor="middle">ai-try 上的 commit</text>
 </g>
 <g data-s="5">
 <circle class="node ok" cx="560" cy="110" r="12"/>
@@ -49,8 +48,8 @@ related: [git-commit, git-undo, git-publish, git-conflict, git-detached]
 </svg>
 <ol class="anim-steps">
 <li>main 是主線，一串 commit。</li>
-<li><code>git switch -c ai-try</code>：開一條支線並切過去，不會複製資料夾。</li>
-<li>在支線上 commit（例如叫 AI 大改），main 完全不受影響。</li>
+<li><code>git switch -c ai-try</code>：開一條新 branch 並切過去，不會複製資料夾。</li>
+<li>在 ai-try 上 commit（例如叫 AI 大改），main 完全不受影響。</li>
 <li>試好了：<code>git switch main</code> 切回主線。</li>
 <li><code>git merge ai-try</code> 合回 main；不要就用 <code>-D</code> 整條丟掉。</li>
 </ol>
@@ -86,11 +85,11 @@ related: [git-commit, git-undo, git-publish, git-conflict, git-detached]
 <rect class="v-code" x="296" y="160" width="150" height="9" rx="2"/>
 <rect class="t-bg" x="260" y="270" width="459.5" height="126"/>
 <g data-s="3">
-<text class="t-prompt" x="272" y="292">$</text><text class="t" x="286" y="292">git switch -c ai-try</text>
+<text class="t-prompt" x="272" y="292">PS&gt;</text><text class="t" x="300" y="292">git switch -c ai-try</text>
 <rect x="272" y="302" width="180" height="8" rx="2" style="fill:#3a3a3a"/>
 </g>
 <g data-s="5">
-<text class="t-prompt" x="272" y="330">$</text><text class="t" x="286" y="330">git merge ai-try</text>
+<text class="t-prompt" x="272" y="330">PS&gt;</text><text class="t" x="300" y="330">git merge ai-try</text>
 <rect x="272" y="340" width="200" height="8" rx="2" style="fill:#3a3a3a"/>
 <rect class="t-caret" x="272" y="356" width="7" height="13"/>
 </g>
@@ -135,17 +134,17 @@ related: [git-commit, git-undo, git-publish, git-conflict, git-detached]
 
 ## 說明
 
-開 branch 不會複製資料夾，叫 AI 大改前先開。試好就切回 main 合併，不要就切回 main 刪掉支線。VS Code 左下角狀態列顯示目前在哪一條，點它可切換或建立。
+開 branch 不會複製資料夾，叫 AI 大改前先開。試好就切回 main 合併，不要就切回 main 刪掉這條 branch。VS Code 左下角狀態列顯示目前在哪一條，點它可切換或建立。
 
 | 想做什麼 | 終端機指令 |
 |---|---|
 | 開新 branch 並切過去 | `git switch -c ai-try` |
 | 切回 main | `git switch main` |
-| 把支線合回 main（先切到 main） | `git merge ai-try` |
-| 刪掉已合併的支線 | `git branch -d ai-try` |
+| 把 branch 合回 main（先切到 main），見[合併分支](git-merge.md) | `git merge ai-try` |
+| 刪掉已合併的 branch | `git branch -d ai-try` |
 | 整條不要，連沒合併的改動一起丟 | `git branch -D ai-try` |
 
-小寫 `-d` 刪沒合併的支線會被擋（實測）：
+小寫 `-d` 刪沒合併的 branch 會被擋（實測）：
 
 ```text
 error: the branch 'ai-try' is not fully merged
@@ -154,11 +153,11 @@ hint: If you are sure you want to delete it, run 'git branch -D ai-try'
 
 ## 常見狀況
 
-- [commit 了 GitHub 看不到：Publish 與 Sync Changes](git-publish.md)（新 branch 要先 **Publish Branch**）
-- [檔案裡出現 `<<<<<<<` 和 `=======`](git-conflict.md)
-- [.gh 衝突：Cannot merge binary files](git-conflict-gh.md)
-- [VS Code 左下只剩一串代號](git-detached.md)
-- [改壞了想回到之前](git-undo.md)
+- [GitHub 上看不到 commit（Publish、Sync Changes）](../github/git-publish.md)（新 branch 要先 **Publish Branch**）
+- [文字檔衝突（<<<<<<< 與 =======）](../conflict/git-conflict.md)
+- [.gh 檔衝突（Cannot merge binary files）](../conflict/git-conflict-gh.md)
+- [左下只剩代號的 detached 狀態](git-detached.md)
+- [回到之前的版本](../git/git-undo.md)
 
 ## 來源
 

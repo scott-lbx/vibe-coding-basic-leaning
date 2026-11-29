@@ -2,12 +2,13 @@
 slug: git-repo-not-found
 type: problem
 title: "找不到遠端 repo（Repository not found）"
-area: git
+area: github
 rhino: []
 errors:
   - "remote: Repository not found（未驗證）"
   - "error: remote origin already exists."
   - "Permission denied (publickey)（未驗證）"
+errors_when: "push、clone 時"
 verified: untested
 verified_env: ""
 verified_date: ""
@@ -74,24 +75,24 @@ related: [git-login, git-publish, github-share]
 <rect x="0.5" y="20" width="719" height="14" style="fill:#1f1f1f"/>
 <rect x="8" y="6" width="170" height="28" rx="4" style="fill:#0c0c0c"/>
 <use xlink:href="#i-terminal" x="16" y="12" width="16" height="16" style="color:#cccccc"/>
-<rect x="38" y="17" width="90" height="7" rx="2" style="fill:#555555"/>
+<text class="t" x="38" y="25">PowerShell</text>
 <text class="t-dim" x="640" y="23">—</text><text class="t-dim" x="666" y="23">☐</text><text class="t-dim" x="692" y="23">✕</text>
-<text class="t-prompt" x="16" y="60">$</text><rect x="30" y="52" width="130" height="8" rx="2" style="fill:#3a3a3a"/>
+<text class="t-prompt" x="16" y="60">PS&gt;</text><rect x="48" y="52" width="130" height="8" rx="2" style="fill:#3a3a3a"/>
 <text class="t-err" x="16" y="80">remote: Repository not found</text>
 <rect x="10" y="66" width="212" height="20" rx="3" style="fill:none;stroke-width:1.5" data-hl="1"/>
 <g data-s="2">
-<text class="t-prompt" x="16" y="100">$</text><text class="t" x="30" y="100">git remote -v</text>
+<text class="t-prompt" x="16" y="100">PS&gt;</text><text class="t" x="48" y="100">git remote -v</text>
 <text class="t" x="16" y="120">origin  &lt;網址&gt; (fetch)</text>
 <text class="t" x="16" y="140">origin  &lt;網址&gt; (push)</text>
 <rect x="10" y="106" width="180" height="40" rx="3" style="fill:none;stroke-width:1.5" data-hl="3"/>
 </g>
 <g data-s="4">
-<text class="t-prompt" x="16" y="160">$</text><text class="t" x="30" y="160">git remote add origin</text><rect x="190" y="152" width="140" height="8" rx="2" style="fill:#3a3a3a"/>
+<text class="t-prompt" x="16" y="160">PS&gt;</text><text class="t" x="48" y="160">git remote add origin</text><rect x="208" y="152" width="140" height="8" rx="2" style="fill:#3a3a3a"/>
 <text class="t-err" x="16" y="180">error: remote origin already exists.</text>
 <rect x="10" y="166" width="272" height="20" rx="3" style="fill:none;stroke-width:1.5" data-hl="4"/>
 </g>
 <g data-s="5">
-<text class="t-prompt" x="16" y="200">$</text><text class="t" x="30" y="200">git remote set-url origin https://github.com/&lt;帳號&gt;/&lt;repo&gt;.git</text>
+<text class="t-prompt" x="16" y="200">PS&gt;</text><text class="t" x="48" y="200">git remote set-url origin https://github.com/&lt;帳號&gt;/&lt;repo&gt;.git</text>
 <rect class="t-caret" x="16" y="210" width="7" height="13"/>
 </g>
 <g data-at="1:-240,-122 2:-330,-100 3:-360,-72 4:-170,-22">
@@ -127,7 +128,7 @@ Git 記的遠端網址（remote，GitHub 上那個 repo 的地址）打錯，或
 1. 打下面第一行，看 Git 記的網址；再到 GitHub 的 repo 頁面按綠色 **Code** 鈕，選 **HTTPS** 分頁，逐字比對帳號與 repo 名稱。
 2. 網址不對或是 SSH 網址，用第二行換成 HTTPS 網址；看到 `remote origin already exists` 也用這行改，不要再打一次 `git remote add`。
 3. 網址對了還是 not found：打開 Windows「控制台」>「認證管理員」>「Windows 認證」，刪掉 `git:https://github.com` 那一項，下次 push 會跳出登入視窗，改用正確帳號登入（未驗證）。
-4. repo 是別人的：請對方把你加成協作者，你要先接受邀請，見 [和別人共用 repo](github-share.md)。
+4. repo 是別人的：請對方把你加成協作者，你要先接受邀請，見 [repo 共用與 Pull Request](../branch/github-share.md)。
 
 ```powershell
 git remote -v
@@ -143,7 +144,7 @@ origin	<網址> (push)
 
 ## 預防
 
-從 GitHub 複製網址時一律選 **HTTPS**；學校、個人兩個帳號都用的話，push 前先確認現在登入的是哪一個，登入方式見 [push 要我打密碼](git-login.md)。
+從 GitHub 複製網址時一律選 **HTTPS**；學校、個人兩個帳號都用的話，push 前先確認現在登入的是哪一個，登入方式見 [push 登入問題](git-login.md)。
 
 ## 來源
 

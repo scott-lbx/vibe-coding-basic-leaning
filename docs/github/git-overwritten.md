@@ -2,13 +2,14 @@
 slug: git-overwritten
 type: problem
 title: "pull 前沒存的修改（would be overwritten）"
-area: git
+area: github
 rhino: []
 errors:
   - "error: Your local changes to the following files would be overwritten by merge:"
   - "Please commit your changes or stash them before you merge."
+errors_when: "pull 時"
 verified: tested
-verified_env: "Git for Windows 2.46.2（Git Bash，本機拋棄式 repo）"
+verified_env: "Git for Windows 2.46.2（Git Bash）"
 verified_date: 2026-11-28
 sources: [L1]
 priority: P2
@@ -72,9 +73,9 @@ related: [git-rejected, git-conflict, git-publish]
 <rect x="0.5" y="20" width="719" height="14" style="fill:#1f1f1f"/>
 <rect x="8" y="6" width="170" height="28" rx="4" style="fill:#0c0c0c"/>
 <use xlink:href="#i-terminal" x="16" y="12" width="16" height="16" style="color:#cccccc"/>
-<rect x="38" y="17" width="90" height="7" rx="2" style="fill:#555555"/>
+<text class="t" x="38" y="25">PowerShell</text>
 <text class="t-dim" x="640" y="23">—</text><text class="t-dim" x="666" y="23">☐</text><text class="t-dim" x="692" y="23">✕</text>
-<text class="t-prompt" x="16" y="60">$</text><text class="t" x="30" y="60">git pull</text>
+<text class="t-prompt" x="16" y="60">PS&gt;</text><text class="t" x="48" y="60">git pull</text>
 <text class="t-err" x="16" y="80">error: Your local changes to the following files would be overwritten by merge:</text>
 <text class="t" x="44" y="100">f.txt</text>
 <text class="t" x="16" y="120">Please commit your changes or stash them before you merge.</text>
@@ -83,20 +84,20 @@ related: [git-rejected, git-conflict, git-publish]
 <rect x="38" y="86" width="48" height="20" rx="3" style="fill:none;stroke-width:1.5" data-hl="2"/>
 <rect x="10" y="126" width="72" height="20" rx="3" style="fill:none;stroke-width:1.5" data-hl="2"/>
 <g data-s="3">
-<text class="t-prompt" x="16" y="160">$</text><text class="t" x="30" y="160">git stash</text>
+<text class="t-prompt" x="16" y="160">PS&gt;</text><text class="t" x="48" y="160">git stash</text>
 <rect x="16" y="172" width="300" height="8" rx="2" style="fill:#3a3a3a"/>
 </g>
 <g data-s="4">
-<text class="t-prompt" x="16" y="200">$</text><text class="t" x="30" y="200">git pull</text>
+<text class="t-prompt" x="16" y="200">PS&gt;</text><text class="t" x="48" y="200">git pull</text>
 <rect x="16" y="212" width="160" height="8" rx="2" style="fill:#3a3a3a"/>
 <text class="t" x="16" y="240">Fast-forward</text>
 <rect x="10" y="226" width="100" height="20" rx="3" style="fill:none;stroke-width:1.5" data-hl="4"/>
 <rect x="16" y="252" width="200" height="8" rx="2" style="fill:#3a3a3a"/>
 </g>
 <g data-s="5">
-<text class="t-prompt" x="16" y="280">$</text><text class="t" x="30" y="280">git stash pop</text>
+<text class="t-prompt" x="16" y="280">PS&gt;</text><text class="t" x="48" y="280">git stash pop</text>
 <rect x="16" y="292" width="260" height="8" rx="2" style="fill:#3a3a3a"/>
-<text class="t-prompt" x="16" y="320">$</text><text class="t" x="30" y="320">git status</text>
+<text class="t-prompt" x="16" y="320">PS&gt;</text><text class="t" x="48" y="320">git status</text>
 <rect x="16" y="332" width="90" height="8" rx="2" style="fill:#3a3a3a"/>
 <text class="t" x="120" y="340">f.txt</text>
 <rect x="114" y="326" width="48" height="20" rx="3" style="fill:none;stroke-width:1.5" data-hl="5"/>
@@ -136,7 +137,7 @@ Aborting
 1. **改動要留**：在 Source Control 寫好訊息按 **Commit**（或打下面第一組指令），再 pull 一次。
 2. **還沒想好要不要留**：用 `git stash`（先把改動收到一旁）收起來，pull 完再 `git stash pop` 拿回來。
 3. 看到 `Already up to date.` 或 `Fast-forward` 就是 pull 成功；`git stash pop` 之後 `git status` 會再列出你的改動。
-4. pull 之後出現 `CONFLICT`，照 [文字檔衝突](git-conflict.md) 處理。
+4. pull 之後出現 `CONFLICT`，照 [文字檔衝突](../conflict/git-conflict.md) 處理。
 
 ```powershell
 # 改動要留：先 commit

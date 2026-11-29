@@ -137,7 +137,7 @@ claude --permission-mode default
 
 ## 預防
 
-讓 AI 做大改動前先 commit：`/rewind` 救不回 Bash 指令改的檔，也不能取代 Git [A2]，改壞了照 [改壞了想回到之前](../git/git-undo.md) 退回。
+讓 AI 做大改動前先 commit：`/rewind` 救不回 Bash 指令改的檔，也不能取代 Git [A2]，改壞了照 [回到之前的版本](../git/git-undo.md) 退回。
 
 ## 來源
 

@@ -170,8 +170,8 @@ v2.1.277 起，沒有 `CLAUDE.md`、`CLAUDE.local.md` 時 Claude Code 直接讀 
 
 ## 常見狀況
 
-- [AI 不照規則做（含聊太久、deny）](ai-rules-ignored.md)
-- [AI 不知道我用哪版 Rhino](ai-rhino-version.md)
+- [AI 沒照規則做](ai-rules-ignored.md)
+- [AI 不知道的 Rhino 版本](ai-rhino-version.md)
 
 ## 來源
 

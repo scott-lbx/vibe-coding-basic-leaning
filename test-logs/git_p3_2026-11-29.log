@@ -1,0 +1,107 @@
+### git version
+git version 2.46.2.windows.1
+
+### 1 git restore <檔>：丟掉還沒 add 的修改
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+$ git restore README.md
+$ git status --short
+--- README.md 內容：
+第一版
+
+### 2 git restore --staged <檔>：從準備區拿出來，修改保留
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   README.md
+
+$ git restore --staged README.md
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+--- README.md 內容：
+第二版
+
+### 3 reset --soft HEAD~1：取消 commit，改動留在準備區
+[main 83310d1] 第二版
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --oneline
+83310d1 第二版
+3e193f9 初始版本
+$ git reset --soft HEAD~1
+$ git log --oneline
+3e193f9 初始版本
+$ git status --short
+M  README.md
+
+### 4 reset --mixed HEAD~1（預設）：取消 commit，改動退回 Changes
+$ git reset --mixed HEAD~1
+Unstaged changes after reset:
+M	README.md
+$ git log --oneline
+3e193f9 初始版本
+$ git status --short
+ M README.md
+--- 不寫模式（等於 --mixed）
+$ git reset HEAD~1
+Unstaged changes after reset:
+M	README.md
+$ git status --short
+ M README.md
+
+### 5 reset --hard HEAD~1：commit 與還沒存的修改一起消失
+$ git status --short
+ M README.md
+A  note.txt
+$ git reset --hard HEAD~1
+HEAD is now at 3e193f9 初始版本
+$ git log --oneline
+3e193f9 初始版本
+$ git status --short
+--- README.md 內容：
+第一版
+--- note.txt 還在嗎？
+ls: cannot access 'note.txt': No such file or directory
+
+### 6 revert：已 push 的 commit 用新 commit 抵銷
+$ git log --oneline
+309388c 壞掉的改動
+3e193f9 初始版本
+$ git revert --no-edit HEAD
+[main f63fddc] Revert "壞掉的改動"
+ Date: Sun Nov 29 10:00:00 2026 +0800
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --oneline
+f63fddc Revert "壞掉的改動"
+309388c 壞掉的改動
+3e193f9 初始版本
+--- README.md 內容：
+第一版
+$ git push
+   309388c..f63fddc  main -> main
+
+### 7 對照：已 push 的 commit 用 reset --hard 退回，再 push 會被拒
+$ git reset --hard HEAD~2
+HEAD is now at 3e193f9 初始版本
+$ git push
+To ../remote.git
+ ! [rejected]        main -> main (non-fast-forward)
+error: failed to push some refs to '../remote.git'

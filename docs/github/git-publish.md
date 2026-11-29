@@ -2,7 +2,7 @@
 slug: git-publish
 type: problem
 title: "GitHub 上看不到 commit（Publish、Sync Changes）"
-area: git
+area: github
 rhino: []
 errors:
   - "Your branch is ahead of 'origin/main' by 1 commit."
@@ -12,7 +12,7 @@ verified_env: ""
 verified_date: ""
 sources: [V1, V4, G20]
 priority: P1
-related: [git-rejected, git-first-push, git-login, git-commit]
+related: [github-first-upload, git-rejected, git-first-push, git-login, git-commit]
 ---
 
 # GitHub 上看不到 commit（Publish、Sync Changes）
@@ -46,7 +46,7 @@ related: [git-rejected, git-first-push, git-login, git-commit]
 <g data-s="3">
 <rect class="box" x="256" y="120" width="208" height="50" rx="6" data-hl="3"/>
 <text x="360" y="142" text-anchor="middle">Publish Branch</text>
-<text class="sub" x="360" y="160" text-anchor="middle">新 branch：接上 upstream</text>
+<text class="sub" x="360" y="160" text-anchor="middle">新 branch：設好追蹤</text>
 </g>
 <g data-s="4">
 <rect class="box" x="256" y="190" width="208" height="50" rx="6" data-hl="4"/>
@@ -68,7 +68,7 @@ related: [git-rejected, git-first-push, git-login, git-commit]
 </svg>
 <ol class="anim-steps">
 <li>commit 只存在你的電腦，要 push（送上 GitHub）網頁才看得到。</li>
-<li>還沒接 GitHub：按 <b>Publish to GitHub</b>，新建 repo 並上傳。</li>
+<li>還沒接 GitHub：用 <b>Publish to GitHub</b>，新建 repo 並上傳。</li>
 <li>新開的 branch：按 <b>Publish Branch</b>，和 GitHub 上的 branch 接上。</li>
 <li>已經接上：按 <b>Sync Changes ↑1</b>，先 pull 再 push。</li>
 <li>GitHub 和電腦一樣了：狀態列沒有 ↑ 數字。</li>
@@ -134,9 +134,9 @@ related: [git-rejected, git-first-push, git-login, git-commit]
 </g>
 </svg>
 <ol class="anim-steps">
-<li>還沒接 GitHub：Source Control 顯示 <b>Publish to GitHub</b>，按下去。</li>
+<li>還沒接 GitHub：Source Control 顯示 <b>Publish to GitHub</b>，按下去（未驗證）。</li>
 <li>選 private 或 public，VS Code 在 GitHub 新建 repo 並上傳。</li>
-<li>新開 branch 時按鈕變 <b>Publish Branch</b>，按一次就和 GitHub 接上。</li>
+<li>新開 branch 時按鈕變 <b>Publish Branch</b>（未驗證），按一次就和 GitHub 接上。</li>
 <li>之後 commit，按鈕變 <b>Sync Changes ↑1</b>，狀態列也有 ↑1。</li>
 <li>按下去：先 pull 再 push；狀態列沒有 ↑ 數字，就都送上去了。</li>
 </ol>
@@ -164,12 +164,12 @@ To push the current branch and set the remote as upstream, use
 
 ## 原因
 
-commit 只存在你的電腦，要 push（送上 GitHub）之後網頁才看得到。新開的 branch 在 GitHub 上還沒有對應的 branch（upstream，遠端的對應分支），第一次要先 publish。
+commit 只存在你的電腦，要 push（送上 GitHub）之後網頁才看得到。新開的 branch 還沒有追蹤的遠端 branch（GitHub 上對應的那一條），第一次要先 publish。
 
 ## 解法
 
-1. Source Control 顯示 **Publish to GitHub**（還沒接 GitHub）：按下去選 private 或 public，VS Code 會在 GitHub 新建 repo 並上傳；已經有 GitHub repo 就不要按，會多建一個 [V1]。
-2. 顯示 **Publish Branch**（新 branch）：按一次，這條 branch 就和 GitHub 接上；終端機用下面第一行。
+1. 還沒接 GitHub：Source Control 顯示 **Publish to GitHub** 就按下去（未驗證），或從 **Command Palette**（`Ctrl+Shift+P`，打指令名稱的輸入列）跑 **Publish to GitHub**，選 private 或 public 後 VS Code 會在 GitHub 新建 repo 並上傳 [V1]，完整步驟見[第一次上傳到 GitHub](github-first-upload.md)。
+2. 新 branch：Source Control 顯示 **Publish Branch** 就按下去（未驗證），或按狀態列的 **Publish Branch** [V1]，這條 branch 就送上 GitHub 並設好追蹤；終端機用下面第一行。
 3. 顯示 **Sync Changes ↑1**：按下去，VS Code 會先 pull 再 push，狀態列 ↑ 是待送出、↓ 是待拉下的 commit 數 [V1]。
 4. 重新整理 GitHub 網頁確認，終端機 `git status` 顯示 `up to date with 'origin/main'` 就對了。
 
@@ -178,7 +178,7 @@ git push -u origin feat
 git push
 ```
 
-另外看到的 **Fetch** 只查 GitHub 有沒有新的 commit，不會動你的檔。
+**Publish to GitHub** 會在 GitHub 新建一個 repo；GitHub 上已經有這個 repo 就不要用，改加 remote，見[遠端 repo](github-remote.md) [V1]。另外看到的 **Fetch** 只查 GitHub 有沒有新的 commit，不會動你的檔。
 
 ## 預防
 

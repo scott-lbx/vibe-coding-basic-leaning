@@ -129,15 +129,15 @@ related: [vsc-trust, vsc-extensions, win-encoding, gh-autocomplete]
 | 套用到 | 你開的每一個專案 | 只有這個專案 |
 | 存在哪 | `%APPDATA%\Code\User\settings.json` | 專案裡的 `.vscode\settings.json` |
 | 進 Git 嗎 | 不進 | 大家共用的設定可以進；寫死 `C:\Users\你的名字\...` 的不要進 |
-| 直接開 JSON 檔（按 `Ctrl+Shift+P` 開 Command Palette，即打指令名稱的輸入列） | `Preferences: Open User Settings (JSON)` | `Preferences: Open Workspace Settings (JSON)` |
+| 直接開 JSON 檔，在 **Command Palette**（`Ctrl+Shift+P`，打指令名稱的輸入列）打 | `Preferences: Open User Settings (JSON)` | `Preferences: Open Workspace Settings (JSON)` |
 
 點 **File > Preferences > Settings**（`Ctrl+,`）開設定頁，頂端切換 User 與 Workspace 分頁。換亮色或深色主題：在設定頁搜尋欄打 `workbench.colorTheme` 選主題；本手冊的介面圖是亮色，內容和深色相同。
 
 ## 常見狀況
 
-- [VS Code 或 Claude Code 問「信任這個資料夾嗎」](vsc-trust.md)：不信任時，部分工作區設定不會套用。
-- [中文變亂碼或檔案讀不了](win-encoding.md)：`files.autoGuessEncoding` 在這裡開。
-- [VS Code 裡沒有 Rhino 的自動完成](../gh/gh-autocomplete.md)：路徑寫在使用者設定，不進 Git。
+- [資料夾信任提示（Workspace Trust）](vsc-trust.md)：不信任時，部分工作區設定不會套用。
+- [中文亂碼與檔案編碼（cp950、UTF-16、Big5）](win-encoding.md)：`files.autoGuessEncoding` 在這裡開。
+- [VS Code 裡的 Rhino 自動完成](../gh/gh-autocomplete.md)：路徑寫在使用者設定，不進 Git。
 
 ## 來源
 

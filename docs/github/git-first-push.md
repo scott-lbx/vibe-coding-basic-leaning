@@ -2,18 +2,19 @@
 slug: git-first-push
 type: problem
 title: "第一次 push 失敗（src refspec、unrelated histories）"
-area: git
+area: github
 rhino: []
 errors:
   - "error: src refspec main does not match any"
   - "error: failed to push some refs to"
   - "fatal: refusing to merge unrelated histories"
+errors_when: "第一次 push"
 verified: tested
-verified_env: "Git for Windows 2.46.2（Git Bash，本機拋棄式 repo；紀錄 test-logs/git_repro_2026-11-29）"
+verified_env: "Git for Windows 2.46.2（Git Bash）"
 verified_date: 2026-11-29
 sources: [G2, G26, G27, L1]
 priority: P1
-related: [git-setup, git-publish, git-rejected, git-conflict]
+related: [github-first-upload, git-setup, git-publish, git-rejected, git-conflict]
 ---
 
 # 第一次 push 失敗（src refspec、unrelated histories）
@@ -83,35 +84,35 @@ related: [git-setup, git-publish, git-rejected, git-conflict]
 <rect x="0.5" y="20" width="719" height="14" style="fill:#1f1f1f"/>
 <rect x="8" y="6" width="170" height="28" rx="4" style="fill:#0c0c0c"/>
 <use xlink:href="#i-terminal" x="16" y="12" width="16" height="16" style="color:#cccccc"/>
-<rect x="38" y="17" width="90" height="7" rx="2" style="fill:#555555"/>
+<text class="t" x="38" y="25">PowerShell</text>
 <text class="t-dim" x="640" y="23">—</text><text class="t-dim" x="666" y="23">☐</text><text class="t-dim" x="692" y="23">✕</text>
 <g data-s="1-3">
-<text class="t-prompt" x="16" y="60">$</text><text class="t" x="30" y="60">git push -u origin main</text>
+<text class="t-prompt" x="16" y="60">PS&gt;</text><text class="t" x="48" y="60">git push -u origin main</text>
 <text class="t-err" x="16" y="80">error: src refspec main does not match any</text>
 <text class="t-err" x="16" y="100">error: failed to push some refs to '...'</text>
 <rect x="10" y="66" width="312" height="40" rx="3" style="fill:none;stroke-width:1.5" data-hl="1"/>
 <g data-s="2">
-<text class="t-prompt" x="16" y="120">$</text><text class="t" x="30" y="120">git branch --show-current</text>
+<text class="t-prompt" x="16" y="120">PS&gt;</text><text class="t" x="48" y="120">git branch --show-current</text>
 <text class="t" x="16" y="140">master</text>
 <rect x="10" y="127" width="58" height="19" rx="3" style="fill:none;stroke-width:1.5" data-hl="2"/>
 </g>
 <g data-s="3">
-<text class="t-prompt" x="16" y="160">$</text><text class="t" x="30" y="160">git branch -M main</text>
-<text class="t-prompt" x="16" y="180">$</text><text class="t" x="30" y="180">git push -u origin main</text>
+<text class="t-prompt" x="16" y="160">PS&gt;</text><text class="t" x="48" y="160">git branch -M main</text>
+<text class="t-prompt" x="16" y="180">PS&gt;</text><text class="t" x="48" y="180">git push -u origin main</text>
 <rect x="16" y="192" width="260" height="8" rx="2" style="fill:#3a3a3a"/>
 <rect x="16" y="208" width="200" height="8" rx="2" style="fill:#3a3a3a"/>
 </g>
 </g>
 <g data-s="4">
-<text class="t-prompt" x="16" y="60">$</text><text class="t" x="30" y="60">git push -u origin main</text>
+<text class="t-prompt" x="16" y="60">PS&gt;</text><text class="t" x="48" y="60">git push -u origin main</text>
 <text class="t-err" x="16" y="80"> ! [rejected]        main -&gt; main (fetch first)</text>
-<text class="t-prompt" x="16" y="100">$</text><text class="t" x="30" y="100">git pull origin main</text>
+<text class="t-prompt" x="16" y="100">PS&gt;</text><text class="t" x="48" y="100">git pull origin main</text>
 <text class="t-err" x="16" y="120">fatal: refusing to merge unrelated histories</text>
 <rect x="10" y="106" width="322" height="20" rx="3" style="fill:none;stroke-width:1.5" data-hl="4"/>
 <g data-s="5">
-<text class="t-prompt" x="16" y="140">$</text><text class="t" x="30" y="140">git pull origin main --allow-unrelated-histories --no-edit</text>
+<text class="t-prompt" x="16" y="140">PS&gt;</text><text class="t" x="48" y="140">git pull origin main --allow-unrelated-histories --no-edit</text>
 <rect x="16" y="152" width="240" height="8" rx="2" style="fill:#3a3a3a"/>
-<text class="t-prompt" x="16" y="180">$</text><text class="t" x="30" y="180">git push -u origin main</text>
+<text class="t-prompt" x="16" y="180">PS&gt;</text><text class="t" x="48" y="180">git push -u origin main</text>
 <rect x="16" y="192" width="260" height="8" rx="2" style="fill:#3a3a3a"/>
 <rect class="t-caret" x="16" y="210" width="7" height="13"/>
 </g>
@@ -149,14 +150,14 @@ fatal: refusing to merge unrelated histories
 
 ## 原因
 
-src refspec：本機還沒有任何 commit，或本機主線叫 `master`（Git for Windows 的預設 [L1]）不叫 `main`。unrelated histories：GitHub 建 repo 時勾了 **Add a README**，本機又自己 `git init`，兩邊是互不相干的兩份歷史 [G26]。
+src refspec：本機還沒有任何 commit，或本機主線叫 `master`（Git for Windows 的預設 [L1]）不叫 `main`。unrelated histories：GitHub 建 repo 時勾了 **Add a README**（介面名未驗證），本機又自己 `git init`，兩邊是互不相干的兩份歷史 [G26]。
 
 ## 解法
 
 1. 還沒 commit 過就先 commit 一次：VS Code 按 **Commit**，或終端機 `git add .`、`git commit -m "初始化專案"`。
 2. 終端機打 `git branch --show-current`，印出 `master` 就照第一段指令改名成 `main` 再 push。
 3. unrelated histories，而且確定 GitHub 上的是同一個專案：照第二段指令把兩份歷史合在一起再 push。
-4. 合併時出現衝突，照 [文字檔衝突](git-conflict.md) 處理完再 push。
+4. 合併時出現衝突，照 [文字檔衝突](../conflict/git-conflict.md) 處理完再 push。
 
 ```powershell
 git branch --show-current
@@ -171,7 +172,7 @@ git push -u origin main
 
 ## 預防
 
-接既有資料夾時，GitHub 上建空的 repo（不勾 **Add a README**），並先照 [裝好 Git 先設](git-setup.md) 把主線預設改成 `main`。
+接既有資料夾時，照[第一次上傳到 GitHub](github-first-upload.md) 在 GitHub 上建空的 repo（不勾 **Add a README**），並先照 [Git 安裝與初次設定](../git/git-setup.md) 把主線預設改成 `main`。
 
 ## 來源
 

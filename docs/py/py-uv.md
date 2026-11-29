@@ -186,9 +186,9 @@ winget install --id=astral-sh.uv -e
 
 ## 常見狀況
 
-- [打指令說找不到：git、python、pip、claude、uv](../win/win-not-found.md)
-- [裝了套件還是黃線或 No module named](py-no-module.md)
-- [.gitignore：什麼進 Git、什麼不進](../git/git-ignore.md)
+- [找不到指令（git、python、pip、claude、uv）](../win/win-not-found.md)
+- [找不到套件（No module named）](py-no-module.md)
+- [.gitignore 排除清單](../git/git-ignore.md)
 
 ## 來源
 

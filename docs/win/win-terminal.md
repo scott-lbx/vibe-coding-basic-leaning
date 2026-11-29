@@ -10,7 +10,7 @@ verified_env: ""
 verified_date: ""
 sources: [V6]
 priority: P1
-related: [win-not-found, win-exec-policy, ai-shell]
+related: [win-start, win-not-found, win-exec-policy, ai-shell]
 ---
 
 # 三種終端機（PowerShell、cmd、Git Bash）
@@ -112,17 +112,18 @@ related: [win-not-found, win-exec-policy, ai-shell]
 
 | 提示字元長這樣 | 是哪一種 | 什麼時候會碰到 |
 |---|---|---|
-| `PS C:\Users\...>` | PowerShell | Windows 與 VS Code 的預設終端機 |
+| `PS C:\Users\...>` | PowerShell | Windows 與 VS Code 的預設終端機；要改 VS Code 的預設，在 **Command Palette**（`Ctrl+Shift+P`，打指令名稱的輸入列）打 `Terminal: Select Default Profile` |
 | `C:\Users\...>` | cmd（命令提示字元） | 舊教學、`.bat` 檔 |
 | `user@電腦 MINGW64 ~` 加 `$` | Git Bash | 裝 Git for Windows 才有；AI 給的 bash 指令在這裡跑 |
+| 範例裡開頭的 `PS>` 或 `$` | 提示字元，不用打 | 照範例打指令時，只打它後面的字 |
 
-網路上或 AI 給的指令，先看它是寫給哪一種的再貼。在 VS Code 裡，用終端機面板右上「+」旁的下拉選單切換（按 `Ctrl+Shift+P` 打 Terminal: Select Default Profile 可改預設）。
+還沒打開終端機，見[開始之前的準備](win-start.md)。網路上或 AI 給的指令，先看它是寫給哪一種的再貼。在 VS Code 裡，用終端機面板右上「+」旁的下拉選單切換。
 
 ## 常見狀況
 
-- [打指令說找不到：git、python、pip、claude、uv](win-not-found.md)
-- [running scripts is disabled](win-exec-policy.md)
-- [AI 給 bash 指令，我的終端機是 PowerShell](../ai/ai-shell.md)
+- [找不到指令（git、python、pip、claude、uv）](win-not-found.md)
+- [腳本執行限制（running scripts is disabled）](win-exec-policy.md)
+- [bash 指令與 PowerShell](../ai/ai-shell.md)
 
 ## 來源
 

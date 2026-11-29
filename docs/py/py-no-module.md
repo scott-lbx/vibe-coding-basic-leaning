@@ -7,6 +7,7 @@ rhino: []
 errors:
   - 'Import "numpy" could not be resolved Pylance(reportMissingImports)'
   - "ModuleNotFoundError: No module named 'numpy'"
+errors_when: "終端機、VS Code"
 verified: official-doc
 verified_env: ""
 verified_date: ""
@@ -137,7 +138,7 @@ Import "numpy" could not be resolved Pylance(reportMissingImports)
 ModuleNotFoundError: No module named 'numpy'
 ```
 
-錯誤若出現在 GH 的 Script 元件裡，是另一回事，請看 [GH 的 Python 說 No module named 'numpy'](../gh/gh-r-pkg.md)。
+錯誤若出現在 GH 的 Script 元件裡，是另一回事，請看 [GH 的 Python 套件](../gh/gh-r-pkg.md)。
 
 ## 原因
 
@@ -160,7 +161,7 @@ uv 專案：
 uv add numpy
 ```
 
-venv 專案（啟用被擋時看 [running scripts is disabled](../win/win-exec-policy.md)）：
+venv 專案（啟用被擋時看 [腳本執行限制](../win/win-exec-policy.md)）：
 
 ```powershell
 .venv\Scripts\activate

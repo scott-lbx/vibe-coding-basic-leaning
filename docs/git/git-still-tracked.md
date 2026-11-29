@@ -6,7 +6,7 @@ area: git
 rhino: []
 errors: []
 verified: tested
-verified_env: "Git for Windows 2.46.2（Git Bash，本機拋棄式 repo）"
+verified_env: "Git for Windows 2.46.2（Git Bash）"
 verified_date: 2026-11-28
 sources: [L1, G3, L3]
 priority: P1
@@ -106,16 +106,16 @@ related: [git-ignore, git-secret, git-too-large]
 </g>
 <g data-s="3">
 <rect class="t-bg" x="260" y="230" width="459.5" height="166"/>
-<text class="t-prompt" x="272" y="256">$</text><text class="t" x="286" y="256">git rm --cached .env</text>
+<text class="t-prompt" x="272" y="256">PS&gt;</text><text class="t" x="300" y="256">git rm --cached .env</text>
 <rect x="272" y="266" width="120" height="8" rx="2" style="fill:#3a3a3a"/>
 </g>
 <g data-s="5">
-<text class="t-prompt" x="272" y="292">$</text><text class="t" x="286" y="292">git add .gitignore</text>
-<text class="t-prompt" x="272" y="310">$</text><text class="t" x="286" y="310">git commit -m "停止追蹤 .env"</text>
+<text class="t-prompt" x="272" y="292">PS&gt;</text><text class="t" x="300" y="292">git add .gitignore</text>
+<text class="t-prompt" x="272" y="310">PS&gt;</text><text class="t" x="300" y="310">git commit -m "停止追蹤 .env"</text>
 <rect x="272" y="320" width="220" height="8" rx="2" style="fill:#3a3a3a"/>
 </g>
 <g data-s="6">
-<text class="t-prompt" x="272" y="346">$</text><text class="t" x="286" y="346">git check-ignore -v .env</text>
+<text class="t-prompt" x="272" y="346">PS&gt;</text><text class="t" x="300" y="346">git check-ignore -v .env</text>
 <text class="t-ok" x="272" y="364">.gitignore:…:.env  .env</text>
 <rect class="t-caret" x="272" y="374" width="7" height="13"/>
 </g>
@@ -168,11 +168,11 @@ git check-ignore -v .env
 
 要停止追蹤整個資料夾（例如 `outputs/`），第一行改成 `git rm -r --cached outputs/`。
 
-注意：之前那幾個 commit 裡還留著這個檔。如果是 API key 或密碼，而且已經 push 上 GitHub，照 [密鑰進了 commit](git-secret.md) 先把 key 作廢。
+注意：之前那幾個 commit 裡還留著這個檔。如果是 API key 或密碼，而且已經 push 上 GitHub，照 [commit 裡的密鑰](../github/git-secret.md) 先把 key 作廢。
 
 ## 預防
 
-開新專案第一個 commit 之前就先寫好 `.gitignore`，見 [.gitignore：什麼進 Git、什麼不進](git-ignore.md)。
+開新專案第一個 commit 之前就先寫好 `.gitignore`，見 [.gitignore 排除清單](git-ignore.md)。
 
 ## 來源
 

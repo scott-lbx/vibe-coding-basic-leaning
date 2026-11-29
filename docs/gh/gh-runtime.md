@@ -113,17 +113,16 @@ related: [gh-script, gh-r-pkg, gh-init-failed, ai-rhino-version, py-three]
 | 項目 | Rhino 8 |
 |---|---|
 | Python 3 | 3.9 [RH1] |
-| .NET（C# 用的執行平台） | （未驗證） |
 | 套件裝在 | `%USERPROFILE%\.rhinocode\py39-rh8`（資料夾名未驗證） |
 
 執行環境（Rhino 內建的 Python）跟著 Rhino 走，套件裝在 Rhino 自己的資料夾。3.9 已停止支援，新版套件可能裝不起來 [RH17]。
 
 ## 常見狀況
 
-- [GH 的 Python 說 No module named 'numpy'](gh-r-pkg.md)
-- [Python 3 failed initialization／environment is corrupted](gh-init-failed.md)
-- [AI 不知道我用哪版 Rhino](../ai/ai-rhino-version.md)
-- [三個 Python，與 venv、uv、conda 怎麼選](../py/py-three.md)
+- [GH 的 Python 套件（No module named 'numpy'）](gh-r-pkg.md)
+- [Python 3 初始化失敗（failed initialization）](gh-init-failed.md)
+- [AI 不知道的 Rhino 版本](../ai/ai-rhino-version.md)
+- [三種 Python 與環境工具（venv、uv、conda）](../py/py-three.md)
 
 ## 來源
 

@@ -2,7 +2,7 @@
 slug: git-too-large
 type: problem
 title: "push 被擋的大檔案（.3dm、影片）"
-area: git
+area: github
 rhino: []
 errors:
   - "GH001: Large files detected（未驗證）"
@@ -67,7 +67,7 @@ related: [git-still-tracked, git-ignore, pages-what]
 <rect class="v-frame" x="0.5" y="0.5" width="719" height="419" rx="6"/>
 <rect class="v-bar" x="0.5" y="0.5" width="719" height="30"/>
 <use class="v-icon" xlink:href="#i-terminal" x="12" y="6" width="18" height="18"/>
-<rect class="v-code" x="36" y="11" width="110" height="9" rx="2"/>
+<text x="36" y="20">PowerShell</text>
 <text class="v-dim" x="640" y="20">—</text><text class="v-dim" x="666" y="20">☐</text><text class="v-dim" x="692" y="20">✕</text>
 <rect class="t-bg" x="1" y="31" width="718" height="388"/>
 <text class="t-prompt" x="20" y="70">PS&gt;</text><text class="t" x="48" y="70">git push</text>
@@ -162,7 +162,7 @@ git push
 
 ## 預防
 
-開專案時就在 `.gitignore` 寫上 `*.3dm` 和影片副檔名，見 [.gitignore：什麼進 Git、什麼不進](git-ignore.md)。
+開專案時就在 `.gitignore` 寫上 `*.3dm` 和影片副檔名，見 [.gitignore 排除清單](../git/git-ignore.md)。
 
 ## 來源
 

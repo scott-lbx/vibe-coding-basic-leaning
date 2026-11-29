@@ -195,10 +195,10 @@ my-project/
 
 ## 常見狀況
 
-- [規則檔：AGENTS.md 寫什麼](../ai/ai-rules.md)
-- [.gitignore：什麼進 Git、什麼不進](../git/git-ignore.md)
-- [寫進 .gitignore 了，檔案還在變更清單](../git/git-still-tracked.md)
-- [專案放雲端、中文或太深的路徑就出怪事](proj-path.md)
+- [AI 規則檔（AGENTS.md）](../ai/ai-rules.md)
+- [.gitignore 排除清單](../git/git-ignore.md)
+- [.gitignore 沒生效的檔案](../git/git-still-tracked.md)
+- [專案路徑的問題（雲端、中文、過深）](proj-path.md)
 
 ## 來源
 

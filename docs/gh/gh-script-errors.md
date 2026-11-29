@@ -170,11 +170,11 @@ related: [gh-script, ai-rhino-version, ai-verify, gh-r-pkg, gh-path]
 
 ## 常見狀況
 
-- [GH 的 Python 說 No module named 'numpy'](gh-r-pkg.md)
-- [#load、# env: 找不到檔：路徑寫法](gh-path.md)
-- [Python 3 failed initialization／environment is corrupted](gh-init-failed.md)
-- [AI 不知道我用哪版 Rhino](../ai/ai-rhino-version.md)
-- [AI 說測過了，GH 跑出來不對](../ai/ai-verify.md)
+- [GH 的 Python 套件（No module named 'numpy'）](gh-r-pkg.md)
+- [#load 與 # env: 的路徑](gh-path.md)
+- [Python 3 初始化失敗（failed initialization）](gh-init-failed.md)
+- [AI 不知道的 Rhino 版本](../ai/ai-rhino-version.md)
+- [AI 測試結果的查核](../ai/ai-verify.md)
 
 ## 來源
 

@@ -212,10 +212,10 @@ outputs/
 
 ## 常見狀況
 
-- [寫進 .gitignore 了，檔案還在變更清單](git-still-tracked.md)
-- [密鑰進了 commit 或對話：GH013](git-secret.md)
-- [push 被擋：檔案太大（.3dm、影片放哪）](git-too-large.md)
-- [專案資料夾樣板：README 給人、AGENTS.md 給 AI](../proj/proj-layout.md)
+- [.gitignore 沒生效的檔案](git-still-tracked.md)
+- [commit 裡的密鑰（GH013）](../github/git-secret.md)
+- [push 被擋的大檔案（.3dm、影片）](../github/git-too-large.md)
+- [專案資料夾樣板（README、AGENTS.md）](../proj/proj-layout.md)
 
 ## 來源
 

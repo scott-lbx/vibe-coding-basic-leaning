@@ -3,6 +3,8 @@
 用法（repo 根目錄）：
     python tools/lint_anim.py              # 全部卡片
     python tools/lint_anim.py docs/git/git-commit.md docs/git/git-ignore.md
+    python tools/lint_anim.py --allow-text  # 不比對卡片文字（見最後一項）
+    python tools/lint_anim.py --allow-text docs/git/git-commit.md
 
 檢查：
 - 每張卡一個 <figure class="anim">，放在第一個「## 」標題之前，區塊內沒有空行。
@@ -10,7 +12,8 @@
 - XML 格式正確；data-s／data-at／data-hl 引用的步數不超過步驟數。
 - <use> 用 xlink:href，且圖示存在；箭頭 url(#…) 只用共用箭頭；figure 內不定義 id。
 - 座標與文字寬度不超出 viewBox。
-- 圖以外的卡片文字和 git HEAD 版本完全相同（不准改到審過的文字）。
+- 圖以外的卡片文字和 git HEAD 版本完全相同（不准改到審過的文字）；
+  帶 --allow-text 時略過這一項。
 """
 
 import re
@@ -166,8 +169,8 @@ def check_figure(fig, where, ids, out):
         out.append(f'{where}: 實際操作的 svg 要有 class="vsc"')
 
 
-def check_card(p, ids, out, require):
-    """檢查一張卡。"""
+def check_card(p, ids, out, require, allow_text=False):
+    """檢查一張卡。allow_text 為真時不比對圖以外的文字。"""
     rel = p.relative_to(DOCS).as_posix()
     text = p.read_text(encoding="utf-8")
     figs = FIG.findall(text)
@@ -182,7 +185,7 @@ def check_card(p, ids, out, require):
     if first_h2 >= 0 and body.find('<figure class="anim">') > first_h2:
         out.append(f"{rel}: 動畫要放在第一個「## 」標題之前")
     check_figure(figs[0], rel, ids, out)
-    old = head_text(p)
+    old = None if allow_text else head_text(p)
     if old is not None and strip(old) != strip(text):
         out.append(f"{rel}: 圖以外的文字和 git HEAD 不同（不准改卡片文字）")
     return True
@@ -198,7 +201,8 @@ def strip(text):
 def main():
     """逐張檢查並印出問題。"""
     ids = sprite_ids()
-    args = [Path(a).resolve() for a in sys.argv[1:]]
+    allow_text = "--allow-text" in sys.argv[1:]
+    args = [Path(a).resolve() for a in sys.argv[1:] if a != "--allow-text"]
     cards = args or sorted(
         p
         for p in DOCS.rglob("*.md")
@@ -206,7 +210,7 @@ def main():
     )
     out, done = [], 0
     for p in cards:
-        done += check_card(p, ids, out, require=bool(args))
+        done += check_card(p, ids, out, bool(args), allow_text)
     print(f"檢查 {len(cards)} 張；有動畫 {done} 張；問題 {len(out)} 個")
     for x in out:
         print("  -", x)

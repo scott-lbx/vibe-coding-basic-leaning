@@ -152,9 +152,9 @@ related: [vsc-settings, py-no-module, gh-autocomplete]
 
 ## 常見狀況
 
-- [裝了套件還是黃線或 No module named](../py/py-no-module.md)
-- [VS Code 裡沒有 Rhino 的自動完成](../gh/gh-autocomplete.md)
-- [使用者設定與工作區設定](vsc-settings.md)
+- [找不到套件（No module named）](../py/py-no-module.md)
+- [VS Code 裡的 Rhino 自動完成](../gh/gh-autocomplete.md)
+- [VS Code 使用者設定與工作區設定](vsc-settings.md)
 
 ## 來源
 

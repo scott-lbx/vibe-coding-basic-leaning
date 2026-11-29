@@ -113,11 +113,11 @@ related: [git-commit, git-setup, git-publish, vsc-open-folder]
 <rect class="v-bar" x="200" y="210" width="230.5" height="22"/>
 <rect class="v-code" x="210" y="217" width="60" height="7" rx="2"/>
 <rect class="t-bg" x="200.5" y="232" width="230" height="164"/>
-<text class="t-warn" x="210" y="252">~/my-project</text>
+<text class="t-warn" x="210" y="252">…\my-project</text>
 <rect x="206" y="240" width="96" height="16" rx="3" style="fill:none;stroke:none" stroke-width="2" data-hl="5"/>
-<text class="t-prompt" x="210" y="270">$</text>
-<text class="t" x="222" y="270" data-s="3">git status</text>
-<rect class="t-caret" x="300" y="260" width="7" height="13" data-s="=3"/>
+<text class="t-prompt" x="210" y="270">PS&gt;</text>
+<text class="t" x="238" y="270" data-s="3">git status</text>
+<rect class="t-caret" x="308" y="260" width="7" height="13" data-s="=3"/>
 <g data-s="3" style="fill:#3a3a3a">
 <rect x="210" y="282" width="150" height="8" rx="2"/>
 <rect x="210" y="298" width="120" height="8" rx="2"/>
@@ -179,10 +179,10 @@ related: [git-commit, git-setup, git-publish, vsc-open-folder]
 
 ## 常見狀況
 
-- [開錯資料夾：not a git repository、AI 找不到檔](../win/vsc-open-folder.md)
-- [裝好 Git 先設：版本、編輯器、身分（noreply）](git-setup.md)
-- [commit 了 GitHub 看不到：Publish 與 Sync Changes](git-publish.md)
-- [commit 與歷史（Source Control Graph）](git-commit.md)
+- [開錯資料夾（not a git repository）](../win/vsc-open-folder.md)
+- [Git 安裝與初次設定（版本、編輯器、身分）](git-setup.md)
+- [GitHub 上看不到 commit（Publish、Sync Changes）](../github/git-publish.md)
+- [存成一版（add、commit）](git-commit.md)
 
 ## 來源
 

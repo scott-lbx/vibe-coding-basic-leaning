@@ -2,13 +2,14 @@
 slug: git-detached
 type: problem
 title: "左下只剩代號的 detached 狀態"
-area: git
+area: branch
 rhino: []
-errors: []
+errors:
+  - "HEAD detached at"
 verified: official-doc
 verified_env: ""
 verified_date: ""
-sources: [V2, L1]
+sources: [V2, L1, L5]
 priority: P2
 related: [git-branch, git-commit, git-undo]
 ---
@@ -145,7 +146,17 @@ related: [git-branch, git-commit, git-undo]
 
 ## 你會看到
 
-VS Code 左下角原本顯示 `main`，現在變成一串像 `76ee3ed` 的代號；終端機可能出現 detached HEAD（沒有接在任何 branch 上）字樣（確切字樣未驗證）。
+VS Code 左下角原本顯示 `main`，現在變成一串像 `76ee3ed` 的代號。這時在終端機打 `git status`，會看到 `HEAD detached at` 開頭的一行（detached HEAD：沒有接在任何 branch 上）。下面是用 `git switch --detach v1.1` 切到 tag `v1.1` 的實測輸出：
+
+```text
+$ git switch --detach v1.1
+HEAD is now at 49c7508 合併屋頂
+$ git status
+HEAD detached at v1.1
+nothing to commit, working tree clean
+```
+
+切到 commit 代號時，`at` 後面顯示什麼沒有實測（未驗證）。
 
 ## 原因
 
@@ -164,9 +175,10 @@ git switch -c <新名字>
 
 ## 預防
 
-想看舊版的某個檔，不必切過去；想回到舊版改，先看 [改壞了想回到之前](git-undo.md)。
+想看舊版的某個檔，不必切過去；想回到舊版改，先看 [回到之前的版本](../git/git-undo.md)。
 
 ## 來源
 
 - [V2] VS Code：Source Control history（Graph） — <https://code.visualstudio.com/docs/sourcecontrol/history>（官方）
 - [L1] Git 章草稿實測紀錄（`git switch` 的用法）— 本機草稿
+- [L5] 實測紀錄 `test-logs/git_p2_2026-11-29.log` 第 170–175 行（`git switch --detach v1.1` 後 `git status` 印出 `HEAD detached at v1.1`；Git for Windows 2.46.2，Git Bash）— 本機草稿

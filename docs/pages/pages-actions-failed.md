@@ -213,7 +213,7 @@ workflow（自動建置、部署網站的設定檔）要發布時，repo 的 Pag
 | 訊息關鍵字 | 原因 |
 |---|---|
 | `Get Pages site failed` | Pages 沒開，或 Source 不是 **GitHub Actions** [G29] |
-| `not allowed to deploy to github-pages` | 從 main 以外的分支部署，被 `github-pages` 部署環境擋下（未驗證） |
+| `not allowed to deploy to github-pages` | 從 main 以外的 branch（分支）部署，被 `github-pages` 部署環境擋下（未驗證） |
 | `Resource not accessible by integration` | workflow 少了發布用的權限（未驗證） |
 
 ## 解法

@@ -2,12 +2,12 @@
 slug: git-divergent
 type: problem
 title: "分岔的 branch（divergent branches）"
-area: git
+area: github
 rhino: []
 errors:
   - "You have divergent branches"
 verified: tested
-verified_env: "Git for Windows 2.46.2（Git Bash，本機拋棄式 repo，略過系統 gitconfig、未設 pull.rebase；紀錄 test-logs/git_repro_2026-11-29；照 Git for Windows 安裝預設 pull.rebase=false 時不會出現）"
+verified_env: "Git for Windows 2.46.2（Git Bash）"
 verified_date: 2026-11-29
 sources: [L1]
 priority: P2
@@ -86,7 +86,7 @@ related: [git-rejected, git-conflict, git-setup]
 <rect class="v-frame" x="0.5" y="0.5" width="719" height="419" rx="6"/>
 <rect class="v-bar" x="0.5" y="0.5" width="719" height="30"/>
 <use class="v-icon" xlink:href="#i-terminal" x="12" y="6" width="18" height="18"/>
-<rect class="v-code" x="36" y="11" width="110" height="9" rx="2"/>
+<text x="36" y="20">PowerShell</text>
 <text class="v-dim" x="640" y="20">—</text><text class="v-dim" x="666" y="20">☐</text><text class="v-dim" x="692" y="20">✕</text>
 <rect class="t-bg" x="1" y="31" width="718" height="388"/>
 <text class="t-prompt" x="20" y="70">PS&gt;</text><text class="t" x="48" y="70">git pull</text>
@@ -146,8 +146,8 @@ fatal: Need to specify how to reconcile divergent branches.
 ## 解法
 
 1. 打下面第一行，設成「pull 時自動做一個合併 commit」，和 Git for Windows 的預設相同。
-2. 再打 `git pull`；看到 `Merge made by the 'ort' strategy.` 就是合併好了（實測）；終端機若跳出黑底編輯畫面，見 [嚇人但不是錯](git-harmless.md)。
-3. 出現 `CONFLICT`，照 [文字檔衝突](git-conflict.md) 處理；`.gh` 檔看 [.gh 衝突](git-conflict-gh.md)。
+2. 再打 `git pull`；看到 `Merge made by the 'ort' strategy.` 就是合併好了（實測）；終端機若跳出黑底編輯畫面，見 [無害的警告](../git/git-harmless.md)。
+3. 出現 `CONFLICT`，照 [文字檔衝突](../conflict/git-conflict.md) 處理；`.gh` 檔看 [.gh 檔衝突](../conflict/git-conflict-gh.md)。
 4. 合好之後按 **Sync Changes**（或 `git push`）送上 GitHub。
 
 ```powershell

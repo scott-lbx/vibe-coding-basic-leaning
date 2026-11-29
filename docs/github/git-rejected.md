@@ -2,14 +2,16 @@
 slug: git-rejected
 type: problem
 title: "push 被拒（rejected、fetch first）"
-area: git
+area: github
 rhino: []
 errors:
   - "! [rejected]        main -> main (fetch first)"
   - "error: failed to push some refs to"
   - "hint: Updates were rejected because the remote contains work that you do not"
+  - "! [rejected] main -> main (non-fast-forward)"
+errors_when: "之後的 push"
 verified: tested
-verified_env: "Git for Windows 2.46.2（Git Bash，本機拋棄式 repo）"
+verified_env: "Git for Windows 2.46.2（Git Bash）"
 verified_date: 2026-11-28
 sources: [L1, G20]
 priority: P1
@@ -160,6 +162,8 @@ hint: Updates were rejected because the remote contains work that you do not
 hint: have locally.
 ```
 
+括號裡是 `(non-fast-forward)` 時，是你用 reset 或 rebase 改寫了已經 push 的 commit，一樣會被拒，見[復原的三種方式](../git/git-restore.md)與[重接分支](../branch/git-rebase.md)。
+
 ## 原因
 
 GitHub 上有你電腦裡還沒有的 commit，通常是你在另一台電腦、或在 GitHub 網頁上改過。Git 不讓你直接蓋掉它。
@@ -168,8 +172,8 @@ GitHub 上有你電腦裡還沒有的 commit，通常是你在另一台電腦、
 
 1. 先把手上的修改 commit 起來。
 2. 在 VS Code 的 Source Control 按 **Sync Changes**；終端機的話打 `git pull`。
-3. 沒有衝突：pull 完會自動合併，再按一次 **Sync Changes**（或 `git push`）就上去了；終端機若跳出黑底編輯畫面，見 [嚇人但不是錯](git-harmless.md)。
-4. 出現衝突：照 [文字檔衝突](git-conflict.md) 處理，`.gh` 檔看 [.gh 衝突](git-conflict-gh.md)。
+3. 沒有衝突：pull 完會自動合併，再按一次 **Sync Changes**（或 `git push`）就上去了；終端機若跳出黑底編輯畫面，見 [無害的警告](../git/git-harmless.md)。
+4. 出現衝突：照 [文字檔衝突](../conflict/git-conflict.md) 處理，`.gh` 檔看 [.gh 檔衝突](../conflict/git-conflict-gh.md)。
 
 ```powershell
 git pull

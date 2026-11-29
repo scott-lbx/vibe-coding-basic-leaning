@@ -189,7 +189,7 @@ where.exe git
 
 === "git"
 
-    - 沒裝：照 [裝好 Git 先設](../git/git-setup.md) 裝 Git for Windows，裝完關掉終端機重開，再打 `git --version`。
+    - 沒裝：照 [Git 安裝與初次設定](../git/git-setup.md) 裝 Git for Windows，裝完關掉終端機重開，再打 `git --version`。
     - Git Bash 裡看到 `git: command not found`，處理方式相同。
 
 === "python"
@@ -197,7 +197,7 @@ where.exe git
     - 打 `python` 跳出 Microsoft Store，或出現 `Python was not found`：這句來自 Windows 的佔位捷徑「應用程式執行別名」，不是 Python 本身。
     - 先打 `python --version`；印得出版本，就是已經裝好。
     - `where.exe python` 列出 `WindowsApps` 那一行不一定是假的：用 Python install manager 安裝時，真的 Python 也放在那裡。
-    - 還沒裝：照 [三個 Python 怎麼選](../py/py-three.md) 裝 Python install manager；裝了舊版又被別名搶先，在開始選單搜尋「應用程式執行別名」，把 python.exe 關掉，或調整 PATH 順序。
+    - 還沒裝：照 [三種 Python 與環境工具](../py/py-three.md) 裝 Python install manager；裝了舊版又被別名搶先，在開始選單搜尋「應用程式執行別名」，把 python.exe 關掉，或調整 PATH 順序。
 
     ```powershell
     python --version
@@ -245,7 +245,7 @@ where.exe git
 === "uv"
 
     - 用 winget 裝完 uv，要關掉終端機重開，再打 `uv --version`。
-    - 還是找不到，打 `where.exe uv` 看有沒有列出路徑；用法見 [用 uv 開新專案](../py/py-uv.md)。
+    - 還是找不到，打 `where.exe uv` 看有沒有列出路徑；用法見 [uv 新專案](../py/py-uv.md)。
 
     ```powershell
     winget install --id=astral-sh.uv -e

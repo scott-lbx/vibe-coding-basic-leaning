@@ -140,7 +140,7 @@ AI 不會自己知道你用哪一版 Rhino、哪一版 Grasshopper、Script 元�
 1. 在 Rhino 點 **Help** > **About Rhinoceros**，跳出關於視窗（選單位置未驗證），抄下版本號。
 2. 在規則檔（[AGENTS.md](ai-rules.md)）第一段寫上 Rhino 版本、GH1、Script 元件用的語言（範例如下）。
 3. 照 AI 的寫法跑出錯誤時，把錯誤原文和 Rhino 版本一起貼回給它。
-4. 錯誤原文怎麼複製，見 [元件變紅：錯誤在哪看、怎麼複製給 AI](../gh/gh-script-errors.md)。
+4. 錯誤原文怎麼複製，見 [Script 元件的錯誤訊息](../gh/gh-script-errors.md)。
 
 ```markdown
 ## 環境

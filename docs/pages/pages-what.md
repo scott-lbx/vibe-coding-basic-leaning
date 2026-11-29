@@ -169,10 +169,10 @@ related: [pages-404, pages-actions-failed, pages-stale, pages-images]
 
 ## 常見狀況
 
-- [網站顯示 404](pages-404.md)
-- [部署失敗：Get Pages site failed 等](pages-actions-failed.md)
-- [push 了，網站沒更新](pages-stale.md)
-- [本機正常，網站上破圖](pages-images.md)
+- [網站 404](pages-404.md)
+- [部署失敗（Get Pages site failed）](pages-actions-failed.md)
+- [網站沒更新](pages-stale.md)
+- [網站上的破圖](pages-images.md)
 
 ## 來源
 

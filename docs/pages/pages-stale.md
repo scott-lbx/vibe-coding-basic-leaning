@@ -139,7 +139,7 @@ push 完重新整理網站，內容還是舊的；沒有錯誤訊息。
 1. 到 repo 的 **Actions** 分頁看最上面那次 run（部署跑一次的紀錄）：黃點是還在跑，綠勾是跑完，紅叉是失敗。
 2. 黃點：等它變綠勾再開網站；綠勾了還是舊的，按 ++ctrl+f5++ 強制重新整理（未驗證）。
 3. 紅叉：照 [部署失敗](pages-actions-failed.md) 處理。
-4. 沒有新的 run：push 可能沒上去，照 [commit 了 GitHub 看不到](../git/git-publish.md) 確認；官方範本只在 push 到預設分支（通常是 main）時才部署 [G16]。
+4. 沒有新的 run：push 可能沒上去，照 [GitHub 上看不到 commit](../github/git-publish.md) 確認；官方範本只在 push 到預設的 branch（分支）時才部署，通常是 main [G16]。
 
 ## 來源
 

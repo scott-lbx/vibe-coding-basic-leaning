@@ -7,7 +7,7 @@ rhino: []
 errors:
   - "index.lock': File exists."
 verified: tested
-verified_env: "Git for Windows 2.46.2（Git Bash，本機拋棄式 repo，手動留下 index.lock；紀錄 test-logs/git_repro_2026-11-29）"
+verified_env: "Git for Windows 2.46.2（Git Bash）"
 verified_date: 2026-11-29
 sources: [L1]
 priority: P2
@@ -78,8 +78,9 @@ related: [proj-path, git-commit]
 <svg class="vsc" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 420" role="img" aria-label="終端機：git pull 出現 index.lock File exists，刪掉 .git\index.lock 後重做成功">
 <rect class="v-frame" x="0.5" y="0.5" width="719" height="419" rx="6"/>
 <rect class="v-bar" x="0.5" y="0.5" width="719" height="30"/>
-<use class="v-icon" xlink:href="#i-terminal" x="12" y="6" width="18" height="18"/>
-<rect class="v-code" x="36" y="11" width="110" height="9" rx="2"/>
+<rect x="8" y="4" width="150" height="26" rx="4" style="fill:#ffffff"/>
+<use class="v-icon" xlink:href="#i-terminal" x="16" y="9" width="16" height="16"/>
+<text x="38" y="22">PowerShell</text>
 <text class="v-dim" x="640" y="20">—</text><text class="v-dim" x="666" y="20">☐</text><text class="v-dim" x="692" y="20">✕</text>
 <rect class="t-bg" x="1" y="31" width="718" height="388"/>
 <text class="t-prompt" x="20" y="70">PS&gt;</text><text class="t" x="48" y="70">git pull</text>
@@ -118,7 +119,7 @@ related: [proj-path, git-commit]
 
 ## 你會看到
 
-commit、pull 或切 branch 時失敗，訊息如下（實測）：
+commit、pull 或切 branch（分支）時失敗，訊息如下（實測）：
 
 ```text
 fatal: Unable to create 'C:/.../你的repo/.git/index.lock': File exists.
@@ -139,7 +140,7 @@ Git 做事時會先建一個 `index.lock`（鎖檔，表示「我正在改，別
 1. 先關掉可能正在用這個 repo 的東西：另一個 VS Code 視窗、終端機裡跑到一半的 git、正在動手的 AI 工具，等幾秒再重試一次。
 2. 還是一樣：在 repo 資料夾的終端機打下面的指令，刪掉錯誤訊息裡那個 `index.lock`。
 3. 重做剛剛失敗的操作；這次沒有錯誤就好了。
-4. repo 放在雲端同步資料夾的話，搬到本機資料夾，見 [專案放雲端、中文或太深的路徑](../proj/proj-path.md)。
+4. repo 放在雲端同步資料夾的話，搬到本機資料夾，見 [專案路徑的問題](../proj/proj-path.md)。
 
 ```powershell
 Remove-Item .git\index.lock

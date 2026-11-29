@@ -9,7 +9,7 @@ errors:
   - "*** Please tell me who you are."
   - "fatal: unable to auto-detect email address"
 verified: tested
-verified_env: "Git for Windows 2.46.2（Git Bash，本機拋棄式 repo）"
+verified_env: "Git for Windows 2.46.2（Git Bash）"
 verified_date: 2026-11-28
 sources: [L1, G9, G8]
 priority: P1
@@ -181,7 +181,7 @@ git push
 
 ## 預防
 
-裝好 Git 就照 [裝好 Git 先設](git-setup.md) 設定身分。
+裝好 Git 就照 [Git 安裝與初次設定](git-setup.md) 設定身分。
 
 ## 來源
 

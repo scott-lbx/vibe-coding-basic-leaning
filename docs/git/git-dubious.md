@@ -57,8 +57,9 @@ related: [proj-path, vsc-open-folder]
 <svg class="vsc" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 420" role="img" aria-label="終端機：git status 出現 detected dubious ownership，照訊息建議加 safe.directory 後恢復正常">
 <rect class="v-frame" x="0.5" y="0.5" width="719" height="419" rx="6"/>
 <rect class="v-bar" x="0.5" y="0.5" width="719" height="30"/>
-<use class="v-icon" xlink:href="#i-terminal" x="12" y="6" width="18" height="18"/>
-<rect class="v-code" x="36" y="11" width="110" height="9" rx="2"/>
+<rect x="8" y="4" width="150" height="26" rx="4" style="fill:#ffffff"/>
+<use class="v-icon" xlink:href="#i-terminal" x="16" y="9" width="16" height="16"/>
+<text x="38" y="22">PowerShell</text>
 <text class="v-dim" x="640" y="20">—</text><text class="v-dim" x="666" y="20">☐</text><text class="v-dim" x="692" y="20">✕</text>
 <rect class="t-bg" x="1" y="31" width="718" height="388"/>
 <text class="t-prompt" x="20" y="70">PS&gt;</text><text class="t" x="48" y="70">git status</text>
@@ -119,7 +120,7 @@ git config --global --add safe.directory <repo 路徑>
 
 ## 預防
 
-repo 一律放在自己帳號建立的本機資料夾，見 [專案放雲端、中文或太深的路徑](../proj/proj-path.md)。
+repo 一律放在自己帳號建立的本機資料夾，見 [專案路徑的問題](../proj/proj-path.md)。
 
 ## 來源
 

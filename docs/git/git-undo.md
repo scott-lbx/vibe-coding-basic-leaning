@@ -6,11 +6,11 @@ area: git
 rhino: []
 errors: []
 verified: tested
-verified_env: "Git for Windows 2.46.2（Git Bash，本機拋棄式 repo）"
+verified_env: "Git for Windows 2.46.2（Git Bash）"
 verified_date: 2026-11-28
 sources: [L1, V4, G28, A2, L4]
 priority: P1
-related: [git-commit, git-branch, git-publish]
+related: [git-commit, git-restore, git-branch, git-publish]
 ---
 
 # 回到之前的版本
@@ -166,7 +166,7 @@ related: [git-commit, git-branch, git-publish]
 1. **還沒 commit**：在 Source Control 的 Changes 清單，滑鼠移到檔名上，按出現的 **Discard Changes** 圖示；會跳確認框，按下去改動就消失、救不回，看清楚檔名再按。
 2. **已經 commit**：在 Source Control Graph（歷史圖）對那個壞掉的 commit 按右鍵找 **Revert**（選單名稱未驗證），或在終端機先用 `git log --oneline` 找它的代號（一串 7 碼英數字），再打下面的 `git revert`；Git 會多加一筆「反向」commit 把它抵銷，舊歷史不會被刪，已經 push 過也安全。
 3. 再打一次 `git log --oneline`，最上面一行出現 `Revert "…"` 就表示成功，再按 **Sync Changes** 送上 GitHub。
-4. 想把 commit 整個刪掉、或上面兩招都不對：不要自己動歷史，找人或請 AI 協助，並把 `git log --oneline` 的輸出貼給對方看。
+4. 想把 commit 整個刪掉、或上面兩招都不對：先看[復原的三種方式](git-restore.md)的 reset（只用在還沒 push 的 commit），不確定就找人或請 AI 協助，並把 `git log --oneline` 的輸出貼給對方看。
 
 ```powershell
 git log --oneline
@@ -189,7 +189,7 @@ $ git log --oneline -3
 
 ## 預防
 
-叫 AI 動手之前先 commit 一次，或開一條 [branch](git-branch.md) 讓它在支線上改。
+叫 AI 動手之前先 commit 一次，或開一條 branch（分支，見[分支](../branch/git-branch.md)）讓它在上面改。
 
 ## 來源
 

@@ -16,7 +16,7 @@ title: Python 環境
 
 ## 常見狀況
 
-依畫面或錯誤訊息查找。
+依畫面或錯誤訊息查找；錯誤原文可以到[錯誤訊息總表](../errors.md)搜尋。
 
 - [套件編譯失敗（Microsoft Visual C++ 14.0）](py-build-failed.md)
 - [找不到套件（No module named）](py-no-module.md)

@@ -173,9 +173,9 @@ Item／List／Tree Access 就是「這個輸入端一次拿一個值、一串、
 
 ## 常見狀況
 
-- [元件變紅：錯誤在哪看、怎麼複製給 AI](gh-script-errors.md)
-- [在 VS Code 改了，GH 結果沒變](gh-unchanged.md)
-- [GH 的 Python 說 No module named 'numpy'](gh-r-pkg.md)
+- [Script 元件的錯誤訊息](gh-script-errors.md)
+- [VS Code 修改沒反映到 GH](gh-unchanged.md)
+- [GH 的 Python 套件（No module named 'numpy'）](gh-r-pkg.md)
 
 ## 來源
 

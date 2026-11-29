@@ -8,8 +8,8 @@ parts:
     chapters:
       - area: win
         title: 終端機與 VS Code
-        desc: 三種終端機、VS Code 擴充套件與設定。
-        lessons: [win-terminal, vsc-extensions, vsc-settings]
+        desc: 開始之前的準備、三種終端機、VS Code 擴充套件與設定。
+        lessons: [win-start, win-terminal, vsc-extensions, vsc-settings]
       - area: proj
         title: 專案資料夾
         desc: 專案資料夾樣板：README 給人、AGENTS.md 給 AI。
@@ -19,12 +19,20 @@ parts:
         desc: 三種 Python、uv 新專案、conda。
         lessons: [py-three, py-uv, py-conda]
   - title: 版本管理與發布
-    desc: Git 版本管理、GitHub 備份與共用、GitHub Pages 網站。
+    desc: 本機的 Git、GitHub 同步、分支與協作，以及 GitHub Pages 網站。
     chapters:
       - area: git
-        title: Git 與 GitHub
-        desc: repo、commit、.gitignore、branch 與共用。
-        lessons: [git-what, git-setup, git-commit, git-ignore, git-branch, github-share]
+        title: Git 基礎
+        desc: repo、commit、檔案狀態、歷史與復原。
+        lessons: [git-what, git-setup, git-init, git-commit, git-status, git-log, git-ignore, git-restore]
+      - area: github
+        title: GitHub 同步
+        desc: remote、第一次上傳、push、pull、clone 與 tag。
+        lessons: [github-remote, github-first-upload, github-push, github-pull, github-clone, git-tag]
+      - area: branch
+        title: 分支與協作
+        desc: branch、merge、stash、Pull Request、fork，以及 rebase、worktree、cherry-pick。
+        lessons: [git-branch, git-merge, git-stash, github-share, github-fork, git-rebase, git-worktree, git-cherry-pick]
       - area: pages
         title: 網站發布
         desc: GitHub Pages 的網址、公開範圍與發布來源。
@@ -40,3 +48,10 @@ parts:
         title: AI 工具
         desc: 三種 AI 工具形式、權限模式與規則檔。
         lessons: [ai-forms, ai-permissions, ai-rules]
+  - title: 進階
+    desc: 讀完前三部之後再看的主題。
+    chapters:
+      - area: conflict
+        title: Git 衝突處理
+        desc: 衝突的成因、merge 與 rebase 的衝突、stash 的衝突、二進位檔與預防。
+        lessons: [conflict-why, conflict-merge, conflict-rebase, conflict-stash, conflict-prevent]

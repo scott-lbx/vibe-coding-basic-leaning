@@ -1,0 +1,175 @@
+### git version
+git version 2.46.2.windows.1
+
+### 1 git log：完整歷史，新的在最上面
+$ git log -2
+commit 49c7508d48abebdacec25fc4dc9273d2a8edf3ad
+Merge: c21c8d7 78a6186
+Author: tester <tester@example.invalid>
+Date:   Sun Nov 29 10:00:00 2026 +0800
+
+    合併屋頂
+
+commit c21c8d71d38730124d4e86df02fc2855b16b18dc
+Author: tester <tester@example.invalid>
+Date:   Sun Nov 29 10:00:00 2026 +0800
+
+    更新專案說明
+
+$ git log（只看前 4 行）
+commit 49c7508d48abebdacec25fc4dc9273d2a8edf3ad
+Merge: c21c8d7 78a6186
+Author: tester <tester@example.invalid>
+Date:   Sun Nov 29 10:00:00 2026 +0800
+
+### 2 git log --oneline：一行一筆
+$ git log --oneline
+49c7508 合併屋頂
+c21c8d7 更新專案說明
+78a6186 試做屋頂
+90a4054 加入柱網
+3e193f9 初始版本
+--- 終端機上會自動加 branch／tag 名稱，等於加 --decorate：
+$ git log --oneline --decorate
+49c7508 (HEAD -> main) 合併屋頂
+c21c8d7 更新專案說明
+78a6186 (try-roof) 試做屋頂
+90a4054 (origin/main) 加入柱網
+3e193f9 初始版本
+
+### 3 git log --oneline --graph：畫出分岔與合併
+$ git log --oneline --graph
+*   49c7508 合併屋頂
+|\  
+| * 78a6186 試做屋頂
+* | c21c8d7 更新專案說明
+|/  
+* 90a4054 加入柱網
+* 3e193f9 初始版本
+$ git log --oneline --graph --decorate
+*   49c7508 (HEAD -> main) 合併屋頂
+|\  
+| * 78a6186 (try-roof) 試做屋頂
+* | c21c8d7 更新專案說明
+|/  
+* 90a4054 (origin/main) 加入柱網
+* 3e193f9 初始版本
+
+### 4 git show <代號>：一筆 commit 改了什麼
+$ git show c21c8d7
+commit c21c8d71d38730124d4e86df02fc2855b16b18dc
+Author: tester <tester@example.invalid>
+Date:   Sun Nov 29 10:00:00 2026 +0800
+
+    更新專案說明
+
+diff --git a/README.md b/README.md
+index 83c5cad..5f7c520 100644
+--- a/README.md
++++ b/README.md
+@@ -1 +1 @@
+-第一版
++第二版
+
+$ git show --stat c21c8d7
+commit c21c8d71d38730124d4e86df02fc2855b16b18dc
+Author: tester <tester@example.invalid>
+Date:   Sun Nov 29 10:00:00 2026 +0800
+
+    更新專案說明
+
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+### 5 分頁畫面（less）：按 q 離開
+$ less --help | grep -i "exit"
+  q  :q  Q  :Q  ZZ     Exit.
+                  Exit less in response to ctrl-C.
+                --exit-follow-on-close
+                  Exit F command on a pipe when writer closes pipe.
+                  Display a message if preprocessor exits with an error status.
+$ git --no-pager log --oneline -1
+49c7508 合併屋頂
+
+### 6 git tag v1.0：輕量 tag（只是名字）
+$ git tag v1.0
+$ git tag v1.0（同名再建一次）
+fatal: tag 'v1.0' already exists
+
+### 7 git tag -a：附註 tag（有作者、日期、說明）
+$ git tag -a v1.1 -m "期中交件"
+$ git tag
+v1.0
+v1.1
+$ git log --oneline --decorate -3
+49c7508 (HEAD -> main, tag: v1.1, tag: v1.0) 合併屋頂
+c21c8d7 更新專案說明
+78a6186 (try-roof) 試做屋頂
+$ git show v1.1 --stat
+tag v1.1
+Tagger: tester <tester@example.invalid>
+Date:   Sun Nov 29 10:00:00 2026 +0800
+
+期中交件
+
+commit 49c7508d48abebdacec25fc4dc9273d2a8edf3ad
+Merge: c21c8d7 78a6186
+Author: tester <tester@example.invalid>
+Date:   Sun Nov 29 10:00:00 2026 +0800
+
+    合併屋頂
+
+ roof.txt | 1 +
+ 1 file changed, 1 insertion(+)
+$ git show v1.0 --stat（輕量 tag 沒有 Tagger 那幾行）
+commit 49c7508d48abebdacec25fc4dc9273d2a8edf3ad
+Merge: c21c8d7 78a6186
+Author: tester <tester@example.invalid>
+
+### 8 一般 push 不會帶 tag
+$ git push
+To ../remote.git
+   90a4054..49c7508  main -> main
+$ git ls-remote --tags origin
+（沒有輸出：遠端還沒有任何 tag）
+
+### 9 git push origin v1.0：只推一個 tag
+$ git push origin v1.0
+To ../remote.git
+ * [new tag]         v1.0 -> v1.0
+$ git ls-remote --tags origin
+49c7508d48abebdacec25fc4dc9273d2a8edf3ad	refs/tags/v1.0
+
+### 10 git push origin --tags：推全部 tag
+$ git push origin --tags
+To ../remote.git
+ * [new tag]         v1.1 -> v1.1
+$ git ls-remote --tags origin
+49c7508d48abebdacec25fc4dc9273d2a8edf3ad	refs/tags/v1.0
+bfb5326153f501b9548c230c39419cd35aafee52	refs/tags/v1.1
+49c7508d48abebdacec25fc4dc9273d2a8edf3ad	refs/tags/v1.1^{}
+
+### 11 git tag -d：只刪本機的 tag
+$ git tag -d v2.0-test
+Deleted tag 'v2.0-test' (was 49c7508)
+$ git tag -d v1.0
+Deleted tag 'v1.0' (was 49c7508)
+$ git tag
+v1.1
+$ git ls-remote --tags origin（遠端的 v1.0 還在）
+49c7508d48abebdacec25fc4dc9273d2a8edf3ad	refs/tags/v1.0
+bfb5326153f501b9548c230c39419cd35aafee52	refs/tags/v1.1
+49c7508d48abebdacec25fc4dc9273d2a8edf3ad	refs/tags/v1.1^{}
+$ git push origin --delete v1.0
+To ../remote.git
+ - [deleted]         v1.0
+$ git ls-remote --tags origin
+bfb5326153f501b9548c230c39419cd35aafee52	refs/tags/v1.1
+49c7508d48abebdacec25fc4dc9273d2a8edf3ad	refs/tags/v1.1^{}
+
+### 12 切到 tag 看舊版：變成 detached HEAD
+$ git switch --detach v1.1
+HEAD is now at 49c7508 合併屋頂
+$ git status
+HEAD detached at v1.1
+nothing to commit, working tree clean

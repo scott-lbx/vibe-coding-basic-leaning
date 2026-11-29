@@ -1,0 +1,193 @@
+### git version
+git version 2.46.2.windows.1
+
+### M1 fast-forward：main 沒有新 commit，直接前進
+$ git switch main
+Switched to branch 'main'
+$ git merge ai-try
+Updating 3e193f9..4b2da5f
+Fast-forward
+ notes.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 notes.txt
+$ git log --oneline --graph
+* 4b2da5f 加入筆記
+* 3e193f9 初始版本
+
+### M2 兩邊都有新 commit：產生合併 commit
+$ git merge --no-edit layout
+Merge made by the 'ort' strategy.
+ layout.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 layout.txt
+$ git log --oneline --graph
+*   7788317 Merge branch 'layout'
+|\  
+| * 76e7774 調整版面
+* | 008b787 主線修正
+|/  
+* 4b2da5f 加入筆記
+* 3e193f9 初始版本
+
+### M3 --no-ff：就算能直接前進也產生合併 commit
+$ git merge --no-ff --no-edit small
+Merge made by the 'ort' strategy.
+ small.txt | 1 +
+ 1 file changed, 1 insertion(+)
+ create mode 100644 small.txt
+$ git log --oneline --graph -3
+*   53763d1 Merge branch 'small'
+|\  
+| * 4cef9f2 小改動
+|/  
+*   7788317 Merge branch 'layout'
+|\  
+
+### M4 同一行兩邊都改：衝突，用 --abort 回到合併前
+$ git merge clash
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Automatic merge failed; fix conflicts and then commit the result.
+$ git status --short
+UU README.md
+$ git merge --abort
+$ git status --short
+--- README.md 內容：
+主線改的第一行
+
+### S1 有修改沒 commit，切分支被擋
+$ git switch other
+error: Your local changes to the following files would be overwritten by checkout:
+	README.md
+Please commit your changes or stash them before you switch branches.
+Aborting
+
+### S2 stash push -m：先收起來，工作資料夾變乾淨
+$ git stash push -m "寫到一半的說明"
+Saved working directory and index state On main: 寫到一半的說明
+$ git status --short
+$ git stash list
+stash@{0}: On main: 寫到一半的說明
+$ git switch other
+Switched to branch 'other'
+$ git switch main
+Switched to branch 'main'
+
+### S3 stash pop：拿回來，並從清單刪掉
+$ git stash pop
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+Dropped refs/stash@{0} (27b4607a39f45468d3eed7dfe91931b50a59f7d6)
+$ git stash list
+--- README.md 內容：
+寫到一半
+
+### S4 stash apply：拿回來但清單留著，再用 drop 刪
+$ git stash apply
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+$ git stash list
+stash@{0}: On main: 第二次收起
+$ git stash drop
+Dropped refs/stash@{0} (51c0687ba39ec05d30014f93f7e8fdcd68f84e82)
+$ git stash list
+
+### S5 新檔（untracked）預設不收，要加 -u
+$ git stash push -m "只有新檔"
+No local changes to save
+$ git stash push -u -m "連新檔一起"
+Saved working directory and index state On main: 連新檔一起
+$ git status --short
+$ git stash pop
+Already up to date.
+On branch main
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	draft.txt
+
+nothing added to commit but untracked files present (use "git add" to track)
+Dropped refs/stash@{0} (5220d041749e5661b62dd09d499114057edbc8c7)
+
+### S6 pop 時同一個檔被改過：衝突，stash 留在清單
+$ git stash pop
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+On branch main
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+The stash entry is kept in case you need it again.
+$ git stash list
+stash@{0}: On main: 收起來的修改
+$ git status --short
+UU README.md
+--- 手動解完衝突：留收起來的版本
+$ git add README.md
+$ git stash drop
+Dropped refs/stash@{0} (ecc3cd99975f9f4f57fb9fbac7d1f166edad2d80)
+$ git stash list
+
+### C1 只要支線上「修正錯字」那一筆
+$ git log --oneline ai-try
+da6c002 修正錯字
+df74452 試新版面
+3e193f9 初始版本
+$ git cherry-pick da6c002
+[main 2358f62] 修正錯字
+ Date: Sun Nov 29 10:00:00 2026 +0800
+ 1 file changed, 1 insertion(+)
+ create mode 100644 typo.txt
+$ git log --oneline
+2358f62 修正錯字
+3e193f9 初始版本
+$ ls
+README.md
+typo.txt
+
+### C2 衝突：--abort 放棄
+$ git cherry-pick e97935a
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+error: could not apply e97935a... 支線改 README
+hint: After resolving the conflicts, mark them with
+hint: "git add/rm <pathspec>", then run
+hint: "git cherry-pick --continue".
+hint: You can instead skip this commit with "git cherry-pick --skip".
+hint: To abort and get back to the state before "git cherry-pick",
+hint: run "git cherry-pick --abort".
+hint: Disable this message with "git config advice.mergeConflict false"
+$ git status --short
+UU README.md
+$ git cherry-pick --abort
+$ git log --oneline -1
+ebff3a1 主線改 README
+--- README.md 內容：
+主線改的第一行
+
+### C3 衝突：解完後 add，再 --continue
+$ git cherry-pick e97935a
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+error: could not apply e97935a... 支線改 README
+--- 手動解完衝突：留支線的版本
+$ git add README.md
+$ git cherry-pick --continue --no-edit
+[main 9cb6126] 支線改 README
+ Date: Sun Nov 29 10:00:00 2026 +0800
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --oneline -2
+9cb6126 支線改 README
+ebff3a1 主線改 README

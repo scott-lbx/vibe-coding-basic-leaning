@@ -11,9 +11,11 @@ not_in_nav = "/_*.md"
 nav = [
   { "首頁" = "index.md" },
   { "錯誤訊息總表" = "errors.md" },
+  { "Git 指令總表" = "git-commands.md" },
   { "第一部　基本工具" = [
     { "1　終端機與 VS Code" = [
       "win/index.md",
+      { "開始之前的準備（VS Code、終端機、GitHub 帳號）" = "win/win-start.md" },
       { "三種終端機（PowerShell、cmd、Git Bash）" = "win/win-terminal.md" },
       { "VS Code 擴充套件（Python、C# Dev Kit）" = "win/vsc-extensions.md" },
       { "VS Code 使用者設定與工作區設定" = "win/vsc-settings.md" },
@@ -45,36 +47,60 @@ nav = [
     ] },
   ] },
   { "第二部　版本管理與發布" = [
-    { "4　Git 與 GitHub" = [
+    { "4　Git 基礎" = [
       "git/index.md",
       { "Git、GitHub 與 VS Code 的分工" = "git/git-what.md" },
-      { "Git 初次設定（版本、編輯器、noreply 身分）" = "git/git-setup.md" },
-      { "commit 與歷史（Source Control Graph）" = "git/git-commit.md" },
+      { "Git 安裝與初次設定（版本、編輯器、身分）" = "git/git-setup.md" },
+      { "建立 repo（init）" = "git/git-init.md" },
+      { "存成一版（add、commit）" = "git/git-commit.md" },
+      { "檔案狀態與差異（status、diff）" = "git/git-status.md" },
+      { "commit 歷史查詢（log、show）" = "git/git-log.md" },
       { ".gitignore 排除清單" = "git/git-ignore.md" },
-      { "branch 支線" = "git/git-branch.md" },
-      { "repo 共用與 Pull Request" = "git/github-share.md" },
+      { "復原的三種方式（restore、reset、revert）" = "git/git-restore.md" },
       { "常見狀況" = [
-        { "文字檔衝突（<<<<<<< 與 =======）" = "git/git-conflict.md" },
-        { ".gh 檔衝突（Cannot merge binary files）" = "git/git-conflict-gh.md" },
-        { "第一次 push 失敗（src refspec、unrelated histories）" = "git/git-first-push.md" },
-        { "push 登入問題" = "git/git-login.md" },
-        { "GitHub 上看不到 commit（Publish、Sync Changes）" = "git/git-publish.md" },
-        { "push 被拒（rejected、fetch first）" = "git/git-rejected.md" },
-        { "找不到遠端 repo（Repository not found）" = "git/git-repo-not-found.md" },
-        { "commit 裡的密鑰（GH013）" = "git/git-secret.md" },
         { ".gitignore 沒生效的檔案" = "git/git-still-tracked.md" },
         { "回到之前的版本" = "git/git-undo.md" },
         { "Git 身分未設定（Please tell me who you are）" = "git/git-who.md" },
-        { "左下只剩代號的 detached 狀態" = "git/git-detached.md" },
-        { "分岔的 branch（divergent branches）" = "git/git-divergent.md" },
         { "repo 擁有者不符（dubious ownership）" = "git/git-dubious.md" },
         { "無害的警告（CRLF、檔名代碼、黑底編輯器）" = "git/git-harmless.md" },
         { "殘留的鎖檔（index.lock）" = "git/git-index-lock.md" },
-        { "pull 前沒存的修改（would be overwritten）" = "git/git-overwritten.md" },
-        { "push 被擋的大檔案（.3dm、影片）" = "git/git-too-large.md" },
       ] },
     ] },
-    { "5　網站發布" = [
+    { "5　GitHub 同步" = [
+      "github/index.md",
+      { "遠端 repo（remote）" = "github/github-remote.md" },
+      { "第一次上傳到 GitHub（新 repo、push -u）" = "github/github-first-upload.md" },
+      { "上傳 commit（push）" = "github/github-push.md" },
+      { "下載更新（fetch、pull）" = "github/github-pull.md" },
+      { "複製 repo（clone）" = "github/github-clone.md" },
+      { "版本標籤（tag）" = "github/git-tag.md" },
+      { "常見狀況" = [
+        { "第一次 push 失敗（src refspec、unrelated histories）" = "github/git-first-push.md" },
+        { "push 登入問題" = "github/git-login.md" },
+        { "GitHub 上看不到 commit（Publish、Sync Changes）" = "github/git-publish.md" },
+        { "push 被拒（rejected、fetch first）" = "github/git-rejected.md" },
+        { "找不到遠端 repo（Repository not found）" = "github/git-repo-not-found.md" },
+        { "commit 裡的密鑰（GH013）" = "github/git-secret.md" },
+        { "分岔的 branch（divergent branches）" = "github/git-divergent.md" },
+        { "pull 前沒存的修改（would be overwritten）" = "github/git-overwritten.md" },
+        { "push 被擋的大檔案（.3dm、影片）" = "github/git-too-large.md" },
+      ] },
+    ] },
+    { "6　分支與協作" = [
+      "branch/index.md",
+      { "分支（branch）" = "branch/git-branch.md" },
+      { "合併分支（merge）" = "branch/git-merge.md" },
+      { "暫存修改（stash）" = "branch/git-stash.md" },
+      { "repo 共用與 Pull Request" = "branch/github-share.md" },
+      { "別人 repo 的複本（fork）" = "branch/github-fork.md" },
+      { "重接分支（rebase）" = "branch/git-rebase.md" },
+      { "多個工作資料夾（worktree）" = "branch/git-worktree.md" },
+      { "挑選單一 commit（cherry-pick）" = "branch/git-cherry-pick.md" },
+      { "常見狀況" = [
+        { "左下只剩代號的 detached 狀態" = "branch/git-detached.md" },
+      ] },
+    ] },
+    { "7　網站發布" = [
       "pages/index.md",
       { "GitHub Pages 基本設定（網址、公開、發布來源）" = "pages/pages-what.md" },
       { "常見狀況" = [
@@ -86,7 +112,7 @@ nav = [
     ] },
   ] },
   { "第三部　GH Script 元件與 AI 協作" = [
-    { "6　GH Script 元件" = [
+    { "8　GH Script 元件" = [
       "gh/index.md",
       { "Rhino 8 的 Script 執行環境" = "gh/gh-runtime.md" },
       { "Script 元件基本操作" = "gh/gh-script.md" },
@@ -101,7 +127,7 @@ nav = [
         { "VS Code 修改沒反映到 GH" = "gh/gh-unchanged.md" },
       ] },
     ] },
-    { "7　AI 工具" = [
+    { "9　AI 工具" = [
       "ai/index.md",
       { "三種 AI 工具形式（網頁對話、IDE、CLI）" = "ai/ai-forms.md" },
       { "AI 權限模式與 Plan 模式" = "ai/ai-permissions.md" },
@@ -114,6 +140,20 @@ nav = [
         { "bash 指令與 PowerShell" = "ai/ai-shell.md" },
         { "AI 用量上限" = "ai/ai-usage.md" },
         { "AI 測試結果的查核" = "ai/ai-verify.md" },
+      ] },
+    ] },
+  ] },
+  { "第四部　進階" = [
+    { "10　Git 衝突處理" = [
+      "conflict/index.md",
+      { "衝突的成因（CONFLICT）" = "conflict/conflict-why.md" },
+      { "merge 衝突的處理（Merge Editor、merge --abort）" = "conflict/conflict-merge.md" },
+      { "rebase 衝突的處理（continue、skip、abort）" = "conflict/conflict-rebase.md" },
+      { "stash 的衝突（stash pop）" = "conflict/conflict-stash.md" },
+      { "衝突的預防" = "conflict/conflict-prevent.md" },
+      { "常見狀況" = [
+        { "文字檔衝突（<<<<<<< 與 =======）" = "conflict/git-conflict.md" },
+        { ".gh 檔衝突（Cannot merge binary files）" = "conflict/git-conflict-gh.md" },
       ] },
     ] },
   ] },

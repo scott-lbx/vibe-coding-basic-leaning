@@ -16,7 +16,7 @@
   {% else %}
     <span class="chip chip-untested">未實測</span>
   {% endif %}
-  {% if m.priority == "P2" %}<span class="chip chip-p2">次要</span>{% endif %}
+  {% if m.type == "problem" and m.priority == "P2" %}<span class="chip chip-p2">次要</span>{% endif %}
 </div>
 {% endmacro %}
 {% if m.type and "</h1>" in page.content %}

@@ -1,0 +1,122 @@
+### git version
+git version 2.46.2.windows.1
+
+### 1 準備：feature 上兩筆 commit，main 之後又多一筆
+$ git log --oneline --graph --all
+* 641dade 加入門
+* 47caff9 加入窗戶
+| * dc0df0c 更新說明
+|/  
+* 3e193f9 初始版本
+
+### 2 對照：用 merge 把 main 併進來（在複本 feature-m 上做）
+$ git merge --no-edit main
+Merge made by the 'ort' strategy.
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --oneline --graph
+*   67cdb04 Merge branch 'main' into feature-m
+|\  
+| * dc0df0c 更新說明
+* | 641dade 加入門
+* | 47caff9 加入窗戶
+|/  
+* 3e193f9 初始版本
+
+### 3 git rebase main：把 feature 的 commit 改接到最新的 main 後面
+$ git rebase main
+Rebasing (1/2)
+Rebasing (2/2)
+
+Successfully rebased and updated refs/heads/feature.
+$ git log --oneline --graph
+* 8c148ec 加入門
+* 4fc4b4f 加入窗戶
+* dc0df0c 更新說明
+* 3e193f9 初始版本
+
+### 4 feature 已經 push 過：rebase 後直接 push 會被拒
+$ git status
+On branch feature
+Your branch and 'origin/feature' have diverged,
+and have 3 and 2 different commits each, respectively.
+  (use "git pull" if you want to integrate the remote branch with yours)
+
+nothing to commit, working tree clean
+$ git push
+To ../remote.git
+ ! [rejected]        feature -> feature (non-fast-forward)
+error: failed to push some refs to '../remote.git'
+
+### 5 git pull --rebase：別人先 push，你的 commit 接到他的後面
+$ git pull --rebase
+From ../remote
+   dc0df0c..a52312d  main       -> origin/main
+Rebasing (1/1)
+
+Successfully rebased and updated refs/heads/main.
+$ git log --oneline --graph
+* 27e815a 我的修改
+* a52312d 別人的修改
+* dc0df0c 更新說明
+* 3e193f9 初始版本
+
+### 6 rebase 衝突：同一行兩邊都改；--abort 回到 rebase 前
+$ git rebase main
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Rebasing (1/1)
+error: could not apply 1c93342... 屋頂改紅
+Could not apply 1c93342... 屋頂改紅
+$ git status --short
+UU README.md
+$ git rebase --abort
+$ git log --oneline -1
+1c93342 屋頂改紅
+
+### 7 git worktree add：同一個 repo 開第二個資料夾，放 ai-try 分支
+$ git worktree add ../a-ai ai-try
+Preparing worktree (checking out 'ai-try')
+HEAD is now at 71e25f3 屋頂改藍
+$ git worktree list
+<tmp>/a     71e25f3 [main]
+<tmp>/a-ai  71e25f3 [ai-try]
+$ ls ..
+a
+a-ai
+b
+gitconfig
+remote.git
+
+### 8 在第二個資料夾 commit，原本的資料夾馬上看得到這筆
+$ git branch --show-current
+ai-try
+$ git log --oneline -1 ai-try   （在原本的資料夾 a 看）
+34c169f AI 改的
+$ ls ai.txt   （a 的檔案不受影響）
+ls: cannot access 'ai.txt': No such file or directory
+
+### 9 同一條分支不能同時在兩個 worktree
+$ git switch ai-try   （在 a 裡）
+fatal: 'ai-try' is already used by worktree at '<tmp>/a-ai'
+$ git worktree add ../a-main2 main
+Preparing worktree (checking out 'main')
+fatal: 'main' is already used by worktree at '<tmp>/a'
+
+### 10 git worktree remove：有沒存的修改會被擋
+$ git worktree remove ../a-ai
+fatal: '../a-ai' contains modified or untracked files, use --force to delete it
+$ git worktree remove ../a-ai   （清乾淨後）
+$ git worktree list
+<tmp>/a  71e25f3 [main]
+$ git branch
+  ai-try
+  feature
+  feature-m
+* main
+  roof
+$ ls ..
+a
+b
+gitconfig
+remote.git

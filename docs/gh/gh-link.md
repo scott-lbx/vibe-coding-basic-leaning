@@ -10,12 +10,12 @@ verified_env: ""
 verified_date: ""
 sources: [L2, RH4, RH6, RH9]
 priority: P1
-related: [gh-path, gh-unchanged, gh-r-pkg, gh-autocomplete, gh-rhinocode]
+related: [gh-path, gh-unchanged, gh-r-pkg, gh-autocomplete, gh-rhinocode, git-what, git-ignore, git-conflict-gh]
 ---
 
 # VS Code 與 GH 的連接
 
-**程式碼放 repo 用 VS Code 寫；Script 元件只留載入那幾行，指到同一個檔。**
+**程式碼放 repo（被 Git 記錄的資料夾），用 VS Code 寫；Script 元件只留載入那幾行，指到同一個檔。**
 
 <figure class="anim">
 <div class="anim-view" data-label="簡易觀念">
@@ -150,6 +150,7 @@ related: [gh-path, gh-unchanged, gh-r-pkg, gh-autocomplete, gh-rhinocode]
 
 | 要接什麼 | C# | Python |
 |---|---|---|
+| 程式碼放哪 | repo 資料夾，見 [Git、GitHub 與 VS Code 的分工](../git/git-what.md) | 同左 |
 | 自己的程式碼 | `#load "絕對路徑"`（[路徑寫法](gh-path.md)） | `# env: 資料夾`＋`import`（[路徑寫法](gh-path.md)） |
 | 外部套件 | `#r "nuget: 名稱, 版本"`（NuGet：C# 的套件庫）[RH9] | `#r:`、`#venv:`（[套件](gh-r-pkg.md)） |
 | VS Code 自動完成 | 見 [自動完成](gh-autocomplete.md) | 見 [自動完成](gh-autocomplete.md) |
@@ -175,10 +176,12 @@ related: [gh-path, gh-unchanged, gh-r-pkg, gh-autocomplete, gh-rhinocode]
 
 ## 常見狀況
 
-- [#load、# env: 找不到檔：路徑寫法](gh-path.md)
-- [在 VS Code 改了，GH 結果沒變](gh-unchanged.md)
-- [GH 的 Python 說 No module named 'numpy'](gh-r-pkg.md)
-- [VS Code 裡沒有 Rhino 的自動完成](gh-autocomplete.md)
+- [#load 與 # env: 的路徑](gh-path.md)
+- [VS Code 修改沒反映到 GH](gh-unchanged.md)
+- [GH 的 Python 套件（No module named 'numpy'）](gh-r-pkg.md)
+- [VS Code 裡的 Rhino 自動完成](gh-autocomplete.md)
+- [.gitignore 排除清單](../git/git-ignore.md)（.gh 檔進 Git、備份檔不進）
+- [.gh 檔衝突（Cannot merge binary files）](../conflict/git-conflict-gh.md)（兩個人都改了同一個 .gh）
 
 ## 來源
 

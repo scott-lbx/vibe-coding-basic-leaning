@@ -132,8 +132,8 @@ rhinocode script C:\gh-projects\my-project\src\test.py
 
 ## 常見狀況
 
-- [打指令說找不到：git、python、pip、claude、uv](../win/win-not-found.md)
-- [VS Code 和 GH 怎麼接（總覽）](gh-link.md)
+- [找不到指令（git、python、pip、claude、uv）](../win/win-not-found.md)
+- [VS Code 與 GH 的連接](gh-link.md)
 
 ## 來源
 

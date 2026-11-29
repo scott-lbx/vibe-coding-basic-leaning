@@ -1,0 +1,204 @@
+### git version
+git version 2.46.2.windows.1
+$ git log --oneline --graph --all
+* a72005d 面積改 120
+* dc1220c 改成 6 層
+| * 9a26a53 面積改 150
+| * 214963f 改成 8 層
+|/  
+* f15295e 初始版本
+
+### 1 對照：在 feature 上 git merge main，HEAD 那半是 feature 自己的
+$ git merge main
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Auto-merging notes.txt
+CONFLICT (content): Merge conflict in notes.txt
+Automatic merge failed; fix conflicts and then commit the result.
+--- README.md 內容：
+<<<<<<< HEAD
+樓層數：6
+=======
+樓層數：8
+>>>>>>> main
+$ git merge --abort
+
+### 2 在 feature 上 git rebase main：第一筆就停下
+$ git rebase main
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+Rebasing (1/2)
+error: could not apply dc1220c... 改成 6 層
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+hint: Disable this message with "git config advice.mergeConflict false"
+Could not apply dc1220c... 改成 6 層
+$ git status
+interactive rebase in progress; onto 9a26a53
+Last command done (1 command done):
+   pick dc1220c 改成 6 層
+Next command to do (1 remaining command):
+   pick a72005d 面積改 120
+  (use "git rebase --edit-todo" to view and edit)
+You are currently rebasing branch 'feature' on '9a26a53'.
+  (fix conflicts and then run "git rebase --continue")
+  (use "git rebase --skip" to skip this patch)
+  (use "git rebase --abort" to check out the original branch)
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+--- README.md 內容（HEAD 那半變成 main 的 8）：
+<<<<<<< HEAD
+樓層數：8
+=======
+樓層數：6
+>>>>>>> dc1220c (改成 6 層)
+
+### 3 還沒解完就 --continue
+$ git rebase --continue
+README.md: needs merge
+You must edit all merge conflicts and then
+mark them as resolved using git add
+
+### 4 解完 README.md、git add、git rebase --continue：第二筆又停下
+$ git add README.md
+$ git rebase --continue
+（編輯器被打開，確認 commit 訊息） <tmp>/a/.git/COMMIT_EDITMSG
+[detached HEAD 7af309f] 改成 6 層
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+Auto-merging notes.txt
+CONFLICT (content): Merge conflict in notes.txt
+Rebasing (2/2)
+error: could not apply a72005d... 面積改 120
+hint: Resolve all conflicts manually, mark them as resolved with
+hint: "git add/rm <conflicted_files>", then run "git rebase --continue".
+hint: You can instead skip this commit: run "git rebase --skip".
+hint: To abort and get back to the state before "git rebase", run "git rebase --abort".
+hint: Disable this message with "git config advice.mergeConflict false"
+Could not apply a72005d... 面積改 120
+--- notes.txt 內容：
+<<<<<<< HEAD
+面積：150
+=======
+面積：120
+>>>>>>> a72005d (面積改 120)
+$ git status
+interactive rebase in progress; onto 9a26a53
+Last commands done (2 commands done):
+   pick dc1220c 改成 6 層
+   pick a72005d 面積改 120
+No commands remaining.
+You are currently rebasing branch 'feature' on '9a26a53'.
+  (fix conflicts and then run "git rebase --continue")
+  (use "git rebase --skip" to skip this patch)
+  (use "git rebase --abort" to check out the original branch)
+
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   notes.txt
+
+no changes added to commit (use "git add" and/or "git commit -a")
+
+### 5 git rebase --skip：跳過這一筆（面積改 120 不要了）
+$ git rebase --skip
+
+Successfully rebased and updated refs/heads/feature.
+$ git log --oneline --graph --all
+* 7af309f 改成 6 層
+* 9a26a53 面積改 150
+* 214963f 改成 8 層
+| * a72005d 面積改 120
+| * dc1220c 改成 6 層
+|/  
+* f15295e 初始版本
+--- README.md、notes.txt 內容：
+樓層數：6
+面積：150
+--- feature 之前 push 過，rebase 後歷史改寫了，直接 push 會被拒
+$ git push
+To ../remote.git
+ ! [rejected]        feature -> feature (non-fast-forward)
+error: failed to push some refs to '../remote.git'
+
+### 6 git rebase --abort：回到 rebase 之前
+$ git log --oneline
+a72005d 面積改 120
+dc1220c 改成 6 層
+f15295e 初始版本
+$ git rebase main
+（停在衝突，輸出同第 2 段，略）
+$ git rebase --abort
+$ git status
+On branch feature
+Your branch is up to date with 'origin/feature'.
+
+nothing to commit, working tree clean
+$ git log --oneline
+a72005d 面積改 120
+dc1220c 改成 6 層
+f15295e 初始版本
+
+### 7 git stash pop 有衝突：檔案出現衝突標記，stash 留著
+$ git stash
+Saved working directory and index state WIP on main: 2e9e26d 初始版本
+$ git stash pop
+Auto-merging README.md
+CONFLICT (content): Merge conflict in README.md
+On branch main
+Unmerged paths:
+  (use "git restore --staged <file>..." to unstage)
+  (use "git add <file>..." to mark resolution)
+	both modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+The stash entry is kept in case you need it again.
+--- 結束碼：1
+$ git stash list
+stash@{0}: WIP on main: 2e9e26d 初始版本
+--- README.md 內容：
+<<<<<<< Updated upstream
+樓層數：8
+=======
+樓層數：6
+>>>>>>> Stashed changes
+
+### 8 解完：git add 或 git restore --staged，再手動 git stash drop
+$ git add README.md
+$ git status
+On branch main
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	modified:   README.md
+
+$ git restore --staged README.md
+$ git status --short
+ M README.md
+$ git stash list
+stash@{0}: WIP on main: 2e9e26d 初始版本
+$ git stash drop
+Dropped refs/stash@{0} (804e00dc06572907ca1359d79ac6fbfa3ceeb8bb)
+$ git stash list（空的）
+
+### 9 另一種：同一個檔還有沒存的修改，pop 直接拒絕
+$ git stash pop
+error: Your local changes to the following files would be overwritten by merge:
+	README.md
+Please commit your changes or stash them before you merge.
+Aborting
+On branch main
+Changes not staged for commit:
+  (use "git add <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   README.md
+
+no changes added to commit (use "git add" and/or "git commit -a")
+The stash entry is kept in case you need it again.
+$ git stash list
+stash@{0}: WIP on main: 936e794 改成 8 層

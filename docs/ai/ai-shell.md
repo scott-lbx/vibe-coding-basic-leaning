@@ -152,7 +152,7 @@ The token '&&' is not a valid statement separator
 
 ## 解法
 
-1. 看提示字元分辨你現在的終端機，見 [終端機有三種](../win/win-terminal.md)。
+1. 看提示字元分辨你現在的終端機，見 [三種終端機](../win/win-terminal.md)。
 2. AI 要自己跑的指令就讓它跑，不必你貼。
 3. 要你手動貼的，請它「改寫成 PowerShell 版」再貼。
 4. 或在 VS Code 終端機切到 Git Bash，再貼 bash 指令。

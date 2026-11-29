@@ -61,7 +61,7 @@ related: [gh-link, vsc-settings, vsc-extensions, git-ignore, py-no-module]
 </ol>
 </div>
 <div class="anim-view" data-label="實際操作（VS Code）">
-<svg class="vsc" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 420" role="img" aria-label="VS Code 操作：.py 有黃線，用命令面板打開使用者設定 JSON，加入 python.analysis.extraPaths 後出現補完清單">
+<svg class="vsc" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 720 420" role="img" aria-label="VS Code 操作：.py 有黃線，用 Command Palette 打開使用者設定 JSON，加入 python.analysis.extraPaths 後出現補完清單">
 <rect class="v-frame" x="0.5" y="0.5" width="719" height="419" rx="6"/>
 <rect class="v-bar" x="0.5" y="0.5" width="719" height="30"/>
 <rect class="v-code" x="300" y="11" width="120" height="9" rx="2"/>
@@ -131,7 +131,7 @@ related: [gh-link, vsc-settings, vsc-extensions, git-ignore, py-no-module]
 </svg>
 <ol class="anim-steps">
 <li>打開 <code>.py</code>，<code>import Rhino</code> 那一行畫黃線。</li>
-<li>按 Ctrl+Shift+P，打開使用者設定的 JSON（未驗證）。</li>
+<li>開 <b>Command Palette</b>（<code>Ctrl+Shift+P</code>，打指令名稱的輸入列），打開使用者設定的 JSON（未驗證）。</li>
 <li>加 <code>python.analysis.extraPaths</code> 與路徑（未驗證）。</li>
 <li>存檔後重開 <code>.py</code> 檔，看黃線有沒有消失（未驗證）。</li>
 <li>打字時跳出補完清單（未驗證）。</li>
@@ -154,7 +154,7 @@ VS Code 不認得 Rhino 的名稱：Python 要有 stubs（只列名稱與型別�
 === "Python"
 
     1. 先在 Rhino 開過一次 ScriptEditor，它會自動在 `%USERPROFILE%\.rhinocode\py39-rh8\site-stubs\rhino3d-<版號>\` 產生 stubs [RH20]。
-    2. 在 VS Code 按 Ctrl+Shift+P，打 **Preferences: Open User Settings (JSON)**，加入下面這段；放使用者設定，不放 `.vscode/settings.json`，路徑才不會進 Git（見 [使用者設定與工作區設定](../win/vsc-settings.md)）。
+    2. 在 VS Code 開 **Command Palette**（`Ctrl+Shift+P`），打 **Preferences: Open User Settings (JSON)**，加入下面這段；放使用者設定，不放 `.vscode/settings.json`，路徑才不會進 Git（見 [VS Code 使用者設定與工作區設定](../win/vsc-settings.md)）。
     3. 存檔後重開 `.py` 檔，看黃線有沒有消失。
     4. Rhino 更新後資料夾名稱裡的版號會變，要改成新的那個 [RH20]。
 
@@ -170,7 +170,7 @@ VS Code 不認得 Rhino 的名稱：Python 要有 stubs（只列名稱與型別�
 
 === "C#"
 
-    1. 裝好 .NET SDK（編譯 C# 的工具組）與 C# Dev Kit 擴充套件（見 [要裝的擴充套件](../win/vsc-extensions.md)）[V12]。
+    1. 裝好 .NET SDK（編譯 C# 的工具組）與 C# Dev Kit 擴充套件（見 [VS Code 擴充套件](../win/vsc-extensions.md)）[V12]。
     2. 請 AI 在 repo 裡建一個只給 VS Code 看的 `.csproj`，放在 `.cs` 檔所在的資料夾。
     3. 在這個 `.csproj` 加上 Rhino 與 Grasshopper 的 NuGet（C# 的套件庫）參考，存檔後等 VS Code 載入完。
     4. 在 GH 執行仍然靠 `#load`；`.csproj` 產生的 `bin/`、`obj/` 加進 `.gitignore`（見 [.gitignore](../git/git-ignore.md)）。

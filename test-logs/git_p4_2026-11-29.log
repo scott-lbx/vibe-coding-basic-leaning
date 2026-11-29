@@ -1,0 +1,153 @@
+### git version
+git version 2.46.2.windows.1
+
+########## github-remote ##########
+
+### R1 還沒設遠端：git remote -v 什麼都不印
+$ git remote -v
+(以上沒有輸出)
+
+### R2 git remote add origin <網址>
+$ git remote add origin ../remote.git
+$ git remote -v
+origin	../remote.git (fetch)
+origin	../remote.git (push)
+
+### R3 再 add 一次同名的 origin
+$ git remote add origin ../remote.git
+error: remote origin already exists.
+exit=3
+
+### R4 網址打錯：push 失敗
+$ git remote set-url origin ../remot.git
+$ git push -u origin main
+fatal: '../remot.git' does not appear to be a git repository
+fatal: Could not read from remote repository.
+
+Please make sure you have the correct access rights
+and the repository exists.
+exit=128
+
+### R5 git remote set-url 改回正確網址，再 push
+$ git remote set-url origin ../remote.git
+$ git remote -v
+origin	../remote.git (fetch)
+origin	../remote.git (push)
+$ git push -u origin main
+branch 'main' set up to track 'origin/main'.
+To ../remote.git
+ * [new branch]      main -> main
+
+### R6 git remote rename
+$ git remote rename origin backup
+$ git remote -v
+backup	../remote.git (fetch)
+backup	../remote.git (push)
+$ git branch -vv
+* main 3e193f9 [backup/main] 初始版本
+
+### R7 git remote remove：只拿掉本機記的網址，遠端 repo 還在
+$ git remote remove backup
+$ git remote -v
+(以上沒有輸出)
+$ git log --oneline
+3e193f9 初始版本
+--- 遠端 bare repo 還在嗎？
+3e193f9 初始版本
+
+### R8 對不存在的 remote 做 set-url、remove
+$ git remote set-url origin ../remote.git
+error: No such remote 'origin'
+exit=2
+$ git remote remove origin
+error: No such remote: 'origin'
+exit=2
+
+########## github-clone ##########
+
+### C1 git clone <網址>：自動建資料夾、自動設 origin
+$ git clone ../remote.git
+Cloning into 'remote'...
+done.
+$ ls
+remote
+$ git remote -v
+origin	<tmp>/clones/../remote.git (fetch)
+origin	<tmp>/clones/../remote.git (push)
+$ git log --oneline
+3e193f9 初始版本
+$ git status
+On branch main
+Your branch is up to date with 'origin/main'.
+
+nothing to commit, working tree clean
+$ ls -A
+.git
+README.md
+
+### C2 git clone <網址> <資料夾名>：自己取資料夾名
+$ git clone ../remote.git site-copy
+Cloning into 'site-copy'...
+done.
+$ ls
+remote
+site-copy
+
+### C3 目的資料夾已存在而且不是空的
+$ git clone ../remote.git site-copy
+fatal: destination path 'site-copy' already exists and is not an empty directory.
+exit=128
+
+### C4 clone 下來的可以直接 push 回去（origin 已設好）
+$ git push
+To <tmp>/clones/../remote.git
+   3e193f9..83310d1  main -> main
+
+########## github-fork ##########
+
+### F0 模擬 GitHub 的 Fork：把 upstream.git 複製成自己的 my-fork.git
+(GitHub 上是按 Fork 按鈕；這裡只是本機模擬)
+
+### F1 clone 自己那份 fork
+$ git clone ../my-fork.git
+Cloning into 'my-fork'...
+done.
+$ git remote -v
+origin	<tmp>/me/../my-fork.git (fetch)
+origin	<tmp>/me/../my-fork.git (push)
+
+### F2 加 upstream remote（指向原作者的 repo）
+$ git remote add upstream ../../upstream.git
+$ git remote -v
+origin	<tmp>/me/../my-fork.git (fetch)
+origin	<tmp>/me/../my-fork.git (push)
+upstream	../../upstream.git (fetch)
+upstream	../../upstream.git (push)
+
+### F3 原作者又 commit 了一筆
+$ git log --oneline --all
+a1f52f0 原作者：初始版本
+
+### F4 git fetch upstream、git merge upstream/main：把原作者的新 commit 拿進來
+$ git fetch upstream
+From ../../upstream
+ * [new branch]      main       -> upstream/main
+$ git merge upstream/main
+Updating a1f52f0..b3dd9bf
+Fast-forward
+ README.md | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+$ git log --oneline
+b3dd9bf 原作者：第二版
+a1f52f0 原作者：初始版本
+$ git push origin main
+To <tmp>/me/../my-fork.git
+   a1f52f0..b3dd9bf  main -> main
+
+### F5 自己的改動放在 branch，push 到自己的 fork（之後到 GitHub 開 Pull Request）
+$ git push -u origin fix-typo
+branch 'fix-typo' set up to track 'origin/fix-typo'.
+To <tmp>/me/../my-fork.git
+ * [new branch]      fix-typo -> fix-typo
+--- 原作者的 upstream.git 有沒有 fix-typo？
+* main

@@ -155,9 +155,9 @@ claude --permission-mode plan
 
 ## 常見狀況
 
-- [它沒問就動手，或每一步都要我按允許](ai-auto-acted.md)
-- [AI 不照規則做（含聊太久、deny）](ai-rules-ignored.md)
-- [改壞了想回到之前（自己改的、AI 改的）](../git/git-undo.md)
+- [AI 的確認時機](ai-auto-acted.md)
+- [AI 沒照規則做](ai-rules-ignored.md)
+- [回到之前的版本](../git/git-undo.md)
 
 ## 來源
 

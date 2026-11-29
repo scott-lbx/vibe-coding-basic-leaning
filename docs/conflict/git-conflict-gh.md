@@ -2,13 +2,14 @@
 slug: git-conflict-gh
 type: problem
 title: ".gh 檔衝突（Cannot merge binary files）"
-area: git
+area: conflict
 rhino: []
 errors:
   - "warning: Cannot merge binary files: site.gh (HEAD vs. b2)"
   - "CONFLICT (content): Merge conflict in site.gh"
+errors_when: ".gh 檔"
 verified: tested
-verified_env: "Git for Windows 2.46.2（Git Bash，本機拋棄式 repo）"
+verified_env: "Git for Windows 2.46.2（Git Bash）"
 verified_date: 2026-11-28
 sources: [L1, G22, G23]
 priority: P1
@@ -101,18 +102,18 @@ related: [git-conflict, git-rejected, git-branch]
 </g>
 <rect class="v-bar" x="260" y="30" width="459.5" height="30"/>
 <rect class="t-bg" x="260" y="210" width="459.5" height="186"/>
-<text class="t-prompt" x="272" y="250">$</text><text class="t" x="286" y="250">git merge b2</text>
+<text class="t-prompt" x="272" y="250">PS&gt;</text><text class="t" x="302" y="250">git merge b2</text>
 <text class="t-warn" x="272" y="267">warning: Cannot merge binary files: site.gh (HEAD vs. b2)</text>
 <text class="t" x="272" y="284">Auto-merging site.gh</text>
 <text class="t-err" x="272" y="301">CONFLICT (content): Merge conflict in site.gh</text>
 <text class="t" x="272" y="318">Automatic merge failed; fix conflicts and then…</text>
 <rect x="266" y="255" width="446" height="68" rx="3" style="fill:none;stroke-width:1.5" data-hl="1"/>
 <g data-s="3">
-<text class="t-prompt" x="272" y="335">$</text><text class="t" x="286" y="335">git checkout --theirs site.gh</text>
+<text class="t-prompt" x="272" y="335">PS&gt;</text><text class="t" x="302" y="335">git checkout --theirs site.gh</text>
 </g>
 <g data-s="4">
-<text class="t-prompt" x="272" y="352">$</text><text class="t" x="286" y="352">git add site.gh</text>
-<text class="t-prompt" x="272" y="369">$</text><text class="t" x="286" y="369">git commit -m "merge: 採用 b2 的 site.gh"</text>
+<text class="t-prompt" x="272" y="352">PS&gt;</text><text class="t" x="302" y="352">git add site.gh</text>
+<text class="t-prompt" x="272" y="369">PS&gt;</text><text class="t" x="302" y="369">git commit -m "merge: 採用 b2 的 site.gh"</text>
 <rect x="272" y="379" width="230" height="8" rx="2" style="fill:#3a3a3a"/>
 </g>
 <rect class="v-status" x="0.5" y="396" width="719" height="23.5"/>

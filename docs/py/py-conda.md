@@ -133,9 +133,9 @@ conda tos accept
 
 ## 常見狀況
 
-- [running scripts is disabled（venv、conda 啟用失敗）](../win/win-exec-policy.md)
-- [使用者名稱是中文，Rhino Python 或 conda 起不來](../win/win-zh-username.md)
-- [三個 Python，與 venv、uv、conda 怎麼選](py-three.md)
+- [腳本執行限制（running scripts is disabled）](../win/win-exec-policy.md)
+- [中文使用者名稱的問題](../win/win-zh-username.md)
+- [三種 Python 與環境工具（venv、uv、conda）](py-three.md)
 
 ## 來源
 

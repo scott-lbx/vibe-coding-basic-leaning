@@ -2,7 +2,7 @@
 slug: git-login
 type: problem
 title: "push 登入問題"
-area: git
+area: github
 rhino: []
 errors: []
 verified: official-doc
