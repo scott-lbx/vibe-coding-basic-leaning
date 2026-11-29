@@ -10,9 +10,9 @@ title: 終端機與 VS Code
 
 依序閱讀的觀念卡。
 
-- **1.1**　[開始之前的準備（VS Code、終端機、GitHub 帳號）](win-start.md)
-- **1.2**　[三種終端機（PowerShell、cmd、Git Bash）](win-terminal.md)
-- **1.3**　[VS Code 擴充套件（Python、C# Dev Kit）](vsc-extensions.md)
+- **1.1**　[開始之前的準備](win-start.md)
+- **1.2**　[三種終端機](win-terminal.md)
+- **1.3**　[VS Code 擴充套件](vsc-extensions.md)
 - **1.4**　[VS Code 使用者設定與工作區設定](vsc-settings.md)
 
 ## 常見狀況

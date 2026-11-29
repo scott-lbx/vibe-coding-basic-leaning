@@ -8,7 +8,8 @@
 - 讀者：用 AI 寫東西的新手，以及熟 Grasshopper、沒用過 Script 元件的人。兩者都當零程式基礎。
 - 不收：演算法、程式語法、腳本內容（RhinoCommon、SDK）、外掛開發、GH 基本操作、練習題。
 - 定位：自學手冊。觀念卡是「課」，依 `curriculum.yml` 排成 4 部 10 章；狀況卡放在各章的「常見狀況」。不加練習題、時間估計或進度追蹤。
-- 建站：Zensical 0.1.4，設定檔 `zensical.toml`。改完卡片或 `curriculum.yml` 先跑 `tools/gen.py`（產生封面課程目錄、各章頁、錯誤總表與 nav，並檢查）。本機看結果用 `tools/preview.py`（不需建站）。
+- 建站：不用 Zensical 或其他建站框架（2026-11-29 決定）。改完卡片或 `curriculum.yml` 先跑 `tools/gen.py`（產生封面課程目錄、各章頁、錯誤總表，並檢查），再跑 `tools/build.py`（Markdown 轉成 `site/`，產生左側目錄，最後檢查全站連結）。本機看結果直接開 `site/index.html`。網站名稱與網址在 `curriculum.yml` 的 `site`；外框樣式在 `theme/`（`base.css`、`site.js`）。
+- 左側目錄只放短標題：`build.py` 去掉標題結尾的全形括號補充（`gen.py` 的 `short_title`）；卡片頁的 H1 與 `title` 不變。
 - 新增觀念卡：寫好卡後，把 slug 加進 `curriculum.yml` 對應章的 `lessons`（放在學習順序的位置），否則 `gen.py` 會報錯。狀況卡不用登記。
 
 ## 卡片
@@ -83,7 +84,7 @@ related: [git-publish]      # 其他卡的 slug
 
 - 每張卡在第一個 `## ` 標題之前放一個 `<figure class="anim">`：觀念卡放在粗體結論後，狀況卡放在 `# 標題` 後。
 - 兩個視圖：`data-label="簡易觀念"`（方框、圖示、箭頭的示意動畫），以及 `data-label="實際操作（介面名）"`（用 SVG 重繪 VS Code、終端機、GitHub 網頁、Grasshopper 等介面，游標移動、點擊）。範本：`docs/git/git-commit.md`。
-- 語法見 `docs/javascripts/anim.js` 開頭註解；可用 class 見 `docs/stylesheets/extra.css`「動畫圖解」以下；圖示見 `overrides/partials/anim-sprite.html`。
+- 語法見 `docs/javascripts/anim.js` 開頭註解；可用 class 見 `docs/stylesheets/extra.css`「動畫圖解」以下；圖示見 `theme/anim-sprite.html`。
 - 事實只取卡片文字；卡片沒有的介面字用灰色條。gh 區只畫載入那幾行，不畫腳本內容。
 - 強調目前這一步用 `data-hl`（觀念視圖是墨色粗框，實際操作視圖是低飽和琥珀框），不要另寫強調色；紅色只給錯誤。文字色只用 extra.css 的 class（都已調到 ≥4.5:1），不要 inline 寫灰字。
-- 檢查（不需建站）：`python tools/lint_anim.py`（結構、步數、圖示、座標、圖以外文字不得改動；這次任務本來就要改文字時加 `--allow-text`）；目視：`.venv\Scripts\python tools\preview.py` 產生整站預覽 `preview/index.html`，全部動畫排在一頁的是 `preview/anim-gallery.html`。
+- 檢查（不需建站）：`python tools/lint_anim.py`（結構、步數、圖示、座標、圖以外文字不得改動；這次任務本來就要改文字時加 `--allow-text`）；目視：`.venv\Scripts\python tools\build.py` 產生整站 `site/index.html`，全部動畫排在一頁的是 `site/anim-gallery/index.html`。

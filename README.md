@@ -62,8 +62,8 @@
 | 路徑 | 內容 |
 |---|---|
 | `docs/` | 網站內容：封面、兩張總表、10 區卡片（`docs/<區>/<slug>.md`） |
-| `overrides/` | 主題覆寫：卡片標籤、相關卡、動畫圖示 |
-| `tools/` | `gen.py`（產生與檢查）、`lint_anim.py`（動畫檢查）、`preview.py`（本機預覽） |
+| `theme/` | 網站外框：版面樣式（`base.css`）、小功能（`site.js`）、動畫圖示（`anim-sprite.html`） |
+| `tools/` | `gen.py`（產生與檢查）、`lint_anim.py`（動畫檢查）、`build.py`（建站） |
 | `test-logs/` | 實測紀錄 |
 
 第一次先建環境（repo 根目錄，PowerShell）：
@@ -78,9 +78,9 @@ py -3.13 -m venv .venv
 ```powershell
 .venv\Scripts\python tools\gen.py
 .venv\Scripts\python tools\lint_anim.py
-.venv\Scripts\python tools\preview.py
+.venv\Scripts\python tools\build.py
 ```
 
-- `gen.py` 產生封面的課程目錄、各章頁、錯誤訊息總表與 `zensical.toml` 的 nav，並檢查卡片。
-- `preview.py` 產生 `preview\index.html`，雙擊就能看，不必建站；外框是近似版，正式樣子以建站為準。
+- `gen.py` 產生封面的課程目錄、各章頁與錯誤訊息總表，並檢查卡片。
+- `build.py` 把 `docs/` 轉成網站 `site\`（左側目錄、上一課／下一課），最後檢查全站連結；雙擊 `site\index.html` 就能看，和線上網站相同。
 - 部署用 `.github/workflows/docs.yml`；repo 的 Settings → Pages → Source 要設成 GitHub Actions。

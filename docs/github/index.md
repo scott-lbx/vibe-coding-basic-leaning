@@ -10,12 +10,12 @@ remote、第一次上傳、push、pull、clone 與 tag。
 
 依序閱讀的觀念卡。
 
-- **5.1**　[遠端 repo（remote）](github-remote.md)
-- **5.2**　[第一次上傳到 GitHub（新 repo、push -u）](github-first-upload.md)
-- **5.3**　[上傳 commit（push）](github-push.md)
-- **5.4**　[下載更新（fetch、pull）](github-pull.md)
-- **5.5**　[複製 repo（clone）](github-clone.md)
-- **5.6**　[版本標籤（tag）](git-tag.md)
+- **5.1**　[遠端 repo](github-remote.md)
+- **5.2**　[第一次上傳到 GitHub](github-first-upload.md)
+- **5.3**　[上傳 commit](github-push.md)
+- **5.4**　[下載更新](github-pull.md)
+- **5.5**　[複製 repo](github-clone.md)
+- **5.6**　[版本標籤](git-tag.md)
 
 指令速查見 [Git 指令總表](../git-commands.md)。
 

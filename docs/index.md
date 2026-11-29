@@ -31,7 +31,7 @@ hide:
 
 **左側目錄**
 
-全部章節與課；視窗較窄時在左上角 ☰。
+分部 → 章 → 課；點章名展開或收合。視窗較窄時在左上角 ☰。
 
 </div>
 
@@ -41,38 +41,81 @@ hide:
     - **Rhino 8** 與 **Grasshopper 1**（GH1）。
     - 介面圖是亮色主題；深色主題內容相同（切換方法見 [VS Code 設定](win/vsc-settings.md)）。
 
-## 學習起點
+## 觀念重點
 
-<div class="tiles" markdown>
+想有系統地弄懂某個觀念，從對應的章讀起；代表課是那組觀念的核心。
 
-<div class="tile door door-ai" markdown>
+<div class="tiles concepts" markdown>
 
-### 指令與 Git 新手
+<div class="tile door" markdown>
 
-[第 1 章　終端機與 VS Code](win/index.md) 起，依序到第 7 章；衝突處理在[第 10 章（進階）](conflict/index.md)。
+### Git 與 GitHub
 
-</div>
+Git 在電腦上存版本，GitHub 放 repo；branch 讓你先在旁邊試，兩邊改到同一段才要處理衝突。
+{: .concept-desc }
 
-<div class="tile door door-ai" markdown>
-
-### 只想把作業放上 GitHub
-
-1. [開始之前的準備](win/win-start.md)
-2. [Git 安裝與初次設定](git/git-setup.md)
-3. [建立 repo](git/git-init.md)、[存成一版](git/git-commit.md)
-4. [第一次上傳到 GitHub](github/github-first-upload.md)
-5. 之後每次改完：[上傳 commit](github/github-push.md)
-6. 和同學一起改：[repo 共用與 Pull Request](branch/github-share.md)
+- **章**　[第 4 章　Git 基礎](git/index.md)、[第 5 章　GitHub 同步](github/index.md)、[第 6 章　分支與協作](branch/index.md)、[第 10 章　Git 衝突處理](conflict/index.md)
+- **代表課**　[Git、GitHub 與 VS Code 的分工](git/git-what.md)、[存成一版](git/git-commit.md)、[第一次上傳到 GitHub](github/github-first-upload.md)、[分支](branch/git-branch.md)、[衝突的成因](conflict/conflict-why.md)
 
 </div>
 
 <div class="tile door" markdown>
 
-### GH 熟手、Script 元件新手
+### VS Code 與 Rhino／GH
 
-1. [開始之前的準備](win/win-start.md)、[三種終端機](win/win-terminal.md)、[VS Code 擴充套件](win/vsc-extensions.md)
-2. [第 8 章　GH Script 元件](gh/index.md)
-3. 用 Git 管 .gh 檔：[Git、GitHub 與 VS Code 的分工](git/git-what.md)到[存成一版](git/git-commit.md)，再看 [.gitignore 排除清單](git/git-ignore.md)與 [.gh 檔衝突](conflict/git-conflict-gh.md)
+終端機與 VS Code 先設好；程式碼放 repo、用 VS Code 寫，Script 元件只留載入那幾行。
+{: .concept-desc }
+
+- **章**　[第 1 章　終端機與 VS Code](win/index.md)、[第 8 章　GH Script 元件](gh/index.md)
+- **代表課**　[三種終端機](win/win-terminal.md)、[VS Code 擴充套件](win/vsc-extensions.md)、[Script 元件基本操作](gh/gh-script.md)、[VS Code 與 GH 的連接](gh/gh-link.md)
+
+</div>
+
+<div class="tile door" markdown>
+
+### 虛擬環境
+
+電腦裡通常有三個 Python，各有自己的套件；用 uv 或 conda 替每個專案建自己的環境。
+{: .concept-desc }
+
+- **章**　[第 3 章　Python 環境](py/index.md)
+- **代表課**　[三種 Python 與環境工具](py/py-three.md)、[uv 新專案](py/py-uv.md)、[conda 與 Miniforge](py/py-conda.md)
+
+</div>
+
+<div class="tile door" markdown>
+
+### 專案資料夾
+
+根目錄放 README.md 給人看、AGENTS.md 給 AI 看，其餘照用途分資料夾。
+{: .concept-desc }
+
+- **章**　[第 2 章　專案資料夾](proj/index.md)
+- **代表課**　[專案資料夾樣板](proj/proj-layout.md)
+
+</div>
+
+<div class="tile door" markdown>
+
+### AI 工具
+
+網頁對話只看得到你貼的內容；IDE 與 CLI 裡的 AI 能自己讀檔、改檔、跑指令。
+{: .concept-desc }
+
+- **章**　[第 9 章　AI 工具](ai/index.md)
+- **代表課**　[三種 AI 工具形式](ai/ai-forms.md)、[AI 權限模式與 Plan 模式](ai/ai-permissions.md)、[AI 規則檔](ai/ai-rules.md)
+
+</div>
+
+<div class="tile door" markdown>
+
+### 網站發布
+
+GitHub Pages 把 repo 變成網站；免費帳號只能從 public repo 發布，網站任何人都看得到。
+{: .concept-desc }
+
+- **章**　[第 7 章　網站發布](pages/index.md)
+- **代表課**　[GitHub Pages 基本設定](pages/pages-what.md)
 
 </div>
 
@@ -100,9 +143,9 @@ hide:
 開始之前的準備、三種終端機、VS Code 擴充套件與設定。
 {: .chapter-desc }
 
-- **1.1**　[開始之前的準備（VS Code、終端機、GitHub 帳號）](win/win-start.md)
-- **1.2**　[三種終端機（PowerShell、cmd、Git Bash）](win/win-terminal.md)
-- **1.3**　[VS Code 擴充套件（Python、C# Dev Kit）](win/vsc-extensions.md)
+- **1.1**　[開始之前的準備](win/win-start.md)
+- **1.2**　[三種終端機](win/win-terminal.md)
+- **1.3**　[VS Code 擴充套件](win/vsc-extensions.md)
 - **1.4**　[VS Code 使用者設定與工作區設定](win/vsc-settings.md)
 
 [常見狀況 6 張](win/index.md#常見狀況)
@@ -117,7 +160,7 @@ hide:
 專案資料夾樣板：README 給人、AGENTS.md 給 AI。
 {: .chapter-desc }
 
-- **2.1**　[專案資料夾樣板（README、AGENTS.md）](proj/proj-layout.md)
+- **2.1**　[專案資料夾樣板](proj/proj-layout.md)
 
 [常見狀況 1 張](proj/index.md#常見狀況)
 {: .chapter-more }
@@ -131,7 +174,7 @@ hide:
 三種 Python、uv 新專案、conda。
 {: .chapter-desc }
 
-- **3.1**　[三種 Python 與環境工具（venv、uv、conda）](py/py-three.md)
+- **3.1**　[三種 Python 與環境工具](py/py-three.md)
 - **3.2**　[uv 新專案](py/py-uv.md)
 - **3.3**　[conda 與 Miniforge](py/py-conda.md)
 
@@ -161,13 +204,13 @@ repo、commit、檔案狀態、歷史與復原。
 {: .chapter-desc }
 
 - **4.1**　[Git、GitHub 與 VS Code 的分工](git/git-what.md)
-- **4.2**　[Git 安裝與初次設定（版本、編輯器、身分）](git/git-setup.md)
-- **4.3**　[建立 repo（init）](git/git-init.md)
-- **4.4**　[存成一版（add、commit）](git/git-commit.md)
-- **4.5**　[檔案狀態與差異（status、diff）](git/git-status.md)
-- **4.6**　[commit 歷史查詢（log、show）](git/git-log.md)
+- **4.2**　[Git 安裝與初次設定](git/git-setup.md)
+- **4.3**　[建立 repo](git/git-init.md)
+- **4.4**　[存成一版](git/git-commit.md)
+- **4.5**　[檔案狀態與差異](git/git-status.md)
+- **4.6**　[commit 歷史查詢](git/git-log.md)
 - **4.7**　[.gitignore 排除清單](git/git-ignore.md)
-- **4.8**　[復原的三種方式（restore、reset、revert）](git/git-restore.md)
+- **4.8**　[復原的三種方式](git/git-restore.md)
 
 [常見狀況 6 張](git/index.md#常見狀況)
 {: .chapter-more }
@@ -181,12 +224,12 @@ repo、commit、檔案狀態、歷史與復原。
 remote、第一次上傳、push、pull、clone 與 tag。
 {: .chapter-desc }
 
-- **5.1**　[遠端 repo（remote）](github/github-remote.md)
-- **5.2**　[第一次上傳到 GitHub（新 repo、push -u）](github/github-first-upload.md)
-- **5.3**　[上傳 commit（push）](github/github-push.md)
-- **5.4**　[下載更新（fetch、pull）](github/github-pull.md)
-- **5.5**　[複製 repo（clone）](github/github-clone.md)
-- **5.6**　[版本標籤（tag）](github/git-tag.md)
+- **5.1**　[遠端 repo](github/github-remote.md)
+- **5.2**　[第一次上傳到 GitHub](github/github-first-upload.md)
+- **5.3**　[上傳 commit](github/github-push.md)
+- **5.4**　[下載更新](github/github-pull.md)
+- **5.5**　[複製 repo](github/github-clone.md)
+- **5.6**　[版本標籤](github/git-tag.md)
 
 [常見狀況 9 張](github/index.md#常見狀況)
 {: .chapter-more }
@@ -200,14 +243,14 @@ remote、第一次上傳、push、pull、clone 與 tag。
 branch、merge、stash、Pull Request、fork，以及 rebase、worktree、cherry-pick。
 {: .chapter-desc }
 
-- **6.1**　[分支（branch）](branch/git-branch.md)
-- **6.2**　[合併分支（merge）](branch/git-merge.md)
-- **6.3**　[暫存修改（stash）](branch/git-stash.md)
+- **6.1**　[分支](branch/git-branch.md)
+- **6.2**　[合併分支](branch/git-merge.md)
+- **6.3**　[暫存修改](branch/git-stash.md)
 - **6.4**　[repo 共用與 Pull Request](branch/github-share.md)
-- **6.5**　[別人 repo 的複本（fork）](branch/github-fork.md)
-- **6.6**　[重接分支（rebase）](branch/git-rebase.md)
-- **6.7**　[多個工作資料夾（worktree）](branch/git-worktree.md)
-- **6.8**　[挑選單一 commit（cherry-pick）](branch/git-cherry-pick.md)
+- **6.5**　[別人 repo 的複本](branch/github-fork.md)
+- **6.6**　[重接分支](branch/git-rebase.md)
+- **6.7**　[多個工作資料夾](branch/git-worktree.md)
+- **6.8**　[挑選單一 commit](branch/git-cherry-pick.md)
 
 [常見狀況 1 張](branch/index.md#常見狀況)
 {: .chapter-more }
@@ -221,7 +264,7 @@ branch、merge、stash、Pull Request、fork，以及 rebase、worktree、cherry
 GitHub Pages 的網址、公開範圍與發布來源。
 {: .chapter-desc }
 
-- **7.1**　[GitHub Pages 基本設定（網址、公開、發布來源）](pages/pages-what.md)
+- **7.1**　[GitHub Pages 基本設定](pages/pages-what.md)
 
 [常見狀況 4 張](pages/index.md#常見狀況)
 {: .chapter-more }
@@ -266,9 +309,9 @@ Rhino 8 的執行環境、Script 元件操作、錯誤訊息與 VS Code 連接�
 三種 AI 工具形式、權限模式與規則檔。
 {: .chapter-desc }
 
-- **9.1**　[三種 AI 工具形式（網頁對話、IDE、CLI）](ai/ai-forms.md)
+- **9.1**　[三種 AI 工具形式](ai/ai-forms.md)
 - **9.2**　[AI 權限模式與 Plan 模式](ai/ai-permissions.md)
-- **9.3**　[AI 規則檔（AGENTS.md）](ai/ai-rules.md)
+- **9.3**　[AI 規則檔](ai/ai-rules.md)
 
 [常見狀況 7 張](ai/index.md#常見狀況)
 {: .chapter-more }
@@ -295,10 +338,10 @@ Rhino 8 的執行環境、Script 元件操作、錯誤訊息與 VS Code 連接�
 衝突的成因、merge 與 rebase 的衝突、stash 的衝突、二進位檔與預防。
 {: .chapter-desc }
 
-- **10.1**　[衝突的成因（CONFLICT）](conflict/conflict-why.md)
-- **10.2**　[merge 衝突的處理（Merge Editor、merge --abort）](conflict/conflict-merge.md)
-- **10.3**　[rebase 衝突的處理（continue、skip、abort）](conflict/conflict-rebase.md)
-- **10.4**　[stash 的衝突（stash pop）](conflict/conflict-stash.md)
+- **10.1**　[衝突的成因](conflict/conflict-why.md)
+- **10.2**　[merge 衝突的處理](conflict/conflict-merge.md)
+- **10.3**　[rebase 衝突的處理](conflict/conflict-rebase.md)
+- **10.4**　[stash 的衝突](conflict/conflict-stash.md)
 - **10.5**　[衝突的預防](conflict/conflict-prevent.md)
 
 [常見狀況 2 張](conflict/index.md#常見狀況)

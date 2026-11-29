@@ -1,4 +1,4 @@
-"""檢查卡片裡的動畫圖解（不需 Zensical）。
+"""檢查卡片裡的動畫圖解（不需建站）。
 
 用法（repo 根目錄）：
     python tools/lint_anim.py              # 全部卡片
@@ -24,7 +24,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 DOCS = ROOT / "docs"
-SPRITE = ROOT / "overrides" / "partials" / "anim-sprite.html"
+SPRITE = ROOT / "theme" / "anim-sprite.html"
 FIG = re.compile(r'<figure class="anim">.*?</figure>\n?', re.S)
 XL = "{http://www.w3.org/1999/xlink}href"
 NUM_ATTR = {

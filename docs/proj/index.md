@@ -10,7 +10,7 @@ title: 專案資料夾
 
 依序閱讀的觀念卡。
 
-- **2.1**　[專案資料夾樣板（README、AGENTS.md）](proj-layout.md)
+- **2.1**　[專案資料夾樣板](proj-layout.md)
 
 ## 常見狀況
 

@@ -10,7 +10,7 @@ title: Python 環境
 
 依序閱讀的觀念卡。
 
-- **3.1**　[三種 Python 與環境工具（venv、uv、conda）](py-three.md)
+- **3.1**　[三種 Python 與環境工具](py-three.md)
 - **3.2**　[uv 新專案](py-uv.md)
 - **3.3**　[conda 與 Miniforge](py-conda.md)
 
