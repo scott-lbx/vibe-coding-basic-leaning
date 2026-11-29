@@ -1,0 +1,112 @@
+/* 卡片頁首徽章 */
+.card-meta { display: flex; flex-wrap: wrap; gap: .4rem; margin: -.6rem 0 1.2rem; }
+.chip { font-size: .68rem; line-height: 1; padding: .3rem .55rem; border-radius: .2rem;
+        border: 1px solid currentColor; font-weight: 600; }
+.chip-concept  { color: #2f5d8a; }
+.chip-problem  { color: #8a4b2f; }
+.chip-rhino    { color: #555; }
+.chip-tested   { color: #2e7d4f; }
+.chip-doc      { color: #2f5d8a; }
+.chip-untested { color: #9a6a00; }
+.chip-p2       { color: #777; }
+[data-md-color-scheme="slate"] .chip-concept,
+[data-md-color-scheme="slate"] .chip-doc  { color: #8fb4d9; }
+[data-md-color-scheme="slate"] .chip-problem { color: #d9a58f; }
+[data-md-color-scheme="slate"] .chip-rhino,
+[data-md-color-scheme="slate"] .chip-p2   { color: #aaa; }
+[data-md-color-scheme="slate"] .chip-tested { color: #7fc79c; }
+[data-md-color-scheme="slate"] .chip-untested { color: #e0b44c; }
+
+/* 截圖待補：M1 實機截圖前的佔位框 */
+.shot-todo { border: 2px dashed #E5484D; border-radius: .2rem; padding: .7rem .9rem;
+             margin: 1rem 0; background: rgba(229, 72, 77, .04); font-size: .74rem; }
+.shot-todo::before { content: "截圖待補"; display: inline-block; font-weight: 700;
+                     color: #E5484D; margin-right: .6rem; }
+.shot-todo b { margin-right: .3rem; }
+
+/* 截圖：深色模式下加淺色外框（只拍亮色主題） */
+.md-typeset img.shot { border: 1px solid #ccc; }
+[data-md-color-scheme="slate"] .md-typeset img.shot { border: 6px solid #e8e8e8; }
+
+/* 首頁 */
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: .8rem; margin: 1rem 0 1.6rem; }
+.tile { border: 1px solid var(--md-default-fg-color--lighter); border-radius: .2rem; padding: .6rem .9rem; }
+.tile h3 { margin: .2rem 0 .4rem; font-size: .85rem; }
+.tile ul { margin: 0 0 .2rem; padding-left: 1rem; }
+.tile li { margin: .15rem 0; font-size: .74rem; }
+.door { border-left: 4px solid #2f5d8a; }
+.door-ai { border-left-color: #8a4b2f; }
+.md-typeset .tile ol { margin: 0; padding-left: 1.2rem; }
+.md-typeset .tile ol li { font-size: .74rem; margin: .15rem 0; }
+
+/* ===== 動畫圖解（docs/javascripts/anim.js）===== */
+/* 配色：低飽和；藍＝本機，赭＝GitHub／雲端，綠＝成功，紅＝錯誤，灰＝輔助 */
+:root {
+  --a-ink: #2b2f36; --a-mute: #8a8f98; --a-paper: #ffffff; --a-soft: #f3f4f6;
+  --a-local: #3f6a94; --a-remote: #9a6b34; --a-ok: #4b7a57; --a-bad: #b4474a;
+  --a-ai: #5c6670; --a-hl: #c9822e;
+}
+.anim {
+  margin: 1.4rem 0; padding: .8rem .8rem .4rem; border: 1px solid #d5d8dd; border-radius: .2rem;
+  background: var(--a-paper);
+}
+[data-md-color-scheme="slate"] {
+  --a-ink: #e4e6ea; --a-mute: #9aa0a8; --a-paper: #1f2229; --a-soft: #2a2e37;
+  --a-local: #7ea6cf; --a-remote: #d0a26a; --a-ok: #8bbf98; --a-bad: #e08487;
+  --a-ai: #a9b2bc; --a-hl: #e0a557;
+}
+[data-md-color-scheme="slate"] .anim { border-color: #3a3f4a; }
+.a-sprite { position: absolute; width: 0; height: 0; overflow: hidden; }
+.anim svg { display: block; width: 100%; height: auto; max-height: 360px; color: var(--a-ink);
+            font-family: var(--md-text-font-family), "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+.anim svg text { fill: var(--a-ink); font-size: 15px; }
+.anim svg .sub { fill: var(--a-mute); font-size: 12px; }
+.anim svg .big { font-size: 18px; font-weight: 700; }
+.anim svg .mono { font-family: var(--md-code-font-family), Consolas, monospace; font-size: 13px; }
+/* 形狀 */
+.anim .box  { fill: var(--a-paper); stroke: var(--a-ink); stroke-width: 1.6; }
+.anim .zone { fill: var(--a-soft); stroke: var(--a-mute); stroke-width: 1.2; stroke-dasharray: 5 4; }
+.anim .line { fill: none; stroke: var(--a-ink); stroke-width: 2; }
+.anim .thin { fill: none; stroke: var(--a-mute); stroke-width: 1.4; }
+.anim .node { fill: var(--a-paper); stroke: var(--a-ink); stroke-width: 2.4; }
+/* 角色色（用在 fill／stroke／color） */
+.anim .local  { color: var(--a-local); }  .anim .local.box,  .anim .local.node  { stroke: var(--a-local); }
+.anim .remote { color: var(--a-remote); } .anim .remote.box, .anim .remote.node { stroke: var(--a-remote); }
+.anim .ok     { color: var(--a-ok); }     .anim .ok.box,     .anim .ok.node     { stroke: var(--a-ok); }
+.anim .bad    { color: var(--a-bad); }    .anim .bad.box,    .anim .bad.node    { stroke: var(--a-bad); }
+.anim .ai     { color: var(--a-ai); }
+.anim .mute   { color: var(--a-mute); }
+.anim text.local { fill: var(--a-local); } .anim text.remote { fill: var(--a-remote); }
+.anim text.ok { fill: var(--a-ok); } .anim text.bad { fill: var(--a-bad); } .anim text.mute { fill: var(--a-mute); }
+.anim .fill-local  { fill: var(--a-local); stroke: none; }
+.anim .fill-remote { fill: var(--a-remote); stroke: none; }
+.anim .fill-ok     { fill: var(--a-ok); stroke: none; }
+.anim .fill-bad    { fill: var(--a-bad); stroke: none; }
+.anim .fill-mute   { fill: var(--a-mute); stroke: none; }
+/* 箭頭：marker-end="url(#a-arrow)"，有色箭頭用 #a-arrow-local／-remote／-ok／-bad／-mute；.flow 會流動 */
+.anim .arrow { fill: none; stroke: var(--a-ink); stroke-width: 2; }
+.anim .arrow.local { stroke: var(--a-local); } .anim .arrow.remote { stroke: var(--a-remote); }
+.anim .arrow.ok { stroke: var(--a-ok); } .anim .arrow.bad { stroke: var(--a-bad); }
+.anim .flow { stroke-dasharray: 7 5; animation: a-flow 1s linear infinite; }
+@keyframes a-flow { to { stroke-dashoffset: -12; } }
+/* 步驟切換 */
+.anim-ready svg [data-s], .anim-ready svg [data-at], .anim-ready svg [data-hl] {
+  transition: opacity .45s ease, transform .7s ease; transform-box: view-box; }
+.anim svg .a-off { opacity: 0; }
+.anim svg .a-hl { stroke: var(--a-hl) !important; color: var(--a-hl); }
+.anim svg text.a-hl { fill: var(--a-hl); }
+/* 控制列與說明 */
+.anim-bar { display: flex; gap: .4rem; align-items: center; margin: .5rem 0 .2rem; }
+.anim-bar button { font: inherit; font-size: .7rem; padding: .15rem .6rem; cursor: pointer;
+  border: 1px solid var(--md-default-fg-color--lighter); border-radius: .2rem;
+  background: transparent; color: var(--md-default-fg-color); }
+.anim-bar button:hover { border-color: var(--md-accent-fg-color); }
+.anim-count { font-size: .68rem; color: var(--md-default-fg-color--light); margin-left: .3rem; }
+.md-typeset .anim-steps { margin: .3rem 0 .2rem; padding-left: 1.4rem; }
+.md-typeset .anim-steps li { font-size: .74rem; margin: .1rem 0; cursor: pointer; }
+.anim-ready .anim-steps li { color: var(--md-default-fg-color--light); }
+.anim-ready .anim-steps li.a-cur { color: var(--md-default-fg-color); font-weight: 600; }
+@media (prefers-reduced-motion: reduce) {
+  .anim .flow { animation: none; }
+  .anim-ready svg [data-s], .anim-ready svg [data-at] { transition: none; }
+}
